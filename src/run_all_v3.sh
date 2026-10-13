@@ -47,9 +47,16 @@ step "cohort pooled slope";          "$PY" -W ignore -B run_cohort_pooled.py  > 
 step "replication, SMA";             "$PY" -W ignore -B run_replication.py    > $L/replication.log 2>&1
 step "replication, autism models";   "$PY" -W ignore -B run_replication_asd.py > $L/replication_asd.log 2>&1
 
+step "real-data controls";           "$PY" -W ignore -B run_real_controls.py  > $L/real_controls.log 2>&1
+step "published studies re-read";    "$PY" -W ignore -B run_table1_rereads.py > $L/table1_rereads.log 2>&1
+step "refractory lists";             "$PY" -W ignore -B run_refractory_tests.py > $L/refractory_tests.log 2>&1
+step "selection rules";              "$PY" -W ignore -B run_selection_rules.py > $L/selection_rules.log 2>&1
+step "mouse brain, metric check";    "$PY" -W ignore -B run_mouse_nulls.py 4  > $L/mouse_nulls.log 2>&1
+
 # 5. literature (network)
 step "survey (network)";             "$PY" -B survey_mine.py 7000 > $L/survey_mine.log 2>&1
                                      "$PY" -B survey_geo.py       > $L/survey_geo.log 2>&1
+step "survey coding (network)";      "$PY" -B survey_code.py      > $L/survey_code.log 2>&1
 
 # 6. numbers, figures, tables, manuscript
 step "numbers";                      "$PY" -W ignore -B analyse_v3.py
@@ -70,4 +77,6 @@ step "Molecular Autism version";     FIG_OUT=molecular_autism FIG_W=6.69 "$PY" -
                                       && pdflatex -interaction=nonstopmode additional_file_1.tex >/dev/null \
                                       && pdflatex -interaction=nonstopmode additional_file_1.tex >/dev/null \
                                       && "$PY" -B assemble_ma.py && "$PY" -B make_code_bundle.py)
+step "tool";                         "$PY" -B make_tool.py > /dev/null
+                                     "$PY" -W ignore -B test_tool.py
 step "done"

@@ -489,6 +489,81 @@ its source table, are in the software repository.
              "Position, CPM"], "p{5.2cm}rrrrrrrr", rows, "tab:S13",
             size=r"\small"))
 
+        # S14 floors and ceilings under the selection rules studies use
+        sr = pd.read_csv(TABDIR / "v3_selection_rules.csv")
+        SRNAME = {"p05": r"$p<0.05$",
+                  "p05_fc15": r"$p<0.05$, $\ge 1.5$-fold",
+                  "p05_fc2": r"$p<0.05$, $\ge 2$-fold",
+                  "fdr05": r"FDR $<0.05$",
+                  "fdr05_fc15": r"FDR $<0.05$, $\ge 1.5$-fold",
+                  "fdr10": r"FDR $<0.10$"}
+        order = ["p05", "p05_fc15", "p05_fc2", "fdr05", "fdr05_fc15", "fdr10"]
+        sr = sr.set_index("rule").loc[[r for r in order if r in
+                                       set(sr["rule"])]].reset_index()
+        rows = [[SRNAME.get(r.rule, esc(r.rule)), f"{int(r.datasets)}",
+                 f"{r.genes_median:.0f}",
+                 fmt(100 * r.direction_floor, 0), fmt(100 * r.ratio_floor, 0),
+                 fmt(100 * r.venn_floor, 0), fmt(100 * r.reversal_floor, 0),
+                 fmt(100 * r.direction_ceil, 0), fmt(100 * r.venn_ceil, 0),
+                 fmt(r.auc_median)] for r in sr.itertuples()]
+        parts.append(longtable(
+            r"\textbf{Table S14.} Floors, ceilings and separation under the "
+            r"gene-selection rules used in the literature, in the constructed "
+            r"experiments of the 26 neurodevelopmental datasets, over the "
+            r"datasets in which the rule selected at least 30 genes. Floors "
+            r"and ceilings are median percentages of selected genes called "
+            r"rescued when the treated group is untreated or healthy; AUC is "
+            r"the median separation of the two among the selected genes.",
+            ["Selection rule", "Datasets", "Genes", "Floor, dir.",
+             "Floor, half", "Floor, n.s.", "Floor, rev.", "Ceil., dir.",
+             "Ceil., n.s.", "AUC"], "lrrrrrrrrr", rows, "tab:S14",
+            size=r"\small"))
+
+        # S15 coverage of the calibrated-position intervals
+        cv = pd.read_csv(TABDIR / "v3_interval_coverage.csv")
+        rows = [[esc(r.bin), f"{int(r.n)}", f"{int(r.datasets)}",
+                 fmt(100 * r.cover90, 1), fmt(100 * r.cover95, 1),
+                 fmt(100 * r.cover99, 1), fmt(r.width95, 2)]
+                for r in cv.itertuples()]
+        rows.append([r"\textbf{all}", f"{int(cv['n'].sum())}",
+                     f"{int(N['coverage_lodo_datasets'])}",
+                     fmt(100 * N["coverage_lodo_90"], 1),
+                     fmt(100 * N["coverage_lodo_95"], 1),
+                     fmt(100 * N["coverage_lodo_99"], 1), "--"])
+        parts.append(longtable(
+            r"\textbf{Table S15.} Coverage of the empirical intervals for the "
+            r"calibrated position, measured by leaving out one dataset at a "
+            r"time: every validation experiment of a dataset is scored against "
+            r"an interval built only from the errors of the other datasets. "
+            r"Rows are bands between floor and ceiling. Width is the median "
+            r"width of the 95\% interval, on the scale from no (0) to complete "
+            r"(1) rescue.",
+            ["Band", "Experiments", "Datasets", "90\\%", "95\\%", "99\\%",
+             "Width, 95\\%"], "lrrrrrr", rows, "tab:S15", size=r"\small"))
+
+        # S16 the real-data control experiments
+        rc = pd.read_csv(TABDIR / "real_controls.csv")
+        rows = [[esc(r.description), esc(r.series),
+                 "complete" if r.kind == "positive" else "none",
+                 f"{int(r.n_H)}/{int(r.n_D)}/{int(r.n_T)}",
+                 f"{int(r.n_p05)}",
+                 fmt(r.band, 2),
+                 "--" if pd.isna(r.position) else fmt(r.position, 2),
+                 "--" if pd.isna(r.lo95) else
+                 f"{fmt(max(r.lo95, 0.0), 2)}, {fmt(min(r.hi95, 1.0), 2)}"]
+                for r in rc.itertuples()]
+        parts.append(longtable(
+            r"\textbf{Table S16.} The 40 control experiments whose treated "
+            r"group is a real, separately handled group of known status. "
+            r"Truth: whether every disease gene is corrected (complete) or "
+            r"none is (none). Reference groups, analysis and intervals are "
+            r"those of the treatment experiments; the interval is truncated "
+            r"to the 0--1 range it estimates, and no position is given where "
+            r"the band between floor and ceiling was below 0.05.",
+            ["Control group", "Series", "Truth", "$n_H/n_D/n_T$",
+             "Disease genes", "Band", "Position", "95\\% interval"],
+            "p{5.0cm}llrrrrl", rows, "tab:S16", size=r"\small"))
+
         # supplementary figures
         for k, cap in FIGS_S.items():
             parts.append(r"\clearpage" "\n" r"\begin{center}" "\n"
@@ -535,6 +610,22 @@ its source table, are in the software repository.
                  .assign(set="autism model")]),
             "S13 counts vs CPM": pd.read_csv(
                 TABDIR / "normalisation_check.csv"),
+            "S14 selection rules": pd.read_csv(
+                TABDIR / "selection_rules.csv"),
+            "S15 interval coverage": pd.read_csv(
+                TABDIR / "v3_interval_coverage.csv"),
+            "S16 real controls": pd.read_csv(TABDIR / "real_controls.csv"),
+            "S17 control separation": pd.read_csv(
+                TABDIR / "real_controls_auc.csv"),
+            "S18 survey coding": pd.read_csv(TABDIR / "survey_coding.csv"),
+            "S19 refractory pairs": pd.read_csv(
+                TABDIR / "refractory_pairs.csv"),
+            "S20 refractory FDP": pd.read_csv(
+                TABDIR / "v3_refractory_fdp.csv"),
+            "S21 cohort readings": pd.read_csv(
+                TABDIR / "v3_cohort_robustness.csv"),
+            "S22 published re-reads": pd.read_csv(
+                TABDIR / "table1_rereads.csv"),
         }
         xl = ROOT / "paper" / "molecular_autism" / "additional_file_2.xlsx"
         with pd.ExcelWriter(xl) as w:

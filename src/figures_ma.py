@@ -368,29 +368,170 @@ def fig4():
     ax.set_xlabel("no longer significant (%)", fontsize=5.8)
     title(ax, "c", "Share")
 
-    # (d) calibrated position with its empirical interval
+    # (d) calibrated position with its empirical interval, truncated to the
+    # 0-1 range it estimates; arrows mark truncated ends, open symbols and
+    # grey intervals bands too narrow to be informative, daggers
+    # comparisons confounded by processing or by single clonal lines
+    from analyse_v3 import CONFOUNDED, UNINFORMATIVE_BAND
     ax = axes[3]
-    for j, rule in enumerate(RULES):
-        s = subp[subp["rule"] == rule].set_index("study")
-        for yy, k, _ in rows:
-            v = s.loc[k, "position"] if k in s.index else np.nan
-            if pd.notna(v):
-                ax.scatter([np.clip(v, -1.45, 2.45)], [yy + (j - 1.5) * 0.12],
-                           color=RULE_C[rule], s=3, lw=0, zorder=2)
     for yy, k, _ in rows:
         if k not in pos.index or pd.isna(pos.loc[k, "position"]):
+            ax.text(0.5, yy, "no position", ha="center", va="center",
+                    fontsize=4.6, color=INK3)
             continue
         r = pos.loc[k]
-        lo, hi = max(r["lo"], -1.5), min(r["hi"], 2.5)
-        ax.plot([lo, hi], [yy, yy], color=INK, lw=0.8, zorder=3)
-        ax.scatter([np.clip(r["position"], -1.45, 2.45)], [yy], color=INK,
-                   s=9, zorder=4, lw=0)
+        weak = r["band"] < UNINFORMATIVE_BAND
+        col = INK3 if weak else INK
+        lo, hi = max(r["lo"], 0.0), min(r["hi"], 1.0)
+        ax.plot([lo, hi], [yy, yy], color=col, lw=0.9, zorder=3)
+        for end, cut, sgn in ((lo, r["lo"] < 0, -1), (hi, r["hi"] > 1, 1)):
+            if cut:
+                ax.annotate("", xy=(end + sgn * 0.06, yy), xytext=(end, yy),
+                            arrowprops=dict(arrowstyle="-|>", lw=0.6,
+                                            color=col, mutation_scale=4),
+                            zorder=3)
+        x = float(np.clip(r["position"], -0.18, 1.18))
+        ax.scatter([x], [yy], s=10, zorder=4,
+                   facecolor="white" if weak else col, edgecolor=col, lw=0.7)
+        if k in CONFOUNDED:
+            ax.text(1.3, yy, r"$\dagger$", ha="left", va="center",
+                    fontsize=5.4, color=INK2)
     ax.axvline(0, color=ORANGE, lw=0.8, ls="--")
     ax.axvline(1, color=BLUE, lw=0.8, ls="--")
-    ax.set_xlim(-1.5, 2.5)
-    ax.set_xticks([-1, 0, 1, 2])
-    ax.set_xlabel("calibrated position", fontsize=5.8)
+    ax.set_xlim(-0.25, 1.4)
+    ax.set_xticks([0, 0.5, 1])
+    ax.set_xlabel("calibrated position (95% interval)", fontsize=5.8)
     title(ax, "d", "Position")
+    save(fig, "Fig5")
+
+
+# --------------------------------------------- Figure 4  real-data controls
+CONTROL_LABEL = {
+    "pc_fxs_ra": "Fragile X: WT + retinoic acid",
+    "pc_rtt_ngf": "Rett: WT + NGF",
+    "pc_fxs_nutlin": "Fragile X: WT + Nutlin-3",
+    "pc_fxs_rimonabant": "Fragile X: WT + rimonabant",
+    "pc_arid1b_fluox": r"$\it{Arid1b}$: WT + fluoxetine",
+    "pc_btbr_asiv": "BTBR: C57BL/6 + astragaloside IV",
+    "pc_vpa_notch": r"Valproate: unexposed + $\it{Notch1/2}$ deletion",
+    "pc_ds_lam_cx": "Down, cortex: WT + lamivudine",
+    "pc_ds_lam_hip": "Down, hippocampus: WT + lamivudine",
+    "pc_mia_hpc_f": "MIA, HPC, female: saline + PLX5622",
+    "pc_mia_hpc_m": "MIA, HPC, male: saline + PLX5622",
+    "pc_mia_pfc_f": "MIA, PFC, female: saline + PLX5622",
+    "pc_mia_pfc_m": "MIA, PFC, male: saline + PLX5622",
+    "pc_syngap1_ttk21": r"$\it{Syngap1}$: WT + CSP-TTK21",
+    "pc_fxs_cbd": "Fragile X: WT + cannabidiol",
+    "pc_shank3_cbd": r"$\it{Shank3}$: WT + cannabidiol",
+    "pc_sma_harmine": "SMA, muscle: WT + harmine",
+    "pc_top1": "Top1: WT + topotecan",
+    "pc_tsc2_eft508": r"$\it{TSC2}$: WT line + eFT-508",
+    "pc_tsc1_rapa": r"$\it{TSC1}$: WT line + rapamycin",
+    "pc_syngap1_saline": r"$\it{Syngap1}$: WT, saline not carrier",
+    "pc_dup_cross4": r"$\it{MECP2}$ dup.: WT, other cohort (4 w)",
+    "pc_dup_cross8": r"$\it{MECP2}$ dup.: WT, other cohort (8 w)",
+    "pc_cdkl5_b1": r"$\it{CDKL5}$: control line, other batch (1)",
+    "pc_cdkl5_b2": r"$\it{CDKL5}$: control line, other batch (2)",
+    "pc_g118e_npc": "MECP2 G118E: other WT clone, NPC neurons",
+    "pc_g118e_1m": "MECP2 G118E: other WT clone, 1 month",
+    "pc_g118e_2m": "MECP2 G118E: other WT clone, 2 months",
+    "pc_mds_noaso": "MDS neurons: control lines, no ASO (paired)",
+    "nc_syngap1_saline": r"$\it{Syngap1}$: Het, saline not carrier",
+    "nc_dup_nocre": r"$\it{MECP2}$ dup.: floxed, no Cre",
+    "nc_dup_cross4": r"$\it{MECP2}$ dup.: untreated, other cohort (4 w)",
+    "nc_dup_cross8": r"$\it{MECP2}$ dup.: untreated, other cohort (8 w)",
+    "nc_cdkl5_b1": r"$\it{CDKL5}$: mutant line, other batch (1)",
+    "nc_cdkl5_b2": r"$\it{CDKL5}$: mutant line, other batch (2)",
+    "nc_g118e_npc": "MECP2 G118E: other mutant clone, NPC neurons",
+    "nc_g118e_1m": "MECP2 G118E: other mutant clone, 1 month",
+    "nc_g118e_2m": "MECP2 G118E: other mutant clone, 2 months",
+    "nc_mds_noaso": "MDS neurons: MDS lines, no ASO (paired)",
+    "nc_top1": "Top1 loss + topotecan (target absent)",
+}
+
+
+def fig_controls():
+    """Real-data controls: calibrated positions where the truth is
+    complete (blue) or absent (orange) rescue, and gene-level separation
+    between real positive and negative controls against the prediction."""
+    from analyse_v3 import UNINFORMATIVE_BAND
+    t = pd.read_csv(TABDIR / "real_controls.csv")
+    a = pd.read_csv(TABDIR / "real_controls_auc.csv")
+    sections = [
+        ("Complete rescue: treated healthy", t[(t.kind == "positive") &
+                                               (t.source == "treated healthy")]),
+        ("Complete rescue: other batch, clone or vehicle",
+         t[(t.kind == "positive") & (t.source != "treated healthy")]),
+        ("No rescue", t[t.kind == "negative"]),
+    ]
+    rows, heads, y = [], [], 0.0
+    for head, sub in sections:
+        heads.append((y, head))
+        y += 1.1
+        for r in sub.itertuples():
+            rows.append((y, r))
+            y += 1.0
+        y += 0.3
+    ymax = y
+    fig = plt.figure(figsize=(FIG_W, 0.112 * ymax + 1.0))
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.25, 1], wspace=0.32,
+                          left=0.34, right=0.99, top=0.96, bottom=0.07)
+    ax = fig.add_subplot(gs[0, 0])
+    tidy(ax, grid="x")
+    ax.set_ylim(ymax - 0.2, -0.8)
+    ax.set_yticks([])
+    ax.spines["left"].set_visible(False)
+    for yy, head in heads:
+        ax.axhspan(yy - 0.55, yy + 0.55, color=GRID, lw=0, zorder=0)
+        ax.text(-0.02, yy, head, transform=ax.get_yaxis_transform(),
+                ha="right", va="center", fontsize=5.6, fontweight="bold",
+                color=INK)
+    for yy, r in rows:
+        col = BLUE if r.kind == "positive" else ORANGE
+        ax.text(-0.02, yy, CONTROL_LABEL.get(r.key, r.key),
+                transform=ax.get_yaxis_transform(), ha="right", va="center",
+                fontsize=5.0, color=INK2)
+        if pd.isna(r.position):
+            ax.text(0.5, yy, "no position", ha="center", va="center",
+                    fontsize=4.6, color=INK3)
+            continue
+        weak = r.band < UNINFORMATIVE_BAND
+        lo, hi = max(r.lo95, -0.5), min(r.hi95, 1.5)
+        ax.plot([lo, hi], [yy, yy], color=INK3 if weak else col, lw=0.9,
+                zorder=3)
+        ax.scatter([np.clip(r.position, -0.45, 1.45)], [yy], s=11, zorder=4,
+                   facecolor="white" if weak else col, edgecolor=col, lw=0.7)
+    ax.axvline(0, color=ORANGE, lw=0.8, ls="--")
+    ax.axvline(1, color=BLUE, lw=0.8, ls="--")
+    ax.set_xlim(-0.5, 1.5)
+    ax.set_xticks([0, 0.5, 1])
+    ax.set_xlabel("calibrated position (95% interval)", fontsize=5.8)
+    title(ax, "a", "Known outcome, real treated group")
+
+    ax = fig.add_subplot(gs[0, 1])
+    tidy(ax, grid="both")
+    for r in a.itertuples():
+        paired = "mds" in r.positive
+        human = any(s in r.positive for s in ("cdkl5", "g118e", "mds"))
+        ax.scatter([r.pred_auc_p05], [r.auc_p05], s=18, lw=0.7,
+                   facecolor="white" if paired else
+                   (GEN_C if human else NDD_C),
+                   edgecolor=GEN_C if human else NDD_C, zorder=3)
+    ax.plot([0.45, 1], [0.45, 1], color=INK3, lw=0.8)
+    ax.axhline(0.5, color=GREY, lw=0.6, ls=":")
+    ax.set_xlim(0.45, 1.0)
+    ax.set_ylim(0.45, 1.0)
+    ax.set_xlabel("AUC predicted for the design", fontsize=5.8)
+    ax.set_ylabel("AUC, real positive vs negative control", fontsize=5.8)
+    ax.set_aspect("equal")
+    from matplotlib.lines import Line2D
+    ax.legend(handles=[
+        Line2D([], [], marker="o", ls="", color=NDD_C, label="mice"),
+        Line2D([], [], marker="o", ls="", color=GEN_C, label="human lines"),
+        Line2D([], [], marker="o", ls="", markerfacecolor="white",
+               markeredgecolor=GEN_C, label="paired lines")],
+        loc="upper left", fontsize=5.4, handletextpad=0.2)
+    title(ax, "b", "Gene-level separation")
     save(fig, "Fig4")
 
 
@@ -470,7 +611,7 @@ def fig5():
                   "(last bin: 12 or more)")
     ax.set_ylabel("papers")
     title(ax, "d", f"Designs in the literature ({len(v)} papers)")
-    save(fig, "Fig5")
+    save(fig, "Fig6")
 
 
 # ------------------------------------------------- supplementary figures
@@ -644,7 +785,7 @@ def figS3():
     save(fig, "FigS3")
 
 
-FIGS = {"2": fig2, "3": fig3, "4": fig4, "5": fig5,
+FIGS = {"2": fig2, "3": fig3, "4": fig_controls, "5": fig4, "6": fig5,
         "S1": figS1, "S2": figS2, "S3": figS3}
 
 if __name__ == "__main__":

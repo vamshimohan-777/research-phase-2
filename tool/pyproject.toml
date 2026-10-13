@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rescuefloor"
+version = "1.0.0"
+description = "Floors, ceilings and resolution for transcriptomic rescue experiments"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Sireesha Puppala"}, {name = "Kasi Vamshi Mohan"},
+           {name = "Tanuku V. V. S. Sai Tejesh"}, {name = "Preetham Kota"},
+           {name = "Annabathula Yuva Dhanvanth"}]
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.scripts]
+rescuefloor = "rescuefloor.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rescuefloor*"]

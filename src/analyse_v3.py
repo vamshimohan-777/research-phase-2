@@ -239,7 +239,8 @@ def call_rates(n, g, both):
                 pc = d.loc[ok.values, f"pred_cr_{gate}_{rule}_c"]
                 okp = (pf.notna() & pc.notna()).values
                 f, c, pf, pc = f[okp], c[okp], pf[okp], pc[okp]
-                row = dict(set=name, gate=gate, rule=rule, n=int(ok.sum()),
+                # n is the number of datasets the medians are taken over
+                row = dict(set=name, gate=gate, rule=rule, n=int(okp.sum()),
                            floor_med=f.median(), floor_q25=f.quantile(.25),
                            floor_q75=f.quantile(.75), ceil_med=c.median(),
                            ceil_q25=c.quantile(.25), ceil_q75=c.quantile(.75),
@@ -265,6 +266,14 @@ def call_rates(n, g, both):
             float((nf >= 10).mean()), src)
         nfp = d["emp_cr_n_p05"]
         put(f"{name}_null_p05_genes_median", float(nfp.median()), src)
+        # FDR floors only where the null experiments had >= 30 FDR genes,
+        # the rule used for every AUC
+        big = d[d["emp_cr_n_fdr05"] >= 30]
+        put(f"{name}_fdr30_n", int(len(big)), src)
+        for rule in RULES:
+            for side, lab in (("n", "floor"), ("c", "ceil")):
+                v = big[f"emp_cr_fdr05_{rule}_{side}"].dropna()
+                put(f"{name}_fdr30_{rule}_{lab}_med", float(v.median()), src)
     t = pd.DataFrame(rows)
     t.to_csv(TABDIR / "v3_call_rates.csv", index=False)
     # floor rises as the signature weakens
@@ -591,6 +600,19 @@ def _validation_frame():
     return d
 
 
+def position_interval(pos, band, level=0.95, v=None):
+    """Empirical prediction interval for a calibrated position, from the
+    validation errors of splits whose band lies within 0.1 of this one, at
+    most four units per group. Returns (lo, hi, number of splits)."""
+    if v is None:
+        v = _validation_frame()
+        v = v[v["m"] <= 4]
+    near = v[(v["band_mean"] - band).abs() <= 0.1]["err"].dropna()
+    a = (1 - level) / 2
+    return (pos - float(near.quantile(1 - a)), pos - float(near.quantile(a)),
+            len(near))
+
+
 def position_validation():
     """Calibrated position against the known fraction rescued."""
     src = "position_validation_raw.csv"
@@ -638,11 +660,9 @@ def cohort_positions():
             continue
         pos = float(np.nanmean(s["position"]))
         band = float(np.nanmean(s["ceiling"] - s["floor"]))
-        near = v[(v["band_mean"] - band).abs() <= 0.1]["err"].dropna()
-        lo = pos - float(near.quantile(.975))
-        hi = pos - float(near.quantile(.025))
+        lo, hi, n_near = position_interval(pos, band, 0.95, v)
         row = dict(study=study, position=pos, band=band, lo=lo, hi=hi,
-                   n_validation=len(near),
+                   n_validation=n_near,
                    pos_min=float(np.nanmin(s["position"])),
                    pos_max=float(np.nanmax(s["position"])))
         if study in pooled.index and pd.notna(
@@ -679,6 +699,594 @@ def cohort_positions():
         list(asd.loc[asd["position"].isna(), "study"]), src)
     put("cohortpos_asd_below_floor_keys",
         list(asd.loc[asd["hi"] < 0, "study"]), src)
+
+
+# experiments whose comparison is confounded by something other than the
+# treatment: BTBR (untreated group processed differently) and the human
+# experiments, each a single corrected or treated line against a single
+# mutant line, so that clonal differences add to every group difference
+CONFOUNDED = {"btbr_asiv": "processing",
+              "cdkl5_abe1": "single line", "cdkl5_abe2": "single line",
+              "kdm5c_wnt16": "single line", "kdm5c_wnt32": "single line",
+              "rtt_t158m_e2ko": "single line", "tsc1_rapa": "single line",
+              "tsc2_eft508": "single line"}
+UNINFORMATIVE_BAND = 0.25
+
+
+def classify_positions(t, level=0.95, v=None):
+    """Category of each experiment at a given interval level: no position
+    (band <= 0.05), uninformative (band < 0.25), excludes no rescue,
+    excludes complete rescue, or neither."""
+    out = []
+    for r in t.itertuples():
+        if not np.isfinite(r.position):
+            cat, lo, hi = "no position", np.nan, np.nan
+        else:
+            lo, hi, _ = position_interval(r.position, r.band, level, v)
+            if r.band < UNINFORMATIVE_BAND:
+                cat = "uninformative"
+            elif lo > 0 and hi < 1:
+                cat = "excludes both"
+            elif lo > 0:
+                cat = "excludes no rescue"
+            elif hi < 1:
+                cat = "excludes complete"
+            else:
+                cat = "neither"
+        out.append(dict(study=r.study, level=level, lo=lo, hi=hi,
+                        category=cat))
+    return pd.DataFrame(out)
+
+
+def cohort_robustness():
+    """The cohort read at 90, 95 and 99% intervals, with and without the
+    confounded experiments, counted by experiment and by GEO series; and
+    intervals truncated to 0-1 for display."""
+    src = ("v3_cohort_positions.csv; cohort_predicted.csv; "
+           "position_validation_raw.csv")
+    t = pd.read_csv(TABDIR / "v3_cohort_positions.csv")
+    groups = cohort_groups()
+    t = t[t["study"].map(groups).isin(AUTISM_GROUPS)].copy()
+    series = pd.read_csv(TABDIR / "cohort_predicted.csv").set_index(
+        "study")["series"]
+    t["series"] = t["study"].map(series)
+    v = _validation_frame()
+    v = v[v["m"] <= 4]
+    rows = []
+    for level in (0.90, 0.95, 0.99):
+        c = classify_positions(t, level, v).merge(t[["study", "series",
+                                                     "position", "band"]])
+        c["confound"] = c["study"].map(CONFOUNDED).fillna("none")
+        rows.append(c)
+        lv = int(level * 100)
+        for scope, sub in (("all", c), ("unconfounded", c[c.confound == "none"])):
+            for cat in ("no position", "uninformative", "excludes no rescue",
+                        "excludes complete", "excludes both", "neither"):
+                s = sub[sub.category == cat]
+                put(f"robust_{scope}_{lv}_{cat.replace(' ', '_')}_exp",
+                    int(len(s)), src)
+                put(f"robust_{scope}_{lv}_{cat.replace(' ', '_')}_series",
+                    int(s["series"].nunique()), src)
+                put(f"robust_{scope}_{lv}_{cat.replace(' ', '_')}_keys",
+                    list(s["study"]), src)
+            put(f"robust_{scope}_{lv}_n_exp", int(len(sub)), src)
+            put(f"robust_{scope}_{lv}_n_series", int(sub["series"].nunique()),
+                src)
+        # the reading without the uninformative category, as first reported
+        ex_none = c[(c["lo"] > 0)]
+        put(f"robust_all_{lv}_lo_gt0_exp", int(len(ex_none)), src)
+        put(f"robust_all_{lv}_lo_gt0_series",
+            int(ex_none["series"].nunique()), src)
+        ex_c = c[(c["hi"] < 1)]
+        put(f"robust_all_{lv}_hi_lt1_exp", int(len(ex_c)), src)
+        put(f"robust_all_{lv}_hi_lt1_series", int(ex_c["series"].nunique()),
+            src)
+    r = pd.concat(rows, ignore_index=True)
+    r["lo_trunc"] = r["lo"].clip(0, 1)
+    r["hi_trunc"] = r["hi"].clip(0, 1)
+    r.to_csv(TABDIR / "v3_cohort_robustness.csv", index=False)
+    # experiments within 0.1 of the decision boundary at 95%
+    c95 = r[r.level == 0.95]
+    near = c95[(c95["lo"].abs() < 0.1) | ((c95["hi"] - 1).abs() < 0.1)]
+    put("robust_95_near_boundary_keys", list(near["study"]), src)
+    # series contributing several experiments, and shared reference groups
+    per = t.groupby("series")["study"].apply(list)
+    put("robust_series_with_several_experiments",
+        {k: v for k, v in per.items() if len(v) > 1}, src)
+
+
+def interval_coverage():
+    """Leave-one-dataset-out coverage of the empirical position intervals:
+    each validation split gets the interval built from the other datasets'
+    errors at a similar band, and we count how often it contains the known
+    fraction rescued."""
+    src = "position_validation_raw.csv (leave one dataset out)"
+    v = _validation_frame()
+    v = v[(v["m"] <= 4)].dropna(subset=["err", "band_mean", "mean_pos"])
+    rows = []
+    for g, sub in v.groupby("gse"):
+        rest = v[v["gse"] != g]
+        for r in sub.itertuples():
+            near = rest.loc[(rest["band_mean"] - r.band_mean).abs() <= 0.1,
+                            "err"]
+            if len(near) < 50:
+                continue
+            row = dict(gse=g, set=r.set, band=r.band_mean, pi=r.pi,
+                       pos=r.mean_pos, n_near=len(near))
+            for lev in (0.90, 0.95, 0.99):
+                a = (1 - lev) / 2
+                lo = r.mean_pos - near.quantile(1 - a)
+                hi = r.mean_pos - near.quantile(a)
+                row[f"cover{int(lev * 100)}"] = bool(lo <= r.pi <= hi)
+                row[f"width{int(lev * 100)}"] = float(hi - lo)
+            rows.append(row)
+    c = pd.DataFrame(rows)
+    c["bin"] = pd.cut(c["band"], BAND_BINS)
+    tab = (c.groupby("bin", observed=True)
+           .agg(n=("pi", "size"), datasets=("gse", "nunique"),
+                cover90=("cover90", "mean"), cover95=("cover95", "mean"),
+                cover99=("cover99", "mean"), width95=("width95", "median"))
+           .reset_index())
+    tab["bin"] = tab["bin"].astype(str)
+    tab.to_csv(TABDIR / "v3_interval_coverage.csv", index=False)
+    for lev in (90, 95, 99):
+        put(f"coverage_lodo_{lev}", float(c[f"cover{lev}"].mean()), src)
+        put(f"coverage_lodo_{lev}_ndd",
+            float(c.loc[c.set == "ndd", f"cover{lev}"].mean()), src)
+        for pi, s in c.groupby("pi"):
+            put(f"coverage_lodo_{lev}_pi{pi:g}", float(s[f"cover{lev}"].mean()),
+                src)
+    put("coverage_lodo_n", int(len(c)), src)
+    put("coverage_lodo_datasets", int(c["gse"].nunique()), src)
+    for r in tab.itertuples():
+        put(f"coverage_lodo_bin_{r.bin}", [float(r.cover90), float(r.cover95),
+                                           float(r.cover99), int(r.n)], src)
+
+
+def mouse_nulls():
+    """The construction run in mouse brain, in the treatment series' own
+    healthy and untreated groups, and the headline metric validated
+    (run_mouse_nulls.py)."""
+    f = TABDIR / "mouse_nulls.csv"
+    if not f.exists():
+        return
+    src = "mouse_nulls.csv; p05_validation.csv; p05_validation_disjoint.csv"
+    t = pd.read_csv(f)
+    groups = cohort_groups()
+    a = t[t["study"].map(groups).isin(AUTISM_GROUPS)]
+    put("mousenull_n", int(len(t)), src)
+    put("mousenull_series", int(t["series"].nunique()), src)
+    put("mousenull_asd_n", int(len(a)), src)
+    put("mousenull_asd_series", int(a["series"].nunique()), src)
+    put("mousenull_m_range", [int(t["m"].min()), int(t["m"].max())], src)
+    for lab, d in (("all", t), ("asd", a)):
+        for col in ("auc_all", "auc_p05", "pred_auc_p05"):
+            v = d[col].dropna()
+            if len(v):
+                put(f"mousenull_{lab}_{col}_median", float(v.median()), src)
+                put(f"mousenull_{lab}_{col}_range",
+                    [float(v.min()), float(v.max())], src)
+        for rule in RULES:
+            v = d[f"p05_{rule}_n"].dropna()
+            if len(v):
+                put(f"mousenull_{lab}_floor_{rule}_median", float(v.median()),
+                    src)
+                put(f"mousenull_{lab}_ceil_{rule}_median",
+                    float(d[f"p05_{rule}_c"].median()), src)
+                put(f"mousenull_{lab}_floor_{rule}_pred",
+                    float(d[f"pred_p05_{rule}_n"].median()), src)
+    ok = t.dropna(subset=["auc_p05", "pred_auc_p05"])
+    if len(ok) > 2:
+        put("mousenull_pred_vs_obs",
+            [float(np.corrcoef(ok["pred_auc_p05"], ok["auc_p05"])[0, 1]),
+             float((ok["pred_auc_p05"] - ok["auc_p05"]).abs().mean()),
+             int(len(ok))], src)
+        put("mousenull_pred_bias",
+            float((ok["pred_auc_p05"] - ok["auc_p05"]).median()), src)
+    t.to_csv(TABDIR / "v3_mouse_nulls.csv", index=False)
+
+    v = TABDIR / "p05_validation.csv"
+    if v.exists():
+        p = pd.read_csv(v).dropna(subset=["obs_auc_p05", "pred_auc_p05"])
+        # the datasets of the analysis, not every series ever built
+        keep = set(pd.read_csv(TABDIR / "ndd_corpus_results.csv")["gse"]) | \
+            set(pd.read_csv(TABDIR / "corpus_results.csv")["gse"])
+        p = p[p["gse"].isin(keep)]
+        put("p05val_n", int(len(p)), src)
+        put("p05val_r", float(np.corrcoef(p["pred_auc_p05"],
+                                          p["obs_auc_p05"])[0, 1]), src)
+        put("p05val_mae",
+            float((p["pred_auc_p05"] - p["obs_auc_p05"]).abs().mean()), src)
+        put("p05val_bias",
+            float((p["pred_auc_p05"] - p["obs_auc_p05"]).median()), src)
+        for s in ("ndd", "general"):
+            d = p[p["set"] == s]
+            if len(d) > 2:
+                put(f"p05val_{s}_r",
+                    float(np.corrcoef(d["pred_auc_p05"],
+                                      d["obs_auc_p05"])[0, 1]), src)
+                put(f"p05val_{s}_n", int(len(d)), src)
+    dj = TABDIR / "p05_validation_disjoint.csv"
+    if dj.exists():
+        q = pd.read_csv(dj)
+        g = q.groupby("gse")[["pred_auc_p05", "obs_auc_p05"]].mean().dropna()
+        if len(g) > 2:
+            put("p05val_disjoint_r",
+                float(np.corrcoef(g["pred_auc_p05"],
+                                  g["obs_auc_p05"])[0, 1]), src)
+            put("p05val_disjoint_mae",
+                float((g["pred_auc_p05"] - g["obs_auc_p05"]).abs().mean()),
+                src)
+            put("p05val_disjoint_n", int(len(g)), src)
+
+
+def thesis_variance():
+    """How much of the variation in reported rescue shares is accounted for
+    by the criterion and the design, before anything about the treatment is
+    known. Over the 33 autism-model experiments x four criteria, a linear
+    model of the reported share on the criterion, then on the criterion with
+    the design-predicted floor and ceiling (slopes free per criterion), then
+    adding the experiment itself (which absorbs the treatment's effect and
+    everything else about the study)."""
+    src = "v3_cohort_calls.csv (linear models)"
+    c = pd.read_csv(TABDIR / "v3_cohort_calls.csv")
+    groups = cohort_groups()
+    c = c[(c["gate"] == "p05")
+          & c["study"].map(groups).isin(AUTISM_GROUPS)]
+    c = c.dropna(subset=["observed", "floor", "ceiling"])
+    y = c["observed"].to_numpy()
+
+    def r2(X):
+        beta, *_ = np.linalg.lstsq(X, y, rcond=None)
+        return float(1 - ((y - X @ beta) ** 2).sum()
+                     / ((y - y.mean()) ** 2).sum())
+    crit = pd.get_dummies(c["rule"]).to_numpy(float)
+    f = c["floor"].to_numpy()[:, None]
+    ce = c["ceiling"].to_numpy()[:, None]
+    study = pd.get_dummies(c["study"]).to_numpy(float)
+    put("thesis_n_rows", int(len(c)), src)
+    put("thesis_n_experiments", int(c["study"].nunique()), src)
+    put("thesis_r2_criterion", r2(crit), src)
+    put("thesis_r2_criterion_design", r2(np.c_[crit, crit * f, crit * ce]),
+        src)
+    put("thesis_r2_criterion_study", r2(np.c_[crit, study]), src)
+    put("thesis_r2_full", r2(np.c_[crit, crit * f, crit * ce, study]), src)
+    rng = np.random.default_rng(0)
+    keys = c["study"].unique()
+    bs = []
+    for _ in range(2000):
+        pick = rng.choice(keys, len(keys), replace=True)
+        sub = pd.concat([c[c["study"] == k] for k in pick])
+        yy = sub["observed"].to_numpy()
+        X = np.c_[pd.get_dummies(sub["rule"]).to_numpy(float),
+                  pd.get_dummies(sub["rule"]).to_numpy(float)
+                  * sub["floor"].to_numpy()[:, None],
+                  pd.get_dummies(sub["rule"]).to_numpy(float)
+                  * sub["ceiling"].to_numpy()[:, None]]
+        beta, *_ = np.linalg.lstsq(X, yy, rcond=None)
+        bs.append(1 - ((yy - X @ beta) ** 2).sum()
+                  / ((yy - yy.mean()) ** 2).sum())
+    put("thesis_r2_criterion_design_ci",
+        [float(np.quantile(bs, .025)), float(np.quantile(bs, .975))], src)
+
+
+def nexmif_design():
+    """Floor and ceiling of a one-unit-per-group design read with the
+    Nexmif study's criterion, measured on the treatment series."""
+    f = TABDIR / "table1_nexmif_design.csv"
+    if not f.exists():
+        return
+    from scipy.stats import mannwhitneyu
+    src = "table1_nexmif_design.csv"
+    t = pd.read_csv(f)
+    fl = t.loc[t["kind"] == "floor", "within30"].to_numpy()
+    ce = t.loc[t["kind"] == "ceiling", "within30"].to_numpy()
+    put("nexmif_design_floor_median_iqr",
+        [float(np.quantile(fl, q)) for q in (.5, .25, .75)], src)
+    put("nexmif_design_ceil_median_iqr",
+        [float(np.quantile(ce, q)) for q in (.5, .25, .75)], src)
+    put("nexmif_design_auc",
+        float(mannwhitneyu(ce, fl).statistic / (len(ce) * len(fl))), src)
+    per = []
+    for k, s in t.groupby("study"):
+        a = s.loc[s["kind"] == "ceiling", "within30"].to_numpy()
+        b = s.loc[s["kind"] == "floor", "within30"].to_numpy()
+        per.append(mannwhitneyu(a, b).statistic / (len(a) * len(b)))
+    put("nexmif_design_auc_per_design",
+        [float(np.median(per)), float(np.min(per)), float(np.max(per))], src)
+    put("nexmif_design_n_designs", int(t["study"].nunique()), src)
+    rep = 58 / 125
+    put("nexmif_design_floor_ge_reported", float((fl >= rep).mean()), src)
+    put("nexmif_design_ceil_ge_reported", float((ce >= rep).mean()), src)
+    md = t.loc[t["kind"] == "floor"].groupby("study")["moved"].median()
+    put("nexmif_design_moved_floor",
+        [float(md.median()), float(md.min()), float(md.max())], src)
+
+
+def real_controls():
+    """Real-data positive and negative controls (run_real_controls.py):
+    how often the reading excludes no rescue when the truth is complete
+    (sensitivity) or absent (false positives), how often intervals cover
+    the truth, and gene-level separation between real positive and
+    negative controls against the separation predicted for the design."""
+    f = TABDIR / "real_controls.csv"
+    if not f.exists():
+        return
+    src = "real_controls.csv; real_controls_auc.csv"
+    t = pd.read_csv(f)
+    t["truth"] = (t["kind"] == "positive").astype(float)
+    t["informative"] = t["band"] >= UNINFORMATIVE_BAND
+    t["paired"] = t["key"].str.contains("mds")
+    t["clone"] = t["key"].str.contains("g118e|cdkl5")
+    for kind in ("positive", "negative"):
+        k = t[t["kind"] == kind]
+        put(f"rc_{kind}_n", int(len(k)), src)
+        put(f"rc_{kind}_series", int(k["series"].nunique()), src)
+        put(f"rc_{kind}_with_position", int(k["position"].notna().sum()), src)
+        put(f"rc_{kind}_informative", int(k["informative"].sum()), src)
+        for src_kind, s in k.groupby("source"):
+            tag = {"treated healthy": "th", "inactive treatment": "inact"} \
+                .get(src_kind, "ob")
+            put(f"rc_{kind}_{tag}_n", int(len(s)), src)
+            put(f"rc_{kind}_{tag}_position_median",
+                float(s["position"].median()), src)
+            put(f"rc_{kind}_{tag}_position_range",
+                [float(s["position"].min()), float(s["position"].max())], src)
+        for lev in (90, 95, 99):
+            for scope, s in (("all", k), ("informative", k[k.informative]),
+                             ("informative_unpaired",
+                              k[k.informative & ~k.paired]),
+                             ("informative_no_clone",
+                              k[k.informative & ~k.paired & ~k.clone])):
+                s = s.dropna(subset=[f"lo{lev}"])
+                exn = s[f"lo{lev}"] > 0
+                exc = s[f"hi{lev}"] < 1
+                cover = (s[f"lo{lev}"] <= s["truth"]) & \
+                    (s["truth"] <= s[f"hi{lev}"])
+                put(f"rc_{kind}_{scope}_{lev}_excl_none", [int(exn.sum()),
+                                                           int(len(s))], src)
+                put(f"rc_{kind}_{scope}_{lev}_excl_complete",
+                    [int(exc.sum()), int(len(s))], src)
+                put(f"rc_{kind}_{scope}_{lev}_cover", [int(cover.sum()),
+                                                       int(len(s))], src)
+                put(f"rc_{kind}_{scope}_{lev}_excl_none_keys",
+                    list(s.loc[exn, "key"]), src)
+                put(f"rc_{kind}_{scope}_{lev}_excl_complete_keys",
+                    list(s.loc[exc, "key"]), src)
+    for k, r in t.set_index("key").iterrows():
+        for c in ("position", "band", "lo95", "hi95", "pred_auc_p05",
+                  "n_H", "n_D", "n_T"):
+            put(f"rc_{k}_{c}", None if pd.isna(r[c]) else float(r[c]), src)
+    a = pd.read_csv(TABDIR / "real_controls_auc.csv")
+    for r in a.itertuples():
+        put(f"rcauc_{r.positive}", [float(r.auc_p05), float(r.pred_auc_p05),
+                                    int(r.n_p05)], src)
+    up = a[~a["positive"].str.contains("mds")]
+    put("rcauc_unpaired_range", [float(up["auc_p05"].min()),
+                                 float(up["auc_p05"].max())], src)
+    put("rcauc_unpaired_pred_range", [float(up["pred_auc_p05"].min()),
+                                      float(up["pred_auc_p05"].max())], src)
+    put("rcauc_unpaired_n", int(len(up)), src)
+    put("rcauc_unpaired_shortfall_median",
+        float((up["pred_auc_p05"] - up["auc_p05"]).median()), src)
+
+
+def table1_rereads():
+    """The Table 1 studies read against their own floors
+    (run_table1_rereads.py)."""
+    f = TABDIR / "table1_rereads.csv"
+    if not f.exists():
+        return
+    src = "table1_rereads.csv; table1_mds_bootstrap.csv; table1_nexmif*.csv"
+    m = pd.read_csv(f).set_index("arm")
+    for arm, r in m.iterrows():
+        tag = (arm.replace(" ", "_").replace("(", "").replace(")", "")
+               .replace(",", ""))
+        put(f"t1_mds_{tag}_direction_p05", float(r["obs_p05_direction"]), src)
+        put(f"t1_mds_{tag}_pos_p05", float(r["emp_pos_p05_mean"]), src)
+        put(f"t1_mds_{tag}_model_floor_direction",
+            float(r["model_floor_p05_direction"]), src)
+        put(f"t1_mds_{tag}_n_p05", int(r["n_p05"]), src)
+        put(f"t1_mds_{tag}_n_fdr05", int(r["n_fdr05"]), src)
+    b = pd.read_csv(TABDIR / "table1_mds_bootstrap.csv")
+    for c in ("pos1", "pos2"):
+        put(f"t1_mds_boot_{c}", [float(b[c].median()),
+                                 float(b[c].quantile(.025)),
+                                 float(b[c].quantile(.975))], src)
+    g = pd.read_csv(TABDIR / "table1_nexmif.csv")
+    s = pd.read_csv(TABDIR / "table1_nexmif_sims.csv")
+    for name, d in g.groupby("source"):
+        put(f"t1_nexmif_{name}_genes_found", int(len(d)), src)
+        put(f"t1_nexmif_{name}_genes_any_pair16",
+            int((d["pairs_16fold"] > 0).sum()), src)
+        put(f"t1_nexmif_{name}_sd_pctile_median",
+            float(d["healthy_sd_pctile"].median()), src)
+        ss = s[s["source"] == name]
+        put(f"t1_nexmif_{name}_sim_selected_median",
+            float(ss["n_selected"].median()), src)
+    from run_table1_rereads import nexmif_table
+    t = nexmif_table()
+    rep = (t["NEX"] - t["WT"]).abs() <= 0.3 * t["WT"]
+    put("t1_nexmif_genes", int(len(t)), src)
+    put("t1_nexmif_within30", int(rep.sum()), src)
+
+
+def refractory_tests():
+    """Holm-corrected pair tests, the direct same- versus different-
+    treatment contrast, minimum detectable overlap, and the false-discovery
+    proportion of refractory lists (run_refractory_tests.py)."""
+    f = TABDIR / "refractory_pairs.csv"
+    if not f.exists():
+        return
+    src = "refractory_pairs.csv; refractory_contrast.csv; refractory_fdp.csv"
+    t = pd.read_csv(f)
+    for r in t.itertuples():
+        put(f"refr_{r.a}", dict(jaccard=float(r.jaccard),
+                                null_mean=float(r.null_mean),
+                                z=float(r.z), p=float(r.p),
+                                p_holm=float(r.p_holm),
+                                min_core=float(r.min_detectable_core),
+                                shared=int(r.shared_disease_genes)), src)
+    put("refr_holm_survivors", list(t.loc[t["p_holm"] < 0.05, "a"]), src)
+    put("refr_min_core_range", [float(t["min_detectable_core"].min()),
+                                float(t["min_detectable_core"].max())], src)
+    d = t[~t["same_treatment"]]
+    put("refr_diff_min_core", [float(d["min_detectable_core"].min()),
+                               float(d["min_detectable_core"].max())], src)
+    c = pd.read_csv(TABDIR / "refractory_contrast.csv").set_index("scope")
+    for s, r in c.iterrows():
+        put(f"refr_contrast_{s}", [float(r["z_difference"]), float(r["p"])],
+            src)
+    fd = pd.read_csv(TABDIR / "refractory_fdp.csv")
+    med = fd.groupby(["gate", "n", "prevalence"])[["fdp", "sensitivity"]] \
+        .median().reset_index()
+    med.to_csv(TABDIR / "v3_refractory_fdp.csv", index=False)
+    for r in med.itertuples():
+        put(f"refr_fdp_{r.gate}_n{r.n}_prev{r.prevalence:g}",
+            [float(r.fdp), float(r.sensitivity)], src)
+    asd = fd[fd["category"] == "idiopathic autism"]
+    for r in asd.groupby(["gate", "n", "prevalence"])["fdp"].median() \
+            .reset_index().itertuples():
+        put(f"refr_fdp_asd_{r.gate}_n{r.n}_prev{r.prevalence:g}",
+            float(r.fdp), src)
+
+
+def survey_floors():
+    """The survey papers coded by survey_code.py, and the floor that
+    applies to each paper's own selection (adjusted or unadjusted) and
+    group size, from the median neurodevelopmental signature
+    (design_curve_ndd_raw.csv)."""
+    f = TABDIR / "survey_coding.csv"
+    if not f.exists():
+        return
+    src = "survey_coding.csv; design_curve_ndd_raw.csv; survey_code_check.csv"
+    c = pd.read_csv(f)
+    put("surveycode_n", int(len(c)), src)
+    for k, v in c["selection"].value_counts().items():
+        put(f"surveycode_selection_{k.replace(' ', '_')}", int(v), src)
+    put("surveycode_fc_stated", int(c["fc_cutoff"].notna().sum()), src)
+    put("surveycode_fc_median", float(c["fc_cutoff"].median()), src)
+    for k, v in c["criterion"].value_counts().items():
+        put(f"surveycode_criterion_{k.replace(' ', '_')}", int(v), src)
+    has_geo = c["gses"].astype(str).str.contains("GSE")
+    put("surveycode_geo", int(has_geo.sum()), src)
+    put("surveycode_values_deposited",
+        int((c["deposited_values"] == True).sum()), src)  # noqa: E712
+    raw = pd.read_csv(TABDIR / "design_curve_ndd_raw.csv")
+    grid = sorted(raw["n"].unique())
+    med = raw.groupby("n").median(numeric_only=True)
+    rows = []
+    for r in c.dropna(subset=["n_best"]).itertuples():
+        nn = min(grid, key=lambda g: abs(g - r.n_best))
+        gate = "fdr05" if r.selection == "adjusted" else "p05"
+        row = dict(pmcid=r.pmcid, n=r.n_best, n_grid=nn, gate=gate,
+                   criterion=r.criterion)
+        for rule in RULES:
+            row[f"floor_{rule}"] = med.loc[nn, f"cr_{gate}_{rule}_n"]
+            row[f"ceil_{rule}"] = med.loc[nn, f"cr_{gate}_{rule}_c"]
+        rows.append(row)
+    t = pd.DataFrame(rows)
+    t.to_csv(TABDIR / "v3_survey_floors.csv", index=False)
+    put("surveyfloor_papers", int(len(t)), src)
+    put("surveyfloor_fdr_papers", int((t["gate"] == "fdr05").sum()), src)
+    for rule in RULES:
+        put(f"surveyfloor_{rule}_median", float(t[f"floor_{rule}"].median()),
+            src)
+        put(f"surveyfloor_{rule}_iqr",
+            [float(t[f"floor_{rule}"].quantile(.25)),
+             float(t[f"floor_{rule}"].quantile(.75))], src)
+    chk = TABDIR / "survey_code_check.csv"
+    if chk.exists():
+        k = pd.read_csv(chk)
+        for col in ("selection_ok", "fc_ok"):
+            put(f"surveycode_check_{col}", [int(k[col].sum()),
+                                            int(k[col].notna().sum())], src)
+
+
+def selection_rules():
+    """Floors, ceilings and AUC under each selection rule, over the
+    datasets where the rule selects at least 30 genes in the null
+    experiments (run_selection_rules.py)."""
+    f = TABDIR / "selection_rules.csv"
+    if not f.exists():
+        return
+    t = pd.read_csv(f)
+    src = "selection_rules.csv"
+    rows = []
+    for rule, s in t.groupby("rule"):
+        s = s[s["n_selected"] >= 30]
+        row = dict(rule=rule, datasets=int(len(s)),
+                   genes_median=float(s["n_selected"].median()),
+                   auc_median=float(s["auc"].median()))
+        for r in RULES:
+            row[f"{r}_floor"] = float(s[f"{r}_floor"].median())
+            row[f"{r}_ceil"] = float(s[f"{r}_ceil"].median())
+        rows.append(row)
+        for k, v in row.items():
+            if k != "rule":
+                put(f"selrule_{rule}_{k}", v, src)
+    pd.DataFrame(rows).to_csv(TABDIR / "v3_selection_rules.csv", index=False)
+
+
+RELIABLE_AUC = 0.8     # pre-specified: gene-level calls "reliable"
+
+
+def reliability(n):
+    """How many datasets, designs and experiments reach the pre-specified
+    AUC of 0.8 among the genes a study classifies (at least 30 genes)."""
+    src = ("ndd_corpus_results.csv; auc_p05.csv; design_curve_ndd_raw.csv; "
+           "cohort_predicted.csv; cohort_calls.csv")
+    thr = RELIABLE_AUC
+    put("reliable_threshold", thr, "pre-specified")
+    for cat, d in (("ndd", n),
+                   ("asd", n[n["category"] == "idiopathic autism"]),
+                   ("gen", n[n["category"] == "genetic condition"])):
+        put(f"reliable_{cat}_p05", int((d["auc_p05"] >= thr).sum()), src)
+        put(f"reliable_{cat}_fdr", int((d["emp_ratio_gated"] >= thr).sum()),
+            src)
+        put(f"reliable_{cat}_n", int(len(d)), src)
+    # by signature strength: median true effect above or below 0.5 SD
+    for lab, d in (("strong", n[n["G_median_abs_mu"] >= 0.5]),
+                   ("weak", n[n["G_median_abs_mu"] < 0.5])):
+        put(f"reliable_sig_{lab}_n", int(len(d)), src)
+        put(f"reliable_sig_{lab}_p05", int((d["auc_p05"] >= thr).sum()), src)
+    raw = pd.read_csv(TABDIR / "design_curve_ndd_raw.csv")
+    asd = set(n.loc[n["category"] == "idiopathic autism", "gse"])
+    per = raw.groupby(["n", "gse"])[["auc_ratio_p05", "auc_ratio_gated"]] \
+        .mean().reset_index()
+    rows = []
+    for nn, s in per.groupby("n"):
+        rows.append(dict(n=int(nn),
+                         p05=int((s["auc_ratio_p05"] >= thr).sum()),
+                         fdr=int((s["auc_ratio_gated"] >= thr).sum()),
+                         p05_asd=int((s.loc[s.gse.isin(asd),
+                                            "auc_ratio_p05"] >= thr).sum()),
+                         n_datasets=int(s["gse"].nunique())))
+    t = pd.DataFrame(rows)
+    t.to_csv(TABDIR / "v3_reliable_by_n.csv", index=False)
+    for r in t.itertuples():
+        put(f"reliable_design_n{r.n}", [r.p05, r.fdr, r.p05_asd,
+                                         r.n_datasets], src)
+    p = pd.read_csv(TABDIR / "cohort_predicted.csv")
+    c = pd.read_csv(TABDIR / "cohort_calls.csv").set_index("study")
+    groups = cohort_groups()
+    p = p[p["study"].map(groups).isin(AUTISM_GROUPS)].copy()
+    p["obs_n_fdr05"] = p["study"].map(c["obs_n_fdr05"])
+    ok_p = p["auc_ratio_p05"] >= thr
+    ok_f = (p["auc_ratio_gated"] >= thr) & (p["obs_n_fdr05"] >= 30)
+    put("reliable_cohort_p05_exp", int(ok_p.sum()), src)
+    put("reliable_cohort_p05_series", int(p.loc[ok_p, "series"].nunique()),
+        src)
+    put("reliable_cohort_fdr_exp", int(ok_f.sum()), src)
+    put("reliable_cohort_fdr_series", int(p.loc[ok_f, "series"].nunique()),
+        src)
+    put("reliable_cohort_fdr_keys", list(p.loc[ok_f, "study"]), src)
+    from ndd_datasets import STUDIES
+    species = {s.key: s.species for s in STUDIES}
+    mouse = p["study"].map(species) == "mouse"
+    put("reliable_cohort_mouse_fdr_exp", int((ok_f & mouse).sum()), src)
+    put("reliable_cohort_mouse_n", int(mouse.sum()), src)
+    put("reliable_cohort_n_series", int(p["series"].nunique()), src)
 
 
 def autism_subsets(n):
@@ -812,6 +1420,17 @@ def main():
     cohort()
     position_validation()
     cohort_positions()
+    cohort_robustness()
+    interval_coverage()
+    reliability(n)
+    real_controls()
+    table1_rereads()
+    nexmif_design()
+    mouse_nulls()
+    thesis_variance()
+    selection_rules()
+    survey_floors()
+    refractory_tests()
     replication()
     replication_asd()
     normalisation_check()

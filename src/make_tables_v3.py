@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import sys
 
+import numpy as np
 import pandas as pd
 
 from config import ROOT, TABDIR
@@ -146,11 +147,11 @@ MA_HEAD = r"""\begin{sidewaystable}
 \fontsize{7}{8}\selectfont
 \setlength{\tabcolsep}{2.5pt}
 \renewcommand{\arraystretch}{0.9}
-\begin{tabular*}{\textheight}{@{\extracolsep\fill}lllrrrr@{}}
+\begin{tabular*}{\textheight}{@{\extracolsep\fill}lllrrrrrl@{}}
 \toprule
- & & & & FDR & AUC, disease & Position \\
+ & & & & FDR & AUC, disease & Floor, & Position & \\
 Model, tissue & Intervention & Series & $n_H/n_D/n_T$ & genes & (all) genes &
-(95\% interval) \\
+ceiling & (95\% interval) & Reading \\
 \midrule
 """
 
@@ -167,7 +168,13 @@ MA_FOOT_COMMON = (
     r"genes at the study's design, among disease genes at $p<0.05$ and over "
     r"all genes. Position: reported shares placed between floor (0) and "
     r"ceiling (1), averaged over the four criteria, with a 95\% interval from "
-    r"validation experiments; --, band between floor and ceiling below 0.05.")
+    r"validation experiments, truncated to the 0--1 range it estimates; --, "
+    r"band between floor and ceiling below 0.05. Floor, ceiling: share of "
+    r"disease genes an untreated and a completely rescued group would be "
+    r"credited with, averaged over the four criteria. Reading: excludes no "
+    r"rescue, excludes complete rescue, neither, or uninformative where the "
+    r"band is below 0.25. $\dagger$, the comparison is confounded by the "
+    r"processing of one group or by the use of single clonal lines.")
 
 MA_TABLES = [
     ("Treatment experiments in mouse models of autism-associated conditions",
@@ -225,14 +232,27 @@ def main():
     print(f"written -> {f}")
 
 
+READING = {"excludes no rescue": "excludes none",
+           "excludes complete": "excludes complete",
+           "excludes both": "excludes both", "neither": "neither",
+           "uninformative": "uninformative", "no position": ""}
+
+
 def rows_ma(groups):
+    from analyse_v3 import CONFOUNDED, RULES
     p = pd.read_csv(TABDIR / "cohort_predicted.csv").set_index("study")
     pos = pd.read_csv(TABDIR / "v3_cohort_positions.csv").set_index("study")
+    rb = pd.read_csv(TABDIR / "v3_cohort_robustness.csv")
+    cat = rb[rb["level"] == 0.95].set_index("study")["category"].to_dict()
+    cc = pd.read_csv(TABDIR / "v3_cohort_calls.csv")
+    cc = cc[cc["gate"] == "p05"]
+    floors = cc.groupby("study")["floor"].mean()
+    ceils = cc.groupby("study")["ceiling"].mean()
     lines = []
     for g, (head, items) in enumerate(groups):
         if g:
             lines.append(r"\addlinespace")
-        lines.append(rf"\multicolumn{{7}}{{@{{}}l}}{{\textit{{{head}}}}} \\")
+        lines.append(rf"\multicolumn{{9}}{{@{{}}l}}{{\textit{{{head}}}}} \\")
         for key, gse, model, iv in items:
             r = p.loc[key]
             n = f"{int(r['n_H'])}/{int(r['n_D'])}/{int(r['n_T'])}"
@@ -240,12 +260,17 @@ def rows_ma(groups):
             auc = f"{r['auc_ratio_p05']:.2f} ({r['auc_ratio']:.2f})"
             q = pos.loc[key] if key in pos.index else None
             if q is not None and pd.notna(q["position"]):
-                position = (f"{num(q['position'])} ({num(q['lo'])}, "
-                            f"{num(q['hi'])})")
+                lo, hi = max(q["lo"], 0.0), min(q["hi"], 1.0)
+                position = (f"{float(np.clip(q['position'], 0, 1)):.2f} "
+                            f"({lo:.2f}, {hi:.2f})")
+                band = f"{floors.loc[key]:.2f}, {ceils.loc[key]:.2f}"
             else:                       # band between floor and ceiling < 0.05
-                position = "--"
+                position, band = "--", "--"
+            read = READING.get(cat.get(key, ""), "")
+            if key in CONFOUNDED:
+                read += r"$\dagger$"
             lines.append(f"{model} & {iv} & {gse} & {n} & {fdr} & {auc} & "
-                         f"{position} \\\\")
+                         f"{band} & {position} & {read} \\\\")
     return "\n".join(lines)
 
 

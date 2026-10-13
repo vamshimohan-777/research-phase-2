@@ -1,0 +1,46 @@
+pmcid,sample,selection_ok,fc_ok,criterion_manual,note
+PMC12581908,1,True,,undefined,85% restored to wild-type expression
+PMC13424587,1,True,True,not a rescue claim,
+PMC12847787,1,True,False,reversal,missed |LFC| > 0.5 (first parser)
+PMC12521519,1,True,True,not a rescue claim,correction for cell composition
+PMC9587301,1,True,,undefined,
+PMC13614324,1,True,True,reversal,DEG overlap model vs treated
+PMC12993044,1,True,False,other,RRHO; missed 1.15-fold (first parser)
+PMC12703183,1,True,,reversal,genes up in disease reversed by ASO
+PMC13566568,1,True,True,reversal,Venn of reversely regulated DEGs
+PMC12465171,1,True,True,reversal,
+PMC12822184,1,True,True,not a rescue claim,
+PMC12713031,1,True,,undefined,
+PMC13595869,1,True,True,reversal,
+PMC12732672,1,True,True,direction,opposite change with log2FC > 0.1 called reversed
+PMC13111271,1,True,True,reversal,Venn of opposite DEGs
+PMC13013513,1,True,True,reversal,
+PMC11268521,1,True,True,undefined,
+PMC11880483,1,True,True,venn,restored to baseline
+PMC11555823,1,True,,direction,sign of ratio flipped
+PMC11907847,1,True,True,reversal,
+PMC10440922,2,,,reversal,up by IL-1b and down by treatment
+PMC13091345,2,,,venn,
+PMC12137815,2,,,venn,
+PMC13214455,2,,False,not a rescue claim,missed >= 2-fold in claim
+PMC12965246,2,,,undefined,
+PMC13532663,2,,True,venn,
+PMC12638830,2,,,not a rescue claim,
+PMC13220873,2,,,undefined,
+PMC13197774,2,,,ratio,>= 25% restoration
+PMC11423211,2,,,not a rescue claim,methylation
+PMC12321762,2,,True,reversal,co-regulated DEGs reversed
+PMC13343772,2,,,reversal,
+PMC13039344,2,,True,venn,no longer differentially expressed
+PMC8347363,2,,True,ratio,highly and partially rescued defined in methods
+PMC11883833,2,,,reversal,significantly suppressed toward naive
+PMC11382881,2,,True,undefined,
+PMC13552753,2,,,reversal,Venn of reversed DEGs
+PMC11252487,2,,True,reversal,overlap of DEG lists
+PMC12462980,2,,False,undefined,fold change cut-off of 1 coded
+PMC13253082,2,,True,undefined,
+PMC12782165,2,,False,venn,4-fold applies to a heat-map subset
+PMC13633273,2,,,undefined,
+PMC10630881,2,,,undefined,
+PMC12398073,2,,,undefined,
+PMC13253266,2,,,undefined,

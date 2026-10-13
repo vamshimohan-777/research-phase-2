@@ -700,17 +700,25 @@ STUDIES = STUDIES + ASD_STUDIES
 def build(study: NDDStudy, min_cpm: float = 1.0):
     """Return (logx, sample_table) for one study, restricted to H/D/T."""
     df, arm = LOADERS[study.key]()
+    return build_frame(df, arm, study.normalised, study.unit_is_sample,
+                       min_cpm, name=study.key)
+
+
+def build_frame(df, arm, normalised=False, unit_is_sample=True,
+                min_cpm: float = 1.0, name=""):
+    """(logx, sample_table) from a table and a column -> arm map; the path
+    every study and every control experiment goes through."""
     keep_cols = [c for c, a in arm.items() if a in ("H", "D", "T")]
-    assert keep_cols, f"{study.key}: no arms mapped"
+    assert keep_cols, f"{name}: no arms mapped"
     df = df[keep_cols].apply(pd.to_numeric, errors="coerce").dropna(how="any")
     if df.index.duplicated().any():
         df = df.groupby(level=0).sum()
 
     st = pd.DataFrame({"arm": [arm[c] for c in df.columns]}, index=df.columns)
     # one animal per library: the unit is the sample
-    st["donor"] = st.index if study.unit_is_sample else st["arm"]
+    st["donor"] = st.index if unit_is_sample else st["arm"]
 
-    if study.normalised:
+    if normalised:
         x = df.clip(lower=0)
         keep = (x > 1).sum(axis=1) >= int(st["arm"].value_counts().min())
         logx = np.log2(x.loc[keep] + 1.0)

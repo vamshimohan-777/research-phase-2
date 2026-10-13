@@ -19,24 +19,39 @@ samples (no rescue), with the same reference groups.
 
 * Among the disease genes studies classify (p < 0.05), gene-level calls
   separate complete from absent rescue with a median AUC of 0.72 in 26
-  neurodevelopmental datasets, but 0.57 in idiopathic autism. Reliable calls
-  need genes passing FDR < 0.05, which no idiopathic autism dataset provides
-  at typical sizes.
+  neurodevelopmental datasets, but 0.57 in idiopathic autism. Against a
+  pre-specified threshold of 0.80, calls are reliable in 8 of 26 datasets and
+  16 of 33 treatment experiments, and in no idiopathic autism dataset.
 * Depending on the criterion, an untreated group would be credited with
   rescuing 16-75% of disease genes (the floor); in idiopathic autism almost as
   many as a completely effective treatment (the ceiling).
 * Floors, ceilings and resolution are predictable from the healthy and
   disease groups alone (r = 0.94 for resolution on samples not used for the
   prediction).
-* 33 treatment experiments in autism models (24 GEO series; 26 experiments in
-  mice, 7 in human cells): in 22 of the 26 mouse experiments fewer than 1% of
-  genes passed FDR < 0.05. Against their own floors, reported shares excluded
-  no rescue in 10, fell short of complete rescue in 5, were compatible with
-  anything from no to complete rescue in 15 and could not be placed in 3.
+* The criterion and the design together account for 60% (95% CI 52-77%) of
+  the variation in the shares the 33 treatment experiments report, before
+  anything about the treatment is known.
+* 40 control experiments with real, separately handled treated groups of
+  known status: the reading finds complete rescue in 15 of 18 informative
+  controls, and reports rescue that is not there only where the treated group
+  is a separate clone. Gene by gene, separation falls about 0.3 of AUC short
+  of what the design predicts whenever the treated group comes from a
+  separate cohort, batch or clone.
+* 33 treatment experiments in autism models (24 GEO series; 26 in mice, 7 in
+  human cells): in 22 of the 26 mouse experiments fewer than 1% of genes
+  passed FDR < 0.05. Against their own floors at 95% intervals, reported
+  shares excluded no rescue in 9 experiments, fell short of complete rescue in
+  5, were compatible with anything in 9, and carried too little information to
+  place in 10. Five of the 9 are confounded by processing or single clonal
+  lines; 4 from 2 series survive both.
+* Of five published studies whose criteria the paper uses as examples, three
+  deposited enough data to be placed against their own floors, and all three
+  were compatible with no rescue.
 * Refractory gene lists overlapped beyond what effect size predicts only when
-  the same treatment was repeated (MECP2-duplication antisense, p = 0.04;
-  CDKL5 base editing in two batches of the same lines, p < 0.001), not between
-  different treatments of the same model and tissue.
+  the same treatment was repeated, and after correcting across the six pairs
+  only CDKL5 base editing in two batches of the same lines survives
+  (p < 0.001). Where a tenth of genes are truly refractory, four in five genes
+  on such a list are in truth rescued at three units per group.
 * Series that deposited only normalised values: converting raw counts to
   counts per million changed calibrated positions little (r = 0.97, median
   absolute difference 0.016 over 26 experiments).
@@ -57,8 +72,31 @@ samples (no rescue), with the same reference groups.
 | Replication of refractory lists | `run_replication.py` (SMA), `run_replication_asd.py` (autism models) | `replication.csv`, `replication_asd.csv` |
 | Counts against counts per million | `run_normalisation_check.py` | `normalisation_check.csv` |
 | Literature survey | `survey_mine.py`, `survey_geo.py` | `v3_survey.csv`, `survey_precision_check.csv` |
+| Controls with real treated groups | `run_real_controls.py` | `real_controls.csv`, `real_controls_auc.csv` |
+| Published studies re-read against their floors | `run_table1_rereads.py` | `table1_rereads.csv`, `table1_nexmif*.csv` |
+| Selection rules studies use | `run_selection_rules.py` | `selection_rules.csv` |
+| Coding of every surveyed paper | `survey_code.py` | `survey_coding.csv` |
+| Refractory lists: correction, power, false discovery | `run_refractory_tests.py` | `refractory_pairs.csv`, `refractory_fdp.csv` |
+| Constructed experiments in mouse brain; validation of the headline metric | `run_mouse_nulls.py` | `mouse_nulls.csv`, `p05_validation*.csv` |
 | Every quoted number | `analyse_v3.py` | `results/tables/v3_numbers.json` |
 | Molecular Autism figures, tables, supplement | `figures_ma.py`, `make_tables_v3.py --ma`, `make_supplementary_v3.py --ma`, `make_data_refs.py` | `paper/molecular_autism/` |
+
+## The tool
+
+`tool/` is an installable package, `rescuefloor`, built from the analysis
+modules by `src/make_tool.py` so that it cannot drift from them;
+`src/test_tool.py` checks that it reproduces the paper's floors.
+
+```bash
+pip install ./tool
+rescuefloor counts.tsv --healthy WT1,WT2,WT3 --disease KO1,KO2,KO3
+```
+
+It reports, from the healthy and disease groups alone, the floor and ceiling
+of each criterion, the separation attainable at that design, whether the band
+is wide enough to read a share against at all, and the group size a target
+separation would need. Given `--treated`, it also places the reported share
+between its floor and ceiling. See `tool/README.md`.
 
 ## Reproducing
 

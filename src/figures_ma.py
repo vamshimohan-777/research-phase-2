@@ -530,7 +530,7 @@ def fig_controls():
         Line2D([], [], marker="o", ls="", color=GEN_C, label="human lines"),
         Line2D([], [], marker="o", ls="", markerfacecolor="white",
                markeredgecolor=GEN_C, label="paired lines")],
-        loc="upper left", fontsize=5.4, handletextpad=0.2)
+        loc="lower right", fontsize=5.4, handletextpad=0.2)
     title(ax, "b", "Gene-level separation")
     save(fig, "Fig4")
 

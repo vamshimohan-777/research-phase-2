@@ -1,0 +1,2750 @@
+[
+ {
+  "gse": "GSE267250",
+  "n": 30,
+  "title": "Transcriptomics integrated with metabolomics reveals partial molecular mechanisms of nutritional risk and neurodevelopment in children with congenital heart disease",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE275241",
+  "n": 18,
+  "title": "Genome engineering of primary and pluripotent stem cell-derived hepatocytes for modeling liver tumor formation",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE213555",
+  "n": 41,
+  "title": "Molecular and pathological characterisation of diffuse large B-cell lymphomas in children with Nijmegen breakage syndrome",
+  "disorder": "Microcephaly / cortical malformation"
+ },
+ {
+  "gse": "GSE269105",
+  "n": 13,
+  "title": "Investigation of Chimeric Transcripts Derived from LINE-1 and Alu Retrotransposons in Cerebellar Tissues of Individuals with Autism Spectrum Disorder (ASD)",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE275048",
+  "n": 16,
+  "title": "The CoREST complex is a therapeutic vulnerability in malignant peripheral nerve sheath tumors (RNA-Seq)",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE240976",
+  "n": 64,
+  "title": "Decidual-tissue resident memory T cells protect against nonprimary human cytomegalovirus infection at the maternal-fetal interface",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE229989",
+  "n": 8,
+  "title": "Targeted disruption of BCL11A-XL specific zinc finger motif for de-repression of fetal globin expression",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE252447",
+  "n": 15,
+  "title": "RING1 missense variants reveal sensitivity of DNA damage repair to H2A monoubiquitination dosage during neurogenesis [bulk RNA-seq]",
+  "disorder": "Microcephaly / cortical malformation"
+ },
+ {
+  "gse": "GSE226204",
+  "n": 37,
+  "title": "Neurological Cockayne Syndrome Results from R-Loops Induced by Stalled RNA Polymerase II during Transcription Elongation",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE261846",
+  "n": 74,
+  "title": "ARID1A-BAF coordinates ZIC2 genomic occupancy for epithelial to mesenchymal transition in cranial neural crest lineage commitment.",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE233914",
+  "n": 12,
+  "title": "Mutant Huntingtin impairs neurodevelopment in human brain organoids through CHCHD2-mediated neurometabolic failure [NGN2]",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE233895",
+  "n": 24,
+  "title": "Mutant Huntingtin impairs neurodevelopment in human brain organoids through CHCHD2-mediated neurometabolic failure [organoids]",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE263574",
+  "n": 8,
+  "title": "CBLL1 promotes endometrial stromal cell senescence via inhibiting PTEN in recurrent spontaneous abortion",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE269899",
+  "n": 18,
+  "title": "Identification of resistance mechanisms to small-molecule inhibition of YAP/TEAD-regulated transcription [RNA-seq]",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE251708",
+  "n": 24,
+  "title": "MDA-MB-468 cells treated with docetaxel or EZH2i+AKTi II",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE250632",
+  "n": 12,
+  "title": "MDA-MB-468 cells treated with docetaxel or EZH2i+AKTi I",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE245394",
+  "n": 70,
+  "title": "Evaluating TF-target gene interactions in the placenta using siRNA knockdowns",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE244460",
+  "n": 12,
+  "title": "Interferon Regulatory Factor 4 Modulates Epigenetic Silencing and Cancer-Critical Pathways in Melanoma Cells",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE237454",
+  "n": 14,
+  "title": "Gene regulation profiling by KMT2D under different glucose conditions in HNSCC (RNAseq)",
+  "disorder": "Kabuki syndrome"
+ },
+ {
+  "gse": "GSE270880",
+  "n": 24,
+  "title": "TSPO deficiency promotes the progression of malignant peripheral sheath tumors by regulating the G2/M phase of the cell cycle via CDK1",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE208574",
+  "n": 15,
+  "title": "Modeling 16p13.11 deletions in patient stem cell derived neurons",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE263180",
+  "n": 29,
+  "title": "Identification of Differential Expression Genes of Blood Leukocytes for Schizophrenia",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE137614",
+  "n": 96,
+  "title": "Transcriptomic profiling of Neural Progenitors Cell and Neural Crest Cell Differentiation of Wild-Type and TSC2-Knockout Cultures from the Pluripotent State",
+  "disorder": "Tuberous sclerosis"
+ },
+ {
+  "gse": "GSE260642",
+  "n": 72,
+  "title": "Cytokine stimulated keratinocytes (TCF4 KD)",
+  "disorder": "Pitt-Hopkins syndrome"
+ },
+ {
+  "gse": "GSE221178",
+  "n": 42,
+  "title": "Integrative multi-omics analysis reveals conserved cell-projection deficits in human Down syndrome brains [TotalRNAseq]",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE230627",
+  "n": 20,
+  "title": "A bi-steric mTORC1-selective inhibitor overcomes drug resistance in breast cancer",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE268103",
+  "n": 12,
+  "title": "DPYSL2/CRMP2 isoform B knockout in human iPSC-derived glutamatergic neurons confirms its role in mTOR signaling and neurodevelopmental disorders",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE255434",
+  "n": 37,
+  "title": "A transcriptomic approach for the evaluation of  risk biomarkers in adolescents with a history of a traumatic childhood",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE212671",
+  "n": 20,
+  "title": "Transcriptome-wide analysis of CRISPR-edited iPSC-derived glioma models",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE266990",
+  "n": 16,
+  "title": "Haploinsufficient phenotypes promote selection of PTEN and ARID1A deficient clones in human colon.",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE253244",
+  "n": 20,
+  "title": "Increased Endothelial Sclerostin Caused by Elevated DSCAM Mediates Multiple Trisomy 21 (Down Syndrome) Phenotypes",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE249891",
+  "n": 12,
+  "title": "RNA seq in IPSCs derived dopaminergic neurons comparison of SNORD116MD versus control",
+  "disorder": "Prader-Willi syndrome"
+ },
+ {
+  "gse": "GSE253958",
+  "n": 18,
+  "title": "Methylation of the epigenetic regulator KMT2D by SMYD2 contributes to therapeutic response in hormone-dependent breast cancer [KMT2D_KI_RNA]",
+  "disorder": "Kabuki syndrome"
+ },
+ {
+  "gse": "GSE253957",
+  "n": 12,
+  "title": "Methylation of the epigenetic regulator KMT2D by SMYD2 contributes to therapeutic response in hormone-dependent breast cancer [SMYD2_KD_RNA]",
+  "disorder": "Kabuki syndrome"
+ },
+ {
+  "gse": "GSE255344",
+  "n": 12,
+  "title": "KMT9 is an actionable target in muscle-invasive bladder cancer",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE242205",
+  "n": 18,
+  "title": "Intrahepatic immune microenvironment contributes to spontaneous tolerance in pediatric liver transplantation recipients",
+  "disorder": "Tuberous sclerosis"
+ },
+ {
+  "gse": "GSE228834",
+  "n": 9,
+  "title": "Biallelic loss-of-function variants of ZFTRAF1 cause neurodevelopmental disorder with microcephaly and hypotonia",
+  "disorder": "Microcephaly / cortical malformation"
+ },
+ {
+  "gse": "GSE230714",
+  "n": 12,
+  "title": "MECP2 directly interacts with RNA polymerase II to modulate transcription in human neurons [RNA-Seq]",
+  "disorder": "Rett syndrome"
+ },
+ {
+  "gse": "GSE255541",
+  "n": 45,
+  "title": "Neratinib, a pan ERBB/HER inhibitor, restores sensitivity of PTEN-null, BRAFV600E melanoma to BRAF/MEK inhibition",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE232554",
+  "n": 61,
+  "title": "FOXA2/AP-1 drives prostate cancer lineage plasticity [RNA-seq]",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE263107",
+  "n": 32,
+  "title": "Multiomic Analyses Reveal New Targets of Polycomb Repressor Complex 2 in Schwann Lineage Cells and Malignant Peripheral Nerve Sheath Tumors - RNAseq",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE229554",
+  "n": 13,
+  "title": "Evaluating the effects of PTEN loss-driven cell transformation",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE247024",
+  "n": 18,
+  "title": "m1A inhibition fuels oncolytic virus-elicited antitumor immunity via downregulating PD-L1 expression",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE217832",
+  "n": 8,
+  "title": "Human cytomegalovirus dysregulates neurodevelopmental pathways in cerebral organoids",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE249544",
+  "n": 48,
+  "title": "Phenotypical states modulate sensitivity and transcriptional reprogramming in patient-derived glioblastoma cells in response to temozolomide and radiation therapy. [RNA-Seq]",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE172221",
+  "n": 44,
+  "title": "A genetic mouse model of malignant peripheral nerve sheath tumor with postnatal Nf1 and p53 loss recapitulates the histology and transcriptome of human tumors",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE229614",
+  "n": 24,
+  "title": "Functionally-instructed modifiers of response to ATR inhibition in experimental glioma",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE262030",
+  "n": 51,
+  "title": "Pharmacogenomic synthetic lethal screens reveal hidden vulnerabilities and new therapeutic approaches for treatment of NF1-associated tumor",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE261691",
+  "n": 24,
+  "title": "7q11.23 CNV alters ribosomal biogenesis, mTOR and neuronal intrinsic excitability [RNA-seq]",
+  "disorder": "Williams syndrome"
+ },
+ {
+  "gse": "GSE213410",
+  "n": 12,
+  "title": "RNA-seq of hESCs and hiPSCs treated with 5-OXO-ETE and Calcitriol, respectively",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE259222",
+  "n": 12,
+  "title": "Deleterious, protein-altering variants in the transcriptional coregulator ZMYM3 in 27 individuals with a neurodevelopmental delay phenotype [RNA-seq]",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE256268",
+  "n": 42,
+  "title": "Transcriptomic Profiling of Plasma Extracellular Vesicles Enables Reliable Annotation of the Cancer-specific Transcriptome and Molecular Subtype (tumor tissues)",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE229834",
+  "n": 24,
+  "title": "The Role of KDM2A and H3K36me2 Demethylation in Modulating MAPK Signaling during Neurodevelopment [RNA-seq]",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE241621",
+  "n": 39,
+  "title": "Mutation-specific pathophysiological mechanisms of AFF3 differently influence transcriptome profiles",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE225210",
+  "n": 8,
+  "title": "Combined inhibition of TOP1 and PARP: a synergistic therapeutic strategy for PTEN-deficient glioblastoma",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE254556",
+  "n": 36,
+  "title": "Joubert Syndrome-derived induced pluripotent stem cells show altered neuronal differentiation in vitro",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE223370",
+  "n": 243,
+  "title": "G-quadruplex DNA structure is a positive regulator of MYC transcription",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE247990",
+  "n": 18,
+  "title": "Transcriptional Consequences of Trisomy 21 on Neural Induction",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE247890",
+  "n": 23,
+  "title": "A multidimensional atlas of human glioblastoma-like organoids reveals highly coordinated molecular networks and effective drugs [RNA-seq]",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE196443",
+  "n": 10,
+  "title": "Transcriptomic analysis of human foetal hearts with or without Down Syndrome",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE251967",
+  "n": 39,
+  "title": "Crnic Institute Human Trisome Project - JAK inhibition in Down syndrome: PolyA RNAseq from whole blood",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE235704",
+  "n": 50,
+  "title": "A SWI/SNF-dependent transcriptional regulation mediated by POU2AF2/C11orf53 at enhancer",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE237539",
+  "n": 8,
+  "title": "Transcriptome study of MX1 overexpression on down syndrome derived aminocytes(DSACs)",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE240600",
+  "n": 8,
+  "title": "Identification and characterization of pathogenic ZNF687 variant in acute myeloid leukemia",
+  "disorder": "Kabuki syndrome"
+ },
+ {
+  "gse": "GSE208353",
+  "n": 15,
+  "title": "An iPSC-derived neuronal model of DNAJC6 parkinsonism reveals neurodevelopmental and synaptic vesicle recycling defects",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE218676",
+  "n": 26,
+  "title": "Spatially coordinated heterochromatinization of long synaptic genes in fragile X syndrome [RNA-seq]",
+  "disorder": "Fragile X syndrome"
+ },
+ {
+  "gse": "GSE203647",
+  "n": 11,
+  "title": "Neurofibromatosis 1 mutation impairs human induced pluripotent stem cell-derived microglia function",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE249273",
+  "n": 53,
+  "title": "EPAS1-mutated paragangliomas are associated with hemoglobin disorders",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE230789",
+  "n": 9,
+  "title": "NUDT2 loss-of-function variants are associated with a recessive neurodevelopmental disease with mental retardation, movement disorder and peripheral neuropathy",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE246058",
+  "n": 70,
+  "title": "Somatic mutations of MLL4/COMPASS induce cytoplasmic localization providing insight into cancer prognosis and treatment",
+  "disorder": "Kabuki syndrome"
+ },
+ {
+  "gse": "GSE238213",
+  "n": 24,
+  "title": "A de novo Missense Mutation in PPP2R5D Alters Dopamine Pathways and Morphology of iPSC-derived Midbrain Neurons",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE218688",
+  "n": 18,
+  "title": "Variants in ZFX Cause an X-linked Neurodevelopmental Disorder with Recurrent Facial Gestalt",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE171572",
+  "n": 18,
+  "title": "RNA and phosphoprotein profiles of TP53- and PTEN-knockouts in MCF10A at baseline and responding to DNA damage",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE247084",
+  "n": 18,
+  "title": "Co-repressor CDYL confers forebrain identity to human cortical organoids by negatively regulating NNAT [RNA-Seq]",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE196109",
+  "n": 125,
+  "title": "An epigenetic barrier sets the timing of human neuronal maturation",
+  "disorder": "Kleefstra syndrome"
+ },
+ {
+  "gse": "GSE236742",
+  "n": 18,
+  "title": "Bi-steric mTORC1 inhibitors induce apoptotic cell death in tumor models with hyperactivated mTORC1",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE234795",
+  "n": 16,
+  "title": "REST and Impaired Neural Stress Resistance in Bipolar Disorder",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE196073",
+  "n": 18,
+  "title": "An epigenetic barrier in neural progenitor cells and early neurons set the timing of human neuronal maturation [RNA-seq]",
+  "disorder": "Kleefstra syndrome"
+ },
+ {
+  "gse": "GSE243702",
+  "n": 19,
+  "title": "Synergistic roles of DYRK1A and GATA1 in trisomy 21 megakaryopoiesis",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE246886",
+  "n": 24,
+  "title": "MTOR modulation induces selective perturbations in histone methylation which influence the anti-proliferative effects of mTOR inhibitors [RNA-Seq]",
+  "disorder": "Tuberous sclerosis"
+ },
+ {
+  "gse": "GSE239407",
+  "n": 12,
+  "title": "PDGFR\u03b2 signaling cooperates with \u03b2-catenin to modulate c-Abl and biologic behavior of desmoid-type fibromatosis [RNA-seq II]",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE214882",
+  "n": 32,
+  "title": "FMRP phosphorylation modulates neuronal translation through YTHDF1",
+  "disorder": "Fragile X syndrome"
+ },
+ {
+  "gse": "GSE246263",
+  "n": 54,
+  "title": "Targeting NHE6 gene expression identifies lysosome and neurodevelopmental mechanisms in Christianson Syndrome cell model",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE239412",
+  "n": 24,
+  "title": "Translatome analysis of Tuberous Sclerosis Complex 1 patient-derived isogenic neural progenitor cells reveal rapamycin-dependent and independent alterations",
+  "disorder": "Tuberous sclerosis"
+ },
+ {
+  "gse": "GSE236761",
+  "n": 20,
+  "title": "Translatome analysis in postmortem brain-derived samples from Autism Spectrum Disorder affected individuals",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE246135",
+  "n": 24,
+  "title": "Spliceosome malfunction causes neurodevelopmental disorders with overlapping features (human)",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE245515",
+  "n": 8,
+  "title": "KDM5-mediated transcriptional activation of ribosomal protein genes alters translation efficiency to regulate mitochondrial metabolism II.",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE159896",
+  "n": 20,
+  "title": "Repurposing FDA-approved drugs for the treatment of malignant peripheral nerve sheath tumors",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE229842",
+  "n": 10,
+  "title": "RAAS-Deficient Organoids Reveal that Delayed Angiogenesis Is The Pathomechanism Underlying Autosomal Recessive Renal Tubular Dysplasia",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE245121",
+  "n": 23,
+  "title": "TREX tetramer disruption alters RNA processing necessary for corticogenesis in THOC6 Intellectual Disability Syndrome",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE208440",
+  "n": 12,
+  "title": "Choroid plexus defects in Down syndrome brain organoids enhance neurotropism of SARS-CoV-2",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE199009",
+  "n": 24,
+  "title": "COX17 acetylation via MOF-KANSL complex promotes mitochondrial integrity and function",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE209953",
+  "n": 30,
+  "title": "Localized condensation of the cBAF remodeler is governed by ARID1A/B and is required for transcriptional activation [RNA-seq]",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE158897",
+  "n": 118,
+  "title": "Cohesin-mediated chromatin folding dynamics and transcriptional interactions",
+  "disorder": "Cornelia de Lange syndrome"
+ },
+ {
+  "gse": "GSE244091",
+  "n": 40,
+  "title": "Integrated multi-omics reveals mTOR-LPL-driven dysregulated lipid metabolism induces neuronal hyperexcitability in human microglia of tuberous sclerosis complex",
+  "disorder": "Tuberous sclerosis"
+ },
+ {
+  "gse": "GSE184915",
+  "n": 10,
+  "title": "MRNAs and non-coding RNAs expression in human placental tissue with Hemoglobin Bart's  Hydrops Fetalis Syndrome",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE211063",
+  "n": 24,
+  "title": "KDM5C safeguards the appropriate timing of early neurodevelopment [RNA-seq]",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE211101",
+  "n": 148,
+  "title": "Regulation of cohesin loop extrusion underlies changes in enhancer-promoter interactions during pancreatic cell differentiation",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE225068",
+  "n": 10,
+  "title": "Lysine methylation of EHMT1/GLP as a molecular switch to reprogram transcription networks in prostate cancer [RNA-seq UNC0642]",
+  "disorder": "Kleefstra syndrome"
+ },
+ {
+  "gse": "GSE201770",
+  "n": 20,
+  "title": "Lysine methylation of EHMT1/GLP as a molecular switch to reprogram transcription networks in prostate cancer [RNA-seq]",
+  "disorder": "Kleefstra syndrome"
+ },
+ {
+  "gse": "GSE224687",
+  "n": 130,
+  "title": "Transposable elements are co-opted as oncogenic regulatory elements by lineage-specific transcription factors in prostate cancer",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE241903",
+  "n": 9,
+  "title": "Rapamycin mitigates Valproic Acid-induced teratogenicity in human and animal models by suppressing AP-1-mediated senescence",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE229657",
+  "n": 9,
+  "title": "FAM120A couples SREBP-dependent transcription and splicing of lipogenesis enzymes downstream of mTORC1",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE214548",
+  "n": 9,
+  "title": "Multiplex Epigenome Editing of MECP2 to Rescue Rett Syndrome Neurons (RNA-Seq)",
+  "disorder": "Rett syndrome"
+ },
+ {
+  "gse": "GSE212990",
+  "n": 30,
+  "title": "Transcript buffering and 3\u02b9UTR lengthening are shaped during human neurodevelopment by shifts in mRNA stability and microRNA load",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE226584",
+  "n": 12,
+  "title": "Activation of AKT induces EZH2-mediated \u03b2-catenin trimethylation in colorectal cancer. [RNA-Seq]",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE222442",
+  "n": 8,
+  "title": "Using human pluripotent stem cells to dissect the molecular basis of human pharyngeal endoderm development [RNA-seq]",
+  "disorder": "22q11.2 deletion"
+ },
+ {
+  "gse": "GSE237022",
+  "n": 15,
+  "title": "KAT6A mutations in Arboleda-Tham syndrome affect regulation and expression of HOXC genes [RNA-seq]",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE214327",
+  "n": 16,
+  "title": "Human CELF4 RNA immunoprecipitation (RIP)",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE214272",
+  "n": 42,
+  "title": "Human fetal neocortex polysome fractions over development",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE196449",
+  "n": 34,
+  "title": "Context-dependent perturbations in chromatin folding and the transcriptome by cohesin and related factors [RNA-seq]",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE228378",
+  "n": 10,
+  "title": "Human pluripotent stem cell-derived astrocyte model in fragile X syndrome",
+  "disorder": "Fragile X syndrome"
+ },
+ {
+  "gse": "GSE237363",
+  "n": 8,
+  "title": "EBF2 links KMT2D-mediated H3K4me1 to suppress pancreatic cancer progression via upregulating KLLN [RNA-seq]",
+  "disorder": "Kabuki syndrome"
+ },
+ {
+  "gse": "GSE203082",
+  "n": 66,
+  "title": "Activity-Dependent Transcriptional Program in NGN2+ Neurons Enriched for Genetic Risk for Brain-Related Disorders",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE236993",
+  "n": 9,
+  "title": "Hemizygous deletion of the autism-associated gene CHD8 impairs synaptic function through widespread changes in gene expression and chromatin compaction (RNA-Seq)",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE179044",
+  "n": 16,
+  "title": "Tissue-Engineered Disease Modeling of Lymphangioleiomyomatosis Exposes a Therapeutic Vulnerability to HDAC Inhibition",
+  "disorder": "Tuberous sclerosis"
+ },
+ {
+  "gse": "GSE235921",
+  "n": 54,
+  "title": "Transient peripheral blood transcriptome response to ketamine treatment  in children with ADNP syndrome",
+  "disorder": "ADNP syndrome"
+ },
+ {
+  "gse": "GSE233140",
+  "n": 12,
+  "title": "Next Generation Sequencing of human trophoblast stem cells expressing a doxycycline-inducible dominant-negative MAML1 construct.",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE217557",
+  "n": 100,
+  "title": "Chemical inhibition of immune signaling rescues defects during heart development in Down syndrome via regulating canonical Wnt pathway",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE225338",
+  "n": 64,
+  "title": "Transcriptional profiling of EHMT1/2 depletion and overexpression in various high grade serous ovarian cancer models",
+  "disorder": "Kleefstra syndrome"
+ },
+ {
+  "gse": "GSE202177",
+  "n": 42,
+  "title": "Antisense Oligonucleotide Rescue of CGG Expansion-Dependent FMR1 Mis-Splicing in Fragile X Syndrome Restores FMRP",
+  "disorder": "Fragile X syndrome"
+ },
+ {
+  "gse": "GSE205814",
+  "n": 18,
+  "title": "Whole transcriptome analysis of cancer-associated fibroblast",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE234074",
+  "n": 76,
+  "title": "NR2F2 is a key downstream effector of NF1 loss in estorgen receptor positive breast cancer (RNA-seq)",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE205419",
+  "n": 28,
+  "title": "Loss of LCMT1 and biased protein phosphatase 2A heterotrimerization drive prostate cancer progression and therapy resistance",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE233468",
+  "n": 28,
+  "title": "EZH2 inhibtion and IFNy treatment of patient derived organoids [RNA-seq]",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE117292",
+  "n": 16,
+  "title": "Systematic tethering approach assigns function to RNA binding proteins and identifies UBAP2L as an antagonist to FMRP-mediated translation repression (Neuron_polysome_RNA-seq)",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE219260",
+  "n": 9,
+  "title": "N2-methylguanosine modifications on human tRNAs and snRNA U6 are important for cell proliferation, protein translation and pre-mRNA splicing",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE228997",
+  "n": 12,
+  "title": "A high ratio of linoleic acid (n-6 PUFA) to alpha-linolenic acid (n-3 PUFA) adversely affects early stage of human neuronal differentiation and electrophysiological activity of glutamatergic neurons in vitro",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE227014",
+  "n": 12,
+  "title": "Gain and loss of function variants in EZH1 disrupt neurogenesis and cause dominant and recessive neurodevelopmental disorders [RNA-seq]",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE102136",
+  "n": 9,
+  "title": "Single Copy Loss of Tet1 disrupts neural stem cell differentiation and enhances GBM aggressiveness",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE230995",
+  "n": 12,
+  "title": "Trisomy 21 and RNA-seq of family",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE207400",
+  "n": 48,
+  "title": "Malignant Peripheral Nerve Sheath Tumors are Comprised of Two Epigenetic Subgroups with Distinct Molecular Landscapes, Outcomes and Therapeutic Targets: Bulk RNA Seq Samples",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE190294",
+  "n": 36,
+  "title": "Netrin and its dependence receptors are mediators of high-grade serous ovarian cancer cell survival",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE221923",
+  "n": 18,
+  "title": "Bulk RNA-seq on  CTNNB1 mutation CRISPR-corrected ASD iPSC-derived neural progenitor cells  as well as one matched control iPSC-derived neural progenitor cells to study the effects of autism genetic background",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE214323",
+  "n": 54,
+  "title": "Bulk RNA-seq on isogenic PTEN panel iPSC-derived neural progenitor cells to study the effect of ASD specific PTEN mutation and the effects of autism genetic background",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE207514",
+  "n": 12,
+  "title": "N-acetylcysteine overcomes NF1-loss driven resistance to PI3K alpha inhibition in breast cancer [T47D RNA-seq]",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE218668",
+  "n": 16,
+  "title": "Epigenetic marks elucidate gene regulatory elements require for human inhibitory interneuron-like progenitors",
+  "disorder": "Rett syndrome"
+ },
+ {
+  "gse": "GSE225064",
+  "n": 103,
+  "title": "PI3K\u03b2 controls immune evasion in PTEN-deficient breast tumors",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE180185",
+  "n": 36,
+  "title": "Characterization of SETBP1-deficient hESCs in vitro differentiated towards cortical neuroprogenitors and neurons",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE194213",
+  "n": 9,
+  "title": "Hijacking a neurodevelopmental epigenomic program in metastatic dissemination of medulloblastoma [RNA-Seq]",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE225751",
+  "n": 18,
+  "title": "NGS analysis of T-ALL cell lines treated with mTORC1 inhibitor",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE217555",
+  "n": 44,
+  "title": "Bulk transcriptome analysis of conditional MYT1L-mutant ESC-derived human induced neurons following Wnt and/or Notch inhibitor treatment.",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE171324",
+  "n": 72,
+  "title": "Bulk transcriptome analysis of conditional MYT1L-mutant ESC-derived human induced neurons.",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE212645",
+  "n": 40,
+  "title": "RNA sequencing of blood from sex- and age-matched discordant siblings supports immune and transcriptional dysregulation in Autism Spectrum Disorder.",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE224294",
+  "n": 18,
+  "title": "Generation and characterization of NGLY1 patient-derived midbrain organoids",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE220916",
+  "n": 42,
+  "title": "Loss of the immunomodulatory transcription factor BATF2 in humans is associated with a neurological phenotype",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE201514",
+  "n": 16,
+  "title": "TSC2 regulates tumor susceptibility to TRAIL-mediated T cell killing by orchestrating mTOR signaling",
+  "disorder": "Tuberous sclerosis"
+ },
+ {
+  "gse": "GSE198460",
+  "n": 64,
+  "title": "An adverse tumor-protective effect of IDO1 inhibition",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE186289",
+  "n": 14,
+  "title": "Engineering TERT promoter mutation in neural progenitors confers a growth advantage following telomere shortening in vivo",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE222259",
+  "n": 30,
+  "title": "Convergent coexpression of autism associated genes suggests some novel risk genes may not be detectable in large-scale genetic studies",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE222365",
+  "n": 58,
+  "title": "Large-scale study suggests effects of trisomy 21 on fetal neurodevelopment may be more subtle than variability between organoids and isogenic lines",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE216479",
+  "n": 62,
+  "title": "A Transcription Factor Atlas of Directed Differentiation [bulk RNA-seq]",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE202345",
+  "n": 57,
+  "title": "Comparative Computational RNA Analysis of Cardiac-Derived Progenitor Cells and Their Extracellular Vesicles [RNA-Seq]",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE160201",
+  "n": 16,
+  "title": "ZIKV prevents host mRNA export from the nucleus by disrupting UPF1 function",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE199361",
+  "n": 20,
+  "title": "The clinical and molecular characteristics of progressive hypothalamic/optic pathway pilocytic astrocytoma [RNA-Seq]",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE159072",
+  "n": 26,
+  "title": "Chromatin occupancy and chromatin status of K562 cells with a mutation causing exclusive expression of N-terminally truncated GATA1 (GATA1s).",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE196556",
+  "n": 30,
+  "title": "Comparative Computational RNA Analysis of Cardiac-Derived Progenitor Cells and Their Extracellular Vesicles",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE79965",
+  "n": 58,
+  "title": "Regulatory genomic profiling in pure iPSC-derived human cortical neurons",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE199631",
+  "n": 15,
+  "title": "The nuclear granule Paraspeckles interacts with the chromatin remodeling SWI/SNF complex to regulate alternative splicing",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE212746",
+  "n": 30,
+  "title": "mTOR inhibition amplifies the anti-lymphoma effect of PI3K\u03b2/\u03b4 blockage in diffuse large B-cell lymphoma",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE211811",
+  "n": 22,
+  "title": "Bi-allelic SNAPC4 variants lead to altered global splicing and a neurodevelopmental disorder",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE202231",
+  "n": 21,
+  "title": "RNA-Seq analysis of SK-N-BE(2) neuroblastoma cells after ARID1A and ARID1B silencing for BAF complex disruption",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE197221",
+  "n": 12,
+  "title": "RNA-seq using human SH-SY5Y neuroblastoma cells used for SILAC experiment",
+  "disorder": "Fragile X syndrome"
+ },
+ {
+  "gse": "GSE212096",
+  "n": 92,
+  "title": "Large 22q13.3 deletions perturb peripheral transcriptomic and metabolomic profiles in Phelan-McDermid syndrome",
+  "disorder": "Phelan-McDermid syndrome"
+ },
+ {
+  "gse": "GSE211358",
+  "n": 32,
+  "title": "Impaired TIGIT expression on B cells drives circulating follicular helper T cell expansion in multiple sclerosis",
+  "disorder": "Pitt-Hopkins syndrome"
+ },
+ {
+  "gse": "GSE203522",
+  "n": 16,
+  "title": "3D Biocomposite Culture Enhances Differentiation of Dopamine-like Neurons from SH-SY5Y cells: A Model for Studying Parkinson\u2019s Disease Phenotypes",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE214652",
+  "n": 18,
+  "title": "Results of RNA-seq of ribosome fractions from control and TSC2 KO Day37 organoids",
+  "disorder": "Tuberous sclerosis"
+ },
+ {
+  "gse": "GSE211154",
+  "n": 39,
+  "title": "Transcriptomic analysis of isolated human postmortem Purkinje neurons implicates developmental organization/connectivity, extracellular matrix organization, calcium ion response, immune function and signaling alterations in autism spectrum disorders",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE195505",
+  "n": 8,
+  "title": "Quantitative Analysis of transcriptome in organoids derived from TP190 wildtype(WT) and Williams Syndrome(NSUN-GTF2ird2+/-) human induced Pluripotent  Stem Cell",
+  "disorder": "Williams syndrome"
+ },
+ {
+  "gse": "GSE182770",
+  "n": 46,
+  "title": "Comparison of WT and CHD2 haploinsufficent human interneuron progenitor (hMGE) and interneuron (hcIN) models, to define differences in RNA expression, genomic accessibility and histone 3 lysine 27 acetylation",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE213588",
+  "n": 42,
+  "title": "Gene expression profiling of melanoma cell lines (carrying NF1 loss-of-function) treated with DMSO (vehicle), MTX-216, MTX-211, trametinib, the combination of MTX-216 and trametinib, or pictilisib",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE206088",
+  "n": 18,
+  "title": "Transcriptomic analysis of human Fragile X syndrome neurons reveals neurite growth modulation by the TGF\u03b2/BMP pathway",
+  "disorder": "Fragile X syndrome"
+ },
+ {
+  "gse": "GSE195671",
+  "n": 12,
+  "title": "Relieving Dyrk1a repression of MKL1 corrects developmental defects in infantile megakaryocytes",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE190316",
+  "n": 48,
+  "title": "RBM45 is an m6A-binding protein that affects neuronal differentiation and the splicing of a subset of pre-mRNAs V",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE210959",
+  "n": 9,
+  "title": "Modeling human telencephalic development and autism-associated SHANK3 deficiency using organoids generated from single neural rosettes [bulk RNA-seq1]",
+  "disorder": "Phelan-McDermid syndrome"
+ },
+ {
+  "gse": "GSE144857",
+  "n": 40,
+  "title": "Molecular convergence between Down syndrome and Fragile X syndrome identified using human pluripotent stem cell models",
+  "disorder": "Fragile X syndrome"
+ },
+ {
+  "gse": "GSE208575",
+  "n": 9,
+  "title": "Choroid plexus defects in Down syndrome brain organoids enhance neurotropism of SARS-CoV-2",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE174100",
+  "n": 12,
+  "title": "Comprehensive evaluation of MEK inhibitors for malignant peripheral nerve sheath tumors reveals differences in efficacy and drug resistance development",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE209545",
+  "n": 15,
+  "title": "RNA-seq analysis of MCF-10A human mammary epithelial cells with NF1 deficiency",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE193455",
+  "n": 19,
+  "title": "Emergence of Resistance to MTI-101 Selects for Favorable MET Phenotype in Lung Cancer",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE173735",
+  "n": 38,
+  "title": "Transcriptional regulation of liver lipotoxicity in non-alcoholic steatohepatitis [RNA-seq]",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE166849",
+  "n": 72,
+  "title": "Chromosome silencing in vitro reveals trisomy 21 causes cell-autonomous deficits in angiogenesis and early dysregulation in Notch signaling",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE181144",
+  "n": 29,
+  "title": "MEOX2 homeobox gene promotes growth of malignant gliomas [RNA-Seq]",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE133615",
+  "n": 27,
+  "title": "Genome-wide molecular effects of the neuropsychiatric 16p11 CNVs in an iPSC-iN neuronal model",
+  "disorder": "16p11.2 CNV"
+ },
+ {
+  "gse": "GSE184790",
+  "n": 19,
+  "title": "T cell transriptome in chromosome 22q11.2 deletion syndrome",
+  "disorder": "22q11.2 deletion"
+ },
+ {
+  "gse": "GSE188574",
+  "n": 62,
+  "title": "A dual-activity topoisomerase complex regulates mRNA translation and turnover",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE205147",
+  "n": 21,
+  "title": "Comparison of non-specific transcriptional effects of CRISPRi effector proteins by RNA-seq",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE201093",
+  "n": 12,
+  "title": "Combining LSD1 and JAK-STAT inhibition targets Down syndrome-associated myeloid leukemia at its core",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE198856",
+  "n": 42,
+  "title": "Molecular signatures predictive of response to mecasermin in  children with Rett syndrome",
+  "disorder": "Rett syndrome"
+ },
+ {
+  "gse": "GSE177045",
+  "n": 116,
+  "title": "Large-scale multi-omics analysis suggests an important role of intragenic cohesin in tissue-specific transcription.",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE202054",
+  "n": 17,
+  "title": "Adjacent PTEN retained and lost sections from the same human melanoma",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE200225",
+  "n": 12,
+  "title": "A CRISPR-engineered Isogenic Model Reveals Altered Neuronal Phenotypes of the 22q11.2 A-B Syndromic Deletion",
+  "disorder": "22q11.2 deletion"
+ },
+ {
+  "gse": "GSE173577",
+  "n": 12,
+  "title": "Combined CDK inhibition overcomes MEK inhibitor resistance in plexiform neurofibroma of neurofibromatosis type I",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE184234",
+  "n": 8,
+  "title": "Intellectual disability associated with craniofacial dysmorphism due to POLR3B mutation and defect in spliceosomal machinery",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE200479",
+  "n": 15,
+  "title": "RNA-seq analysis of the effect of loss of Tp53, NF1 or CBS in telomerase-reverse transcriptase (TERT)-immortalized human BJ fibroblasts (BJ-TERT) overexpressing myristoylated AKT1",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE154114",
+  "n": 8,
+  "title": "Transcript profiling in WT and CRTC3 KO A375 cells.",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE180338",
+  "n": 9,
+  "title": "Treatment of Novel Patient-Derived Xenograft and Cell Line Models with PI3K/AKT/mTOR Inhibitors Revealed Treatment Response Heterogeneity in NF2-Associated Schwannoma",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE199910",
+  "n": 24,
+  "title": "CASK mutation Disrupts Neural Connectivity in Human Neurons\u00a0",
+  "disorder": "Microcephaly / cortical malformation"
+ },
+ {
+  "gse": "GSE189121",
+  "n": 15,
+  "title": "Patient-derived brain organoids uncover reversible cellular abnormalities in Pitt-Hopkins Syndrome IV",
+  "disorder": "Pitt-Hopkins syndrome"
+ },
+ {
+  "gse": "GSE188568",
+  "n": 18,
+  "title": "Modeling Down syndrome AML by introducing disese-specific mutations in iPSCs",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE159859",
+  "n": 12,
+  "title": "Patient-derived brain organoids uncover reversible cellular abnormalities in Pitt-Hopkins Syndrome II",
+  "disorder": "Pitt-Hopkins syndrome"
+ },
+ {
+  "gse": "GSE159392",
+  "n": 30,
+  "title": "Patient-derived brain organoids uncover reversible cellular abnormalities in Pitt-Hopkins Syndrome",
+  "disorder": "Pitt-Hopkins syndrome"
+ },
+ {
+  "gse": "GSE165351",
+  "n": 32,
+  "title": "Astroblastomas exhibit radial glia stem cell lineages and differential expression of imprinted and X-inactivation escape genes.",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE158113",
+  "n": 16,
+  "title": "RNA-sequecing of disctinct cell states along the E-M phenotypic specturm",
+  "disorder": "Kabuki syndrome"
+ },
+ {
+  "gse": "GSE195739",
+  "n": 16,
+  "title": "MafB, WDR77, and \u00df-catenin interact with each other and have similar genome association profiles [RNA-seq]",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE148057",
+  "n": 43,
+  "title": "CHD8 Suppression Impacts on Histone H3 Lysine 36 Trimethylation and Alters RNA Alternative Splicing",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE178205",
+  "n": 29,
+  "title": "Placental methylome reveals a 22q13.33 brain regulatory gene locus associated with autism [RNA-seq]",
+  "disorder": "Phelan-McDermid syndrome"
+ },
+ {
+  "gse": "GSE193402",
+  "n": 15,
+  "title": "Comparative RNA sequencing identifies superior cytocidal mechanisms of imatinib over rapamycin in UMB1949 renal angiomyolipoma cells",
+  "disorder": "Tuberous sclerosis"
+ },
+ {
+  "gse": "GSE193398",
+  "n": 12,
+  "title": "Comparative RNA sequencing identifies superior cytocidal mechanisms of imatinib over rapamycin in Pulmonary Lymphangioleiomyomatosis (LAM) Tumor Cells",
+  "disorder": "Tuberous sclerosis"
+ },
+ {
+  "gse": "GSE125202",
+  "n": 10,
+  "title": "Transcriptomic profile of cohesin proficient and deficient cells",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE144639",
+  "n": 20,
+  "title": "Chromatin profiling in human neurons reveals aberrant roles for histone acetylation and BRD4 in schizophrenia",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE190053",
+  "n": 18,
+  "title": "Partial monosomy 21 mirrors gene expression of trisomy 21 in a patient-derived neuroepithelial stem cells model",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE137418",
+  "n": 8,
+  "title": "Thioguanine suppresses growth in triple-negative breast  cancer by inhibiting PI3K-AKT pathway and inducing apoptosis",
+  "disorder": "Tuberous sclerosis"
+ },
+ {
+  "gse": "GSE167021",
+  "n": 12,
+  "title": "Premature senescence and increased oxidative stress in the thymus of Down Syndrome patients",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE191248",
+  "n": 16,
+  "title": "Gene expression analysis of astrocytes differentiated from iPS cells generated from monozygotic twins discordant for schizophrenia",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE191158",
+  "n": 42,
+  "title": "Transcriptional profiling of estrogen receptor fusion genes in breast cancer cell lines",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE140702",
+  "n": 130,
+  "title": "Immune Gene Expression in Monocytes from Autism Spectrum Disorders",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE190502",
+  "n": 24,
+  "title": "Short Stature, GH stimulation testing and RNASeq",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE179049",
+  "n": 9,
+  "title": "Role of EHMT1 in Alveolar Rhabdomyosarcoma",
+  "disorder": "Kleefstra syndrome"
+ },
+ {
+  "gse": "GSE184768",
+  "n": 69,
+  "title": "Genetic studies of human-chimpanzee divergence using stem cell fusions",
+  "disorder": "Fragile X syndrome"
+ },
+ {
+  "gse": "GSE159660",
+  "n": 140,
+  "title": "Intermittent PI3K\u03b1/\u03b2/\u03b4 Inhibitor Treatment Alleviates Immunosuppressive Environment in PTEN-null prostate Cancer and facilitate Anti-PD-1 Therapy",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE189235",
+  "n": 47,
+  "title": "A trivalent nucleosome interaction by PHIP/BRWD2 is disrupted in neurodevelopmental disorders and cancer",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE161803",
+  "n": 18,
+  "title": "BCL6 Enables Cancer Cells to Evade Genotoxic Stress",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE171401",
+  "n": 48,
+  "title": "ADNP suppresses R-loops at its binding sites",
+  "disorder": "ADNP syndrome"
+ },
+ {
+  "gse": "GSE188463",
+  "n": 36,
+  "title": "Hierarchy of TGF\u03b2/SMAD, Hippo/YAP/TAZ and Wnt/\u03b2-catenin signaling in melanoma phenotype switching",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE161531",
+  "n": 62,
+  "title": "DNA G-quadruplexes in human stem cells and during differentiation",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE186998",
+  "n": 12,
+  "title": "Endothelial GNAQ p.R183Q activates phospholipase-Cbeta3, increases angiopoietin-2 and drives formation of enlarged blood vessels",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE187006",
+  "n": 12,
+  "title": "Genome-wide gene expression prolifing post-valproic acid exposure in human forebrain organoids",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE172199",
+  "n": 36,
+  "title": "DLG2 knockout reveals neurogenic transcriptional programs underlying neuropsychiatric disorders and cognition",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE178687",
+  "n": 16,
+  "title": "RNAseq analysis of DPSC-derived neurons from Neurotypical control subjects and PWS subjects",
+  "disorder": "Prader-Willi syndrome"
+ },
+ {
+  "gse": "GSE171869",
+  "n": 14,
+  "title": "CHD8 safeguards early neuroectoderm differentiation in human ESCs and protects from apoptosis during neurogenesis",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE179730",
+  "n": 23,
+  "title": "Response and recurrence correlates in patients treated with neoadjuvant anti-PD-1 therapy for resectable oral-cavity squamous cell carcinoma",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE169654",
+  "n": 73,
+  "title": "Impaired attenuation of pluripotency enhancers at the onset of neural crest formation in ARID1B haploinsufficient Coffin-Siris patients",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE184020",
+  "n": 8,
+  "title": "Human placental exosomes induce maternal systemic immune tolerance in a monocyte-dependent manner",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE183701",
+  "n": 75,
+  "title": "Permutational immune analysis reveals architectural similarities between inflammaging, Down syndrome and autoimmunity",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE171474",
+  "n": 9,
+  "title": "Gene expression analysis of hiPSC-derived renal angiomyolipoma organoids",
+  "disorder": "Tuberous sclerosis"
+ },
+ {
+  "gse": "GSE165708",
+  "n": 100,
+  "title": "Epigenetic impairment and blunted transcriptional response to Mycobacterium tuberculosis of alveolar macrophages from persons living with HIV (RNA-Seq)",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE169213",
+  "n": 8,
+  "title": "Escherichia coli alpha-hemolysin HlyA induces host cell polarity changes, epithelial barrier dysfunction and cell detachment in human colon carcinoma Caco-2 cell model via PTEN-dependent dysregulation of cell junctions",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE142716",
+  "n": 28,
+  "title": "Rett Syndrome linked to defects in forming the MeCP2/Rbfox/LASR complex in mouse models",
+  "disorder": "Rett syndrome"
+ },
+ {
+  "gse": "GSE162783",
+  "n": 8,
+  "title": "Identification of Rac guanine nucleotide exchange factors promoting Lgl1 phosphorylation in glioblastoma",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE131268",
+  "n": 17,
+  "title": "BAZ2A-mediated repression via H3K14ac-marked enhancers promotes prostate cancer stem cells",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE155643",
+  "n": 36,
+  "title": "Pten and Dicer1 loss in the mouse uterus causes poorly-differentiated endometrial adenocarcinoma",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE179184",
+  "n": 65,
+  "title": "Mapping the 3D genome and epigenome in SARS-CoV-2 infected human cells",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE180475",
+  "n": 34,
+  "title": "ARID1A loss derepresses human endogenous retrovirus-H to modulate BRD4-dependent transcription",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE146500",
+  "n": 12,
+  "title": "Transcriptional profiling of human fibroblasts cells from normal, PD patient, and PD patient treatment with mouse cavernous pericyte-derived extracellular vesicles-mimetic nanovesicles (PC-NVs)",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE178646",
+  "n": 12,
+  "title": "CRISPR gene editing and inducible pluripotent stem cell neuronal disease modelling for rare disease diagnosis: EMHM1 genetic variant analysis in Kleefstra Syndrome",
+  "disorder": "Kleefstra syndrome"
+ },
+ {
+  "gse": "GSE166080",
+  "n": 21,
+  "title": "Patient-derived iPSC-cerebral organoid modeling of the 17q11.2 microdeletion syndrome establishes CRLF3 as a critical regulator of neurogenesis",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE143908",
+  "n": 16,
+  "title": "Alterations in neuronal physiology, development, and function associated with a common duplication of chromosome 15 involving CHRNA7.",
+  "disorder": "15q CNV"
+ },
+ {
+  "gse": "GSE158607",
+  "n": 33,
+  "title": "Durable Suppression of Acquired MEK Inhibitor Resistance in Cancer by Sequestering MEK from ERK and Promoting Anti-Tumor T-cell Immunity [RNA-seq]",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE166297",
+  "n": 96,
+  "title": "Effects of five developmental neurotoxicants on neuronal differentiation of human embryonic stem cell derived neural progenitors",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE160277",
+  "n": 24,
+  "title": "FMRP REGULATES GENOME STABILITY THROUGH DIRECT INTERACTIONS WITH R-LOOPS AND R-LOOP\u00a0RESOLVASE",
+  "disorder": "Fragile X syndrome"
+ },
+ {
+  "gse": "GSE152642",
+  "n": 47,
+  "title": "KDM5 inhibition is a novel therapeutic strategy for the treatment of KMT2D mutant lymphomas [2]",
+  "disorder": "Kabuki syndrome"
+ },
+ {
+  "gse": "GSE140941",
+  "n": 46,
+  "title": "Chromatin and transcriptome remodeling under EGFR chemical inhibition in lung cancer (RNA-seq)",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE114492",
+  "n": 58,
+  "title": "KDM5 inhibition is a novel therapeutic strategy for the treatment of KMT2D mutant lymphomas [1]",
+  "disorder": "Kabuki syndrome"
+ },
+ {
+  "gse": "GSE116970",
+  "n": 33,
+  "title": "CRISPR-Cas9 Screens Reveal Genes Regulating a G0-like State in Human Neural Progenitors [Bulk RNA-seq]",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE174043",
+  "n": 12,
+  "title": "Non-coding RNAs Associated With Prader-Willi Syndrome Regulate Transcription Of Neurodevelopmental Genes In Human Induced Pluripotent Stem Cells",
+  "disorder": "Prader-Willi syndrome"
+ },
+ {
+  "gse": "GSE169205",
+  "n": 27,
+  "title": "The deacylase SIRT5 supports melanoma viability by regulating chromatin dynamics.",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE151282",
+  "n": 8,
+  "title": "Transcriptome analysis by RNA sequencing of human trisomy 21 and normal control blood cells",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE164939",
+  "n": 13,
+  "title": "Blastic plasmacytoid dendritic cell neoplasm: genomics mark epigenetic dysregulation as a primary therapeutic target",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE151818",
+  "n": 48,
+  "title": "5-hydroxymethylcytosine is Dynamically Regulated During Forebrain Organoid Development and Prematurely Altered in Forebrain Organoids of Alzheimer\u2019s Disease Patients",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE171677",
+  "n": 96,
+  "title": "Systematic discovery and perturbation of regulatory genes in human T cells reveals the architecture of immune networks [RNA-Seq]",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE164804",
+  "n": 12,
+  "title": "Polycomb factor Phf19 controls cell growth and differentiation towards erythroid pathway in chronic myeloid leukemia cells",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE146339",
+  "n": 12,
+  "title": "Cell-type-specific profiling of defects in translation and neurogenesis in a human iPSC model of fragile X syndrome",
+  "disorder": "Fragile X syndrome"
+ },
+ {
+  "gse": "GSE160747",
+  "n": 36,
+  "title": "Establishing a molecular phenotype for Angelman Syndrome stem cell-derived neurons",
+  "disorder": "Angelman syndrome"
+ },
+ {
+  "gse": "GSE160393",
+  "n": 62,
+  "title": "Resistance to AR Signaling Inhibition Does Not Necessitate Prostate Neuroendocrine Differentiation",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE153990",
+  "n": 9,
+  "title": "An iPSC-derived midbrain dopaminergic neuronal model of aromatic amino acid decarboxylase (AADC) deficiency gives insight into neurodevelopmental disease features",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE163071",
+  "n": 44,
+  "title": "NF1 mutation drives neuronal activity-dependent optic glioma initiation",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE135131",
+  "n": 107,
+  "title": "Network effects of the 15q13.3 microdeletion on the transcriptome and epigenome in human induced neurons",
+  "disorder": "15q CNV"
+ },
+ {
+  "gse": "GSE167124",
+  "n": 70,
+  "title": "PolyA RNA-seq from whole blood of subjects with Trisomy 21 \u00b1 clonal hematopoiesis",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE165690",
+  "n": 12,
+  "title": "Global analysis of m6A mRNA methylation in human cells",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE155552",
+  "n": 12,
+  "title": "Parallel in vivo analysis of large-effect autism genes implicates cortical neurogenesis and estrogen in risk and resilience [human]",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE151934",
+  "n": 8,
+  "title": "TCF7L2 silencing results in altered gene expression patterns accompanied by local genomic reorganization",
+  "disorder": "Pitt-Hopkins syndrome"
+ },
+ {
+  "gse": "GSE124252",
+  "n": 15,
+  "title": "Synchrony and asynchrony between an epigenetic clock and developmental timing [RNA-Seq]",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE108887",
+  "n": 12,
+  "title": "Transcriptome analysis of intellectual disability patients with mutation in transcription factor genes",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE163906",
+  "n": 18,
+  "title": "PTEN DEFICIENCY LEADS TO PROTEASOME ADDICTION, A NOVEL VULNERABILITY IN GLIOBLASTOMA",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE159493",
+  "n": 24,
+  "title": "Dysregulation of transcription factor activity during formation of cancer associated fibroblasts.",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE144736",
+  "n": 52,
+  "title": "Copy Number Variation at 16p11.2 Imparts Transcriptional Alterations in Neural Development in an hiPSC-derived Model of Corticogenesis",
+  "disorder": "16p11.2 CNV"
+ },
+ {
+  "gse": "GSE150521",
+  "n": 28,
+  "title": "\u03b2-catenin drives distinct transcriptional networks in proliferative and non-proliferative cardiomyocytes",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE160146",
+  "n": 12,
+  "title": "Pharmacological reversal of synaptic and network pathology in human MECP2-KO neurons and cortical organoids",
+  "disorder": "Rett syndrome"
+ },
+ {
+  "gse": "GSE154418",
+  "n": 17,
+  "title": "Consequences of aneuploidy in human fibroblasts with trisomy 21",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE158754",
+  "n": 12,
+  "title": "Human iPSC-derived neuronal cells from CTBP1-mutated patients reveal altered expression of neurodevelopmental gene networks",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE141493",
+  "n": 13,
+  "title": "EWS-FLI1-regulated Core Transcriptional Regulatory Circuit promotes Ewing sarcoma progression",
+  "disorder": "Pitt-Hopkins syndrome"
+ },
+ {
+  "gse": "GSE150341",
+  "n": 24,
+  "title": "HRI depletion cooperates with pharmacologic inducers to elevate fetal hemoglobin and reduce sickle cell formation",
+  "disorder": "Kleefstra syndrome"
+ },
+ {
+  "gse": "GSE135550",
+  "n": 12,
+  "title": "MLL4 establishes enhancer-associated condensates to counterbalance Polycomb-mediated nuclear mechanical stress in Kabuki Syndrome [3'UTR RNA-seq]",
+  "disorder": "Kabuki syndrome"
+ },
+ {
+  "gse": "GSE157390",
+  "n": 12,
+  "title": "EHMT1 gene truncation in HEK293 cells recapitulates Kleefstra Syndrome disease phenotype",
+  "disorder": "Kleefstra syndrome"
+ },
+ {
+  "gse": "GSE152600",
+  "n": 8,
+  "title": "PTEN-dependent regulation of genome-wide transcription during metabolic stress [RNA-Seq]",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE141099",
+  "n": 8,
+  "title": "AGO2 mutations impair RNA interference and human neurological development",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE155560",
+  "n": 12,
+  "title": "Enhancement of Transgene Expression by the b-Catenin Inhibitor iCRT14",
+  "disorder": "Pitt-Hopkins syndrome"
+ },
+ {
+  "gse": "GSE138781",
+  "n": 8,
+  "title": "The role of TCF7L2 rs290487 variant in hepatic glucose metabolism: an integrated analysis of clinical and multi-omics data",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE154482",
+  "n": 9,
+  "title": "Transcriptome profiling of wildtype and E2A knockout embryonic stem cells and Neural progenitor cells",
+  "disorder": "Pitt-Hopkins syndrome"
+ },
+ {
+  "gse": "GSE143189",
+  "n": 12,
+  "title": "Glioblastoma-derived extracellular vesicles facilitate transformation of astrocytes via reprogramming oncogenic metabolism",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE154199",
+  "n": 11,
+  "title": "RNA sequencing of fibroblasts from patients with pathogenic KAT5 variants",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE146760",
+  "n": 11,
+  "title": "A MULTIPLEX HUMAN PLURIPOTENT STEM CELL PLATFORM DEFINES MOLECULAR AND FUNCTIONAL SUBTYPES OF AUTISM",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE153597",
+  "n": 14,
+  "title": "GIGYF2 and 4EHP Inhibit Translation Initiation of Defective Messenger RNAs to Assist Ribosome-Associated Quality Control",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE144794",
+  "n": 9,
+  "title": "RNA-sequencing of serial biopsies from 3 patients treated with Capivasertib (AZD5363)",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE135287",
+  "n": 18,
+  "title": "Transcriptome analysis of iPSC-derived neurons from Rubinstein-Taybi patients reveals deficits in neuronal differentiation.",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE152421",
+  "n": 36,
+  "title": "Episignatures stratifying ADNP syndrome show modest correlation with phenotype [RNA-seq]",
+  "disorder": "ADNP syndrome"
+ },
+ {
+  "gse": "GSE117511",
+  "n": 20,
+  "title": "Inhibition of BET proteins rescues neural defects in Rett syndrome [RNA-seq]",
+  "disorder": "Rett syndrome"
+ },
+ {
+  "gse": "GSE149485",
+  "n": 11,
+  "title": "A simple and highly efficient method for multi-allelic CRISPR-Cas9 editing in primary cell cultures",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE147976",
+  "n": 21,
+  "title": "RNA-seq analysis in NRG1 and enzalutamide treated 22Pc-EP cell line",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE137878",
+  "n": 70,
+  "title": "Regulation of RNA localization by FMR1",
+  "disorder": "Fragile X syndrome"
+ },
+ {
+  "gse": "GSE151190",
+  "n": 8,
+  "title": "Neurodevelopmental Defects and Neurodegenerative Phenotypes in Human Brain Organoids Carrying Parkinson Disease-Linked DNAJC6 Mutations",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE133927",
+  "n": 16,
+  "title": "RNA-Sequencing analysis of Meox1 siRNA knockdown in p53 and PTEN deficient triple negative breast cancer in vitro cell lines of BT-549 and MDA-MB-468",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE117248",
+  "n": 24,
+  "title": "Integrative Analysis Identifies Key Molecular Signatures Underlying Neurodevelopmental Deficits in Fragile X Syndrome ",
+  "disorder": "Fragile X syndrome"
+ },
+ {
+  "gse": "GSE129310",
+  "n": 12,
+  "title": "Transcriptome analysis of neural progenitor cells derived from Lowe Syndrome induced pluripotent stem cells",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE125020",
+  "n": 15,
+  "title": "Minimum embedding dimension analysis uncovers reduced network complexity during neuronal differentiation in autism spectrum disorder",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE150429",
+  "n": 80,
+  "title": "Transcriptional signatures of participant-derived neural progenitor cells and neurons implicate altered Wnt signaling in Phelan McDermid syndrome and autism",
+  "disorder": "Phelan-McDermid syndrome"
+ },
+ {
+  "gse": "GSE145710",
+  "n": 9,
+  "title": "Mutations in FAM50A suggest that Armfield XLID syndrome is a spliceosomopathy (human)",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE138344",
+  "n": 11,
+  "title": "The transcriptomic signature of painful and non-painful human NF2 schwannomas [set1]",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE123753",
+  "n": 76,
+  "title": "Shifts in Ribosome Engagement Impact Key Gene Sets in Neurodevelopment and Rett Syndrome Neurons",
+  "disorder": "Rett syndrome"
+ },
+ {
+  "gse": "GSE135384",
+  "n": 8,
+  "title": "Partial loss of CFIm25 causes aberrant alternative polyadenylation and learning deficits",
+  "disorder": "Rett syndrome"
+ },
+ {
+  "gse": "GSE148131",
+  "n": 9,
+  "title": "Effect of FBXW7 loss and concomitant FBXW7-KMT2D loss on mRNA levels",
+  "disorder": "Kabuki syndrome"
+ },
+ {
+  "gse": "GSE144601",
+  "n": 12,
+  "title": "Human iPSC-derived neurons and cerebral organoids establish differential effects of germline NF1 gene mutations",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE142441",
+  "n": 119,
+  "title": "Integrating Next Generation Sequencing with Morphology Improves Prognostic and Biologic Classification of Spitz Neoplasms [RNA-Seq]",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE145804",
+  "n": 12,
+  "title": "\u03b1-Synuclein Translocates To The Nucleus To Activate Retinoic Acid- Dependent Gene Transcription",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE145656",
+  "n": 18,
+  "title": "Investigation of de novo mutations in a schizophrenia case-parent trio by induced pluripotent stem cell based in vitro disease-modelling: Convergence of schizophrenia and autism-related cellular phenotypes",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE145485",
+  "n": 36,
+  "title": "RNA-Sequencing of LPS-stimulated TLR4 HEK293 cells with CRISPRi treatment at an immune enhancer",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE142670",
+  "n": 52,
+  "title": "Transcriptome of iPSC-derived neuronal cells reveals a module of co-expressed genes consistently associated with autism spectrum disorder",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE142479",
+  "n": 9,
+  "title": "Neurofibromin is an Estrogen Receptor alpha Transcriptional Co-repressor in Breast cancer",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE144279",
+  "n": 12,
+  "title": "Functional genomic consequences of MBD5 knockdown in mouse brain and CRISPR-derived neurons [cell lines]",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE134898",
+  "n": 26,
+  "title": "A cancer-specific ubiquitin ligase drives alternative polyadenylation by targeting PCF11",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE143155",
+  "n": 30,
+  "title": "Poor Mitochondrial Reponses to Oxidative Stress in a Subset of Autism Spectral Disorder Patients",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE129806",
+  "n": 32,
+  "title": "Cellular and molecular characterization of multiplex autism in human induced pluripotent stem cell-derived neurons",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE137663",
+  "n": 13,
+  "title": "Artificial escape from XCI by DNA methylation editing of the CDKL5 gene [RNA-seq]",
+  "disorder": "CDKL5 deficiency"
+ },
+ {
+  "gse": "GSE76129",
+  "n": 8,
+  "title": "ZNF599 and DNMT3A coordinately control nuclear envelope organization by repression of SUN4 expression",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE130871",
+  "n": 49,
+  "title": "Hominin-specific regulatory elements selectively emerged in oligodendrocytes and are disrupted in autism patients",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE142333",
+  "n": 23,
+  "title": "Transcriptomic dysregulation of SDCCGA8 KO retinal epithelial and immature neuronal cells.",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE133509",
+  "n": 14,
+  "title": "Cancer avatars derived from genetically engineered pluripotent stem cells allow for longitudinal assessment of tumor development",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE133724",
+  "n": 36,
+  "title": "FMRP facilitates the nuclear export of N6-methyladenosine-containing mRNAs",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE120162",
+  "n": 81,
+  "title": "TFIIIC binding to Alu elements controls gene expression via chromatin looping and histone acetylation ",
+  "disorder": "ADNP syndrome"
+ },
+ {
+  "gse": "GSE113524",
+  "n": 39,
+  "title": "Discovery of autism/intellectual disability somatic mutations in Alzheimer's brains: mutated ADNP cytoskeletal impairments and repair as a case study",
+  "disorder": "ADNP syndrome"
+ },
+ {
+  "gse": "GSE119828",
+  "n": 42,
+  "title": "Genome-wide transcriptome analysis of NIPBL hematopoeitic progenitors and megakaryocytes",
+  "disorder": "Cornelia de Lange syndrome"
+ },
+ {
+  "gse": "GSE138094",
+  "n": 38,
+  "title": "SOX21 ensures rostral forebrain identity by suppression of WNT8B during neural regionalization of human embryonic stem cells",
+  "disorder": "Pitt-Hopkins syndrome"
+ },
+ {
+  "gse": "GSE110504",
+  "n": 12,
+  "title": "SOX21 ensures rostral forebrain identity by suppression of WNT8B during neural regionalization of human embryonic stem cells",
+  "disorder": "Pitt-Hopkins syndrome"
+ },
+ {
+  "gse": "GSE128333",
+  "n": 23,
+  "title": "Deconvolution of Transcriptional Networks Identifies TCF4 as a Master Regulator in Schizophrenia",
+  "disorder": "Pitt-Hopkins syndrome"
+ },
+ {
+  "gse": "GSE128621",
+  "n": 14,
+  "title": "RNAseq transcriptome analysis of White Blood Cells (WBCs) from individuals with and without trisomy 21 [stranded]",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE137127",
+  "n": 14,
+  "title": "Neuronal impact of patient-specific aberrant NRXN1\u03b1 splicing [targeted]",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE136664",
+  "n": 10,
+  "title": "YTHDF1 Amplifies Wnt/\u03b2-Catenin Signaling to Promote Intestinal Stemness",
+  "disorder": "Pitt-Hopkins syndrome"
+ },
+ {
+  "gse": "GSE117305",
+  "n": 38,
+  "title": "N-Myc-mediated epigenetic reprogramming drives lineage plasticity in advanced prostate cancer [RNA-seq]",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE135864",
+  "n": 8,
+  "title": "Transcriptomic analyssis following EHMT1/2 inhibition",
+  "disorder": "Kleefstra syndrome"
+ },
+ {
+  "gse": "GSE132306",
+  "n": 24,
+  "title": "N6-methyladenosine (m6A) profiling of EndoC-bH1 cell line and RNA seq of Mettl14 knockout mice beta cell",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE135527",
+  "n": 12,
+  "title": "Tumors with TSC mutations are sensitive to CDK7 inhibition through NRF2 and glutathione depletion",
+  "disorder": "Tuberous sclerosis"
+ },
+ {
+  "gse": "GSE122631",
+  "n": 81,
+  "title": "Heterozygous mutations in SMARCA2 lead to impaired neurogenesis due to global retargeting of SMARCA4",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE126640",
+  "n": 91,
+  "title": "Investigation of transcriptional changes in cells expressing different levels of MeCP2",
+  "disorder": "Rett syndrome"
+ },
+ {
+  "gse": "GSE126910",
+  "n": 12,
+  "title": "mTOR hyperactivation in Down Syndrome mediates deficits in autophagy induction, autophagosome formation, and mitophagy",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE124658",
+  "n": 8,
+  "title": "PTEN modulates gene transcription by redistributing genome-wide RNA polymerase II occupancy [RNA-seq]",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE127880",
+  "n": 24,
+  "title": "Lysosomal dysfunction in Down syndrome is APP-dependent and mediated by APP-\u03b2CTF (C99)",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE125267",
+  "n": 8,
+  "title": "The novel lncRNA lnc-NR2F1 is pro-neurogenic and mutated in human neurodevelopmental disorders [lnc-Nr2f1 overexpression]",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE131249",
+  "n": 15,
+  "title": "RNA-seq of human aneuploid cell lines with Trisomy 21",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE128526",
+  "n": 32,
+  "title": "Aberrant expression of select piRNA-pathway genes does not reactivate piRNA silencing in cancer cells",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE128380",
+  "n": 16,
+  "title": "Transcriptome data of temporal and cingulate cortex in the Rett syndrome brain",
+  "disorder": "Rett syndrome"
+ },
+ {
+  "gse": "GSE116129",
+  "n": 35,
+  "title": "Chromosomal deletion and chromatin remodeling Drive ABT-199 Resistance in B-cell Lymphomas [RNA-seq]",
+  "disorder": "Pitt-Hopkins syndrome"
+ },
+ {
+  "gse": "GSE108388",
+  "n": 87,
+  "title": "Systematic functional characterization of BAF mutations yields novel intra-complex synthetic lethalities [RNA-Seq]",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE130396",
+  "n": 30,
+  "title": "Neratinib, a Pan ERBB/HER Inhibitor, Restores Sensitivity of PTEN-null, BRAFV600E Melanoma to BRAF/MEK Inhibition",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE120439",
+  "n": 24,
+  "title": "PTEN interacts with the transcription machinery on chromatin and regulates RNA polymerase II-mediated transcription.[RNA-seq and ChIP-seq]",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE116233",
+  "n": 56,
+  "title": "Optimization of Ribosome Profiling Using Brain Tissue from Fragile X Mice",
+  "disorder": "Fragile X syndrome"
+ },
+ {
+  "gse": "GSE112137",
+  "n": 48,
+  "title": "Human Cellular Model of Hypoxic Brain Injury of Prematurity",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE126983",
+  "n": 10,
+  "title": "PTEN\u03b1/\u03b2 paradoxically promote carcinogenesis through WDR5-H3K4me3 axis [RNA-seq]",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE124620",
+  "n": 34,
+  "title": "Virus-specific memory T cells populate tumors and can be repurposed for tumor immunotherapy",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE122568",
+  "n": 12,
+  "title": "Nuclear import of the DSCAM-cytoplasmic domain drives signaling capable of inhibiting synapse formation",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE122550",
+  "n": 16,
+  "title": "SHANK2 mutations associated with autism spectrum disorder cause hyperconnectivity of human neurons",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE123564",
+  "n": 22,
+  "title": "Mammalian Hbs1L deficiency causes Pelota depletion and is associated with a unique phenotype",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE113734",
+  "n": 12,
+  "title": "Loss of the Chr16p11.2 candidate gene QPRT leads to aberrant neuronal differentiation",
+  "disorder": "16p11.2 CNV"
+ },
+ {
+  "gse": "GSE116250",
+  "n": 64,
+  "title": "RNA-seq of heart failure in human left ventricles",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE113399",
+  "n": 16,
+  "title": "SETDB1 compacts the inactive X chromosome in part through silencing an enhancer in the IL1RAPL1 gene",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE121070",
+  "n": 8,
+  "title": "Trisomy of a \u2018Down syndrome critical region\u2019 globally amplifies transcription via HMGN1 overexpression [SLAM-Seq]",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE121065",
+  "n": 8,
+  "title": "Trisomy of a \u2018Down syndrome critical region\u2019 globally amplifies transcription via HMGN1 overexpression [NALM6 RNA-Seq]",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE107878",
+  "n": 86,
+  "title": "Disruption of Autism Spectrum Disorder-Susceptibility Genes Predominantly Reduces Functional Connectivity of Isogenic Human Neurons",
+  "disorder": "Dravet / SCN epilepsies"
+ },
+ {
+  "gse": "GSE106311",
+  "n": 16,
+  "title": "Human Sandhoff Disease Cerebral Organoids Exhibit Enlarged Size, Increased Cellular Proliferation, and Impaired Differentiation",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE114510",
+  "n": 28,
+  "title": "GM604 regulates developmental neurogenesis pathways and the expression of genes associated with amyotrophic lateral sclerosis",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE119937",
+  "n": 131,
+  "title": "Molecular Determinants of Post-Mastectomy Breast Cancer Recurrence",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE112031",
+  "n": 8,
+  "title": "Targeted reactivation of FMR1 transcription in FXS embryonic stem cells",
+  "disorder": "Fragile X syndrome"
+ },
+ {
+  "gse": "GSE100670",
+  "n": 12,
+  "title": "Role of miR-146a in neural stem cell differentiation and neural lineage determination: relevance for neurodevelopmental disorders ",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE115969",
+  "n": 9,
+  "title": "RNA sequencing and pathway analysis identify important pathways involved in hypertrichosis and intellectual disability in patients with Wiedemann-Steiner syndrome",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE115867",
+  "n": 16,
+  "title": "The ESCRT-III protein CHMP1A mediates secretion of sonic hedgehog on a novel class of extracellular vesicles",
+  "disorder": "Microcephaly / cortical malformation"
+ },
+ {
+  "gse": "GSE107399",
+  "n": 30,
+  "title": "Rett Syndrome in a dish model",
+  "disorder": "Rett syndrome"
+ },
+ {
+  "gse": "GSE110610",
+  "n": 36,
+  "title": "Targeted mutagenesis recapitulates brain tumor initiation in cerebral organoids (RNA-seq data set: 130d)",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE101577",
+  "n": 26,
+  "title": "Targeted mutagenesis recapitulates brain tumor initiation in cerebral organoids (RNA-seq data set: 45d)",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE114685",
+  "n": 10,
+  "title": "Disruption of GRIN2B impairs differentiation in human neurons",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE114559",
+  "n": 101,
+  "title": "Human blastocysts of normal and abnormal karyotypes display distinct transcriptome profiles: an analysis of every mono and trisomy",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE101942",
+  "n": 12,
+  "title": "Transcriptome analysis of genetically matched human induced pluripotent stem cells disomic or trisomic for chromosome 21",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE111082",
+  "n": 12,
+  "title": "Hominin-specific NOTCH2NL genes affect Notch signaling and cortical neurogenesis",
+  "disorder": "Microcephaly / cortical malformation"
+ },
+ {
+  "gse": "GSE106589",
+  "n": 94,
+  "title": "Transcriptional signatures of schizophrenia in hiPSC-derived NPCs and neurons are concordant with signatures from post mortem adult brains",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE102873",
+  "n": 13,
+  "title": "Genome-wide transcriptome analysis of NIPBL iPSC and commited cardiomyoctes",
+  "disorder": "Cornelia de Lange syndrome"
+ },
+ {
+  "gse": "GSE110467",
+  "n": 12,
+  "title": "KMT2D regulates p63 target enhancers to coordinate epithelial homeostasis [RNA-Seq]",
+  "disorder": "Kabuki syndrome"
+ },
+ {
+  "gse": "GSE86457",
+  "n": 34,
+  "title": "Genes and pathways regulated by androgens as possible contributors to the male excess observed in autism [RNA-Seq]",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE106989",
+  "n": 11,
+  "title": "Investigate A2M treatment on human prostate cancer xenograft in mice",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE109419",
+  "n": 28,
+  "title": "Presence of meniscus tear alters gene expression profile of anterior cruciate ligament tears",
+  "disorder": "Dravet / SCN epilepsies"
+ },
+ {
+  "gse": "GSE108140",
+  "n": 16,
+  "title": "Identification of Differentially Expressed Splice Variants by the Proteogenomic Pipeline Splicify",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE103715",
+  "n": 12,
+  "title": "Transcriptome analysis reveals determinant stages controlling human embryonic stem cell commitment to neuronal cells",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE101974",
+  "n": 22,
+  "title": "ARID1A and ARID1B loss in TOV21G cells",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE101966",
+  "n": 52,
+  "title": "ARID1A and ARID1B loss in HCT116 cells",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE103309",
+  "n": 48,
+  "title": "UBE3A-mediated regulation of imprinted genes and epigenome-wide marks in human neurons",
+  "disorder": "Angelman syndrome"
+ },
+ {
+  "gse": "GSE76922",
+  "n": 59,
+  "title": "Comprehensive molecular phenotypic effects of the large deletion on chromosome 22q11.2",
+  "disorder": "22q11.2 deletion"
+ },
+ {
+  "gse": "GSE88722",
+  "n": 43,
+  "title": "CRISPR/Cas9-mediated integration enables TAG-eCLIP of endogenously tagged RNA binding proteins",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE98856",
+  "n": 25,
+  "title": "N6-methyladenosine (m6A) recruits and repels proteins to regulate mRNA homeostasis",
+  "disorder": "Fragile X syndrome"
+ },
+ {
+  "gse": "GSE102741",
+  "n": 52,
+  "title": "RiboZero Gold paired-end RNA-seq data from postmortem tissue of the dorsolateral prefrontal cortex of autism spectrum disorder samples and healthy control samples",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE100027",
+  "n": 9,
+  "title": "Hit-and-run epigenetic editing prevents senescence entry in primary breast cells from healthy donors [RNA-seq]",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE87750",
+  "n": 13,
+  "title": "Zika virus directly infects human peripheral neurons and induces cell death",
+  "disorder": "Microcephaly / cortical malformation"
+ },
+ {
+  "gse": "GSE100007",
+  "n": 52,
+  "title": "Widespread translational remodeling during human neuronal differentiation",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE83652",
+  "n": 24,
+  "title": "Loss of Function Mutations in ETS2 Repressor Factor (ERF) Reveal a Balance Between Positive and Negative ETS Factors Controlling Prostate Oncogenesis [VCaP RNA-Seq]",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE83649",
+  "n": 12,
+  "title": "Loss of Function Mutations in ETS2 Repressor Factor (ERF) Reveal a Balance Between Positive and Negative ETS Factors Controlling Prostate Oncogenesis [22PC RNA-seq]",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE98476",
+  "n": 18,
+  "title": "YY1 haploinsufficiency causes an intellectual disability syndrome featuring transcriptional and chromatin dysfunction [RNA-seq]",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE98088",
+  "n": 16,
+  "title": "An integrative analysis of non-coding regulatory DNA variations associated with autism",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE67122",
+  "n": 18,
+  "title": "RNA-seq Analysis of 15q Duplication and AS Deletion DPSC derived neurons.",
+  "disorder": "Angelman syndrome"
+ },
+ {
+  "gse": "GSE93870",
+  "n": 8,
+  "title": "Zika virus infection reprograms global transcription of host cells to allow sustained infection",
+  "disorder": "Microcephaly / cortical malformation"
+ },
+ {
+  "gse": "GSE74557",
+  "n": 44,
+  "title": "Adaptive chromatin remodeling in glioblastoma stem cell plasticity and drug tolerance",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE89991",
+  "n": 13,
+  "title": "RNA-Seq in PWS iPSC-derived neurons",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE90682",
+  "n": 16,
+  "title": "Mutations in EBF3 disturb transcriptional profiles and cause intellectual disability, ataxia and facial dysmorphism",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE86518",
+  "n": 29,
+  "title": "Genome-wide mRNA expression in human glioblastoma cells and glioblastoma stem cells expressing or not Omomyc",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE84471",
+  "n": 14,
+  "title": "A Druggable TCF4- and BRD4-dependent Transcriptional Network Sustains Malignancy in Blastic Plasmacytoid Dendritic Cell Neoplasm (RNA-Seq)",
+  "disorder": "Pitt-Hopkins syndrome"
+ },
+ {
+  "gse": "GSE77635",
+  "n": 39,
+  "title": "Genetic and Epigenetic Landscapes of Laterally Spreading Tumors of the Colorectum",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE85839",
+  "n": 16,
+  "title": "Efficient derivation of microglia-like cells from human pluripotent stem cells",
+  "disorder": "Rett syndrome"
+ },
+ {
+  "gse": "GSE74698",
+  "n": 18,
+  "title": "Developing a Novel Two-Dimensional Culture System to Enrich Human Prostate Luminal Progenitors That Can Function as a Cell of Origin for Prostate Cancer",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE70935",
+  "n": 18,
+  "title": "Reduced CYFIP1 in human neural progenitors as 15q11.2 deletion model: donor specific dysregulation of schizophrenia/epilepsy genes",
+  "disorder": "15q CNV"
+ },
+ {
+  "gse": "GSE86532",
+  "n": 38,
+  "title": "N-Myc induces an EZH2-mediated\u00a0transcriptional program\u00a0driving\u00a0Neuroendocrine Prostate Cancer",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE80434",
+  "n": 16,
+  "title": "Molecular Signatures Associated with ZIKV Exposure in Human Cortical Neural Progenitors",
+  "disorder": "Microcephaly / cortical malformation"
+ },
+ {
+  "gse": "GSE77460",
+  "n": 36,
+  "title": "Differential Gene Expression Time Course of Normal Human Immortalized (iPrECs) vs Tumorigenic (EMP-iPrECs) Prostate Epithelial Cells during In Vitro Prostate Epithelial Cell Differentiation",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE59288",
+  "n": 73,
+  "title": "Disruption of human-specific synaptogenesis program in autism [RNA-seq]",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE78960",
+  "n": 48,
+  "title": "Modeling the Neuropathology of Tuberous Sclerosis with Human Stem Cells Reveals a Role for Inflammation and Angiogenic Growth Factors [Treatment]",
+  "disorder": "Tuberous sclerosis"
+ },
+ {
+  "gse": "GSE69092",
+  "n": 10,
+  "title": "ELAVL2-regulated transcriptional networks in human neurons link atlernative splicing, autism and human neocortical evolution",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE67528",
+  "n": 83,
+  "title": "Evidence for proliferation and synaptogenesis impairments in neural cells derived from idiopathic autistic patients",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE75327",
+  "n": 18,
+  "title": "Aberrant downstream mechanisms following loss of KMT2C and KMT2D in Pancreatic Ductal Adenocarcinoma",
+  "disorder": "Kabuki syndrome"
+ },
+ {
+  "gse": "GSE81402",
+  "n": 13,
+  "title": "Analysis of chromosomal aberrations and recombination by allelic bias in RNA-Seq",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE70685",
+  "n": 8,
+  "title": "Musashi-2 attenuates AHR signalling to expand human haematopoietic stem cells",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE80073",
+  "n": 20,
+  "title": "Generation of Brain Region-specific Organoids using a Miniaturized Spinning Bioreactor and Modelling ZIKV Exposure",
+  "disorder": "Microcephaly / cortical malformation"
+ },
+ {
+  "gse": "GSE71854",
+  "n": 40,
+  "title": "ChIP-seq and RNA-seq analysis of KMT2D-silenced metastatic melanoma cells",
+  "disorder": "Kabuki syndrome"
+ },
+ {
+  "gse": "GSE63734",
+  "n": 11,
+  "title": "Next Generation Sequencing Facilitates Comparisons of Control and Schizophrenia-Patient derived hiPSC-derived neurons",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE68395",
+  "n": 12,
+  "title": "RNA-seq analysis of gene expression patterns during hESC neural differentiation",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE78220",
+  "n": 28,
+  "title": "mRNA expressions in pre-treatment melanomas undergoing anti-PD-1 checkpoint inhibition therapy",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE63738",
+  "n": 12,
+  "title": "Next Generation Sequencing Facilitates Comparisons of Control and Schizophrenia-Patient derived hiPSC-derived NPCs",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE78711",
+  "n": 8,
+  "title": "Zika Virus Targets Human Cortical Neural Precursors and Attenuates Their Growth",
+  "disorder": "Microcephaly / cortical malformation"
+ },
+ {
+  "gse": "GSE76490",
+  "n": 8,
+  "title": "Transcriptomic analysis of human iPS cells derived from fragile X syndrome patients during neural differentiation",
+  "disorder": "Fragile X syndrome"
+ },
+ {
+  "gse": "GSE69567",
+  "n": 19,
+  "title": "Combinatorial Regulation Mediated by Biochemically Distinct Forms of SWI/SNF [RNA-Seq]",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE71594",
+  "n": 8,
+  "title": "Transcriptome of iPSC-derived Neural Cells with Heterozygous Knockout in CHD8",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE62718",
+  "n": 36,
+  "title": "FOXP1 orchestration of ASD-relevant signaling pathways.",
+  "disorder": "Fragile X syndrome"
+ },
+ {
+  "gse": "GSE69822",
+  "n": 75,
+  "title": "Perturbations of PIP3 signaling trigger a global remodeling of mRNA landscape and reveal a transcriptional feedback loop",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE61794",
+  "n": 21,
+  "title": "PTEN suppresses neoplastic transformation of human neural stem cells by transcriptional repression of Pax7",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE72468",
+  "n": 87,
+  "title": "EGFR Mutation Promotes Glioblastoma Through Epigenome and Transcription Factor Network Remodeling",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE69240",
+  "n": 35,
+  "title": "A Molecular Portrait Of High-Grade Ductal Carcinoma In Situ (DCIS) [RNA-seq]",
+  "disorder": "PTEN / NF1"
+ },
+ {
+  "gse": "GSE61476",
+  "n": 45,
+  "title": "FOXG1-dependent dysregulation of GABA/glutamate neuron differentiation in autism spectrum disorders",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE63234",
+  "n": 16,
+  "title": "Dynamics of MBD2 deposition across methylated DNA regions during malignant transformation of human mammary epithelial cells (2)",
+  "disorder": "Rett syndrome"
+ },
+ {
+  "gse": "GSE69114",
+  "n": 10,
+  "title": "Somatic cell fusions reveal extensive heterogeneity in basal-like breast cancer [RNA-Seq]",
+  "disorder": "Pitt-Hopkins syndrome"
+ },
+ {
+  "gse": "GSE57369",
+  "n": 26,
+  "title": "The chromatin modifier CHD8 targets autism risk genes during human neurodevelopment\u00a0",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE62098",
+  "n": 12,
+  "title": "RNA-Seq of the corpus callosum from 12 individuals",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE62063",
+  "n": 76,
+  "title": "B cell super-enhancers and regulatory clusters recruit AID tumorigenic activity",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE50499",
+  "n": 8,
+  "title": "FMRP-associated MOV10 facilitates and antagonizes miRNA-mediated regulation",
+  "disorder": "Fragile X syndrome"
+ },
+ {
+  "gse": "GSE61491",
+  "n": 22,
+  "title": "CHD8\u00a0regulates neurodevelopmental pathways associated with autism spectrum disorder in neural progenitors [RNA-Seq]",
+  "disorder": "CHD8 / ASD genes"
+ },
+ {
+  "gse": "GSE56796",
+  "n": 44,
+  "title": "CORTECON: A Temporal Transcriptome Analysis of In Vitro Human Cerebral Cortex Development From Human Embryonic Stem Cells",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE55504",
+  "n": 30,
+  "title": "Domains of genomewide gene expression dysregulation in Down syndrome [RNA-seq]",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE46224",
+  "n": 80,
+  "title": "Deep RNA Sequencing Reveals Dynamic Regulation of Myocardial Noncoding RNA in Failing Human Heart and Remodeling with Mechanical Circulatory Support",
+  "disorder": "unassigned"
+ },
+ {
+  "gse": "GSE46562",
+  "n": 19,
+  "title": "RNA-seq in neurons derived from iPSCs in controls and patients with schizophrenia and 22q11 del",
+  "disorder": "22q11.2 deletion"
+ },
+ {
+  "gse": "GSE51607",
+  "n": 20,
+  "title": "Transcriptional regulation in pluripotent stem cells by Methyl CpG binding protein 2 (MeCP2)",
+  "disorder": "Rett syndrome"
+ },
+ {
+  "gse": "GSE43526",
+  "n": 14,
+  "title": "Co-ordinate inhibition of autism candidate genes by topoisomerase inhibitors [Seq]",
+  "disorder": "Autism spectrum disorder"
+ },
+ {
+  "gse": "GSE47488",
+  "n": 12,
+  "title": "Intragenic DNA methylation modulates alternative splicing by recruiting MeCP2 to promote exon recognition [RNA-Seq]",
+  "disorder": "Rett syndrome"
+ },
+ {
+  "gse": "GSE42142",
+  "n": 9,
+  "title": "Global DNA Hypermethylation in Down Syndrome Placenta [RNA-Seq]",
+  "disorder": "Down syndrome"
+ },
+ {
+  "gse": "GSE44384",
+  "n": 8,
+  "title": "NSun2-mediated cytosine-5 methylation in Vault non-coding RNA determines its processing into small RNAs [RNA-seq]",
+  "disorder": "Intellectual disability / NDD"
+ },
+ {
+  "gse": "GSE39068",
+  "n": 68,
+  "title": "Comparative genome-wide DNA methylation analysis of colorectal tumor and matched normal tissues",
+  "disorder": "unassigned"
+ }
+]

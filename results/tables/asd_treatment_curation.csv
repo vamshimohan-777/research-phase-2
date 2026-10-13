@@ -1,0 +1,47 @@
+gse,model,intervention,decision,reason
+GSE300534,Rett syndrome (Mecp2-null mice),AAV9 MECP2 gene therapy,include,"cortex and hippocampus of the same animals; higher dose (3e11)"
+GSE260963,Rett syndrome (Mecp2-null mice),recombinant human NGF,include,cortex
+GSE151222,MECP2 duplication (mice),MECP2 antisense oligonucleotide,include,"hippocampus; treated group two weeks after injection"
+GSE155291,Shank3 deficiency (mice),EHMT1/2 inhibitor UNC0642,include,"prefrontal cortex; counts per million deposited"
+GSE295664,Shank3 and Fmr1 knockout (mice),cannabidiol,include,"hippocampus; two models sharing one healthy group; three females and three males per group"
+GSE198403,Fragile X (Fmr1-KO mice),Nutlin-3,include,hippocampus
+GSE287731,Fragile X (Fmr1-KO mice),poly(I:C) inducing IL-17A,include,cerebellar crus I
+GSE285032,Fragile X (Fmr1-KO mice),rimonabant,include,synaptoneurosomes
+GSE201672,Fragile X (Fmr1-KO mice),retinoic acid,include,brain
+GSE171191,Dravet syndrome (Scn1a mice),Scn1a reactivation,include,cortex and hippocampus
+GSE252400,Syngap1 haploinsufficiency (mice),CSP-TTK21,include,"hippocampus; carrier (CSP) as vehicle in all groups; transcripts per million deposited"
+GSE189653,Arid1b haploinsufficiency (mice),early chronic fluoxetine,include,whole brain at postnatal day 120
+GSE271821,BTBR mice,astragaloside IV,include,"prefrontal cortex; FPKM deposited; BTBR differs from C57BL/6 in genetic background"
+GSE307181,Maternal immune activation (mice),PLX5622 (CSF1R inhibitor),include,"hippocampus and prefrontal cortex, analysed by sex"
+GSE293296,Prenatal valproate (mice),Notch1/2 deletion in interneurons,include,forebrain
+GSE252135,Down syndrome (Ts65Dn mice),lamivudine,include,cortex and hippocampus of the same animals
+GSE79951,Top1 conditional knockout neurons,topotecan,include,negative control
+GSE71229,MECP2 duplication (mice),excision of the MECP2 transgene,include,"hippocampus; tamoxifen-induced Cre, with vehicle-treated duplication mice as untreated"
+GSE71233,MECP2 duplication (mice),MECP2 antisense oligonucleotide,include,"hippocampus, 4 weeks after treatment"
+GSE71234,MECP2 duplication (mice),MECP2 antisense oligonucleotide,include,"hippocampus, 8 weeks after treatment; independent animals from GSE71233"
+GSE268177,Rett syndrome (MECP2 T158M human neurons),MECP2 exon 2 deletion,include,"T158M arm only, three cultures per line; the G118E arm has two clones per genotype and was excluded"
+GSE325168,CDKL5 deficiency (human neurons),adenine base editing,include,"isogenic control, mutant and corrected lines; analysed by differentiation batch"
+GSE277844,Tuberous sclerosis (TSC2-null human neural progenitors),MNK1/2 inhibitor eFT-508,include,"total RNA; two cultures treated with RMC-6272, which was excluded"
+GSE239412,Tuberous sclerosis (TSC1-null human neural progenitors),rapamycin,include,total RNA
+GSE211063,KDM5C mutation (human neurons),Wnt inhibition,include,"days 16 and 32; FPKM deposited"
+GSE277121,MEF2C knockout (human microglia),CDK2 inhibitor,exclude,counts deposited per group rather than per replicate
+GSE290910,Idiopathic autism with megalencephaly (human progenitors),none,exclude,no treated group
+GSE256142,Dravet syndrome (human organoids),valproate,exclude,two treated organoids
+GSE174569,CNTNAP2 mutation (human organoids),CRISPR correction,exclude,no healthy group in the batch with the correction
+GSE180630,Rett syndrome (Mecp2+/- mice),vitamin D supplementation,exclude,"raw-count columns could not be matched to samples; only counts adjusted by RUV are labelled"
+GSE324679,BTBR mice,Lawsonibacter asaccharolyticus,exclude,two usable vehicle-treated brain samples
+GSE271893,Rett syndrome (Mecp2-KO neurons),trehalose,exclude,treated and untreated cultures came from the same animals
+GSE319851,Angelman syndrome (Ube3a mice),Asns heterozygosity,exclude,only differential-expression tables deposited
+GSE109328,Shank3 deficiency (mice),romidepsin,exclude,two treated animals
+GSE214885,MECP2-null human neurons,KW-2449 and valproate,exclude,two healthy samples
+GSE160146,MECP2-mutant human organoids,nefiracetam and PHA 543613,exclude,no healthy group
+GSE278037,Fragile X (Fmr1-KO mice),AM6545,exclude,no healthy group
+GSE117511,Rett syndrome (MECP2 human neurons),JQ1,exclude,no healthy and untreated groups at the treated stage
+GSE284678,Angelman syndrome (mice),UBE3A reinstatement,exclude,no treated group among deposited samples
+GSE139683,Shank3 knockdown (mice),TRPV4 inhibition,exclude,two samples per group
+GSE288965,Pten and Tsc2 knockout (mice),mTOR inhibition,exclude,treatment not annotated per sample
+GSE214548,Rett syndrome (human neurons),MECP2 epigenome editing,exclude,groups not annotated per sample
+GSE166147,Rett syndrome (female cells),Xist knockdown and 5-azacytidine,exclude,no matched healthy and untreated groups
+GSE72664,ADNP syndrome (mice),SKIP peptide,exclude,no treated group among deposited samples
+GSE275174,Microglia-specific knockout (mice),reverse-transcriptase inhibitor,exclude,no healthy group matched to the treatment
+GSE334405,Dravet syndrome (Scn1a mice),cGAS deletion,exclude,fewer than three animals per matched group

@@ -1,0 +1,5 @@
+study,disorder,intervention,auc,auc_sd,frac_unrescued_inside_rescued_90pct
+dravet_cx,Dravet syndrome,Scn1a gene reconstitution,0.49940585072627425,0.02059023507755431,0.9071314833595777
+dravet_hip,Dravet syndrome,Scn1a gene reconstitution,0.5602682587757553,0.02495722625948272,0.8889105695569396
+sma_nusinersen,Spinal muscular atrophy,nusinersen,0.7137626976654511,0.01989521143801567,0.8742438694805451
+sma_ms023,Spinal muscular atrophy,MS023 (PRMT inhibitor),0.7166801677118804,0.01704478307408142,0.8678518959698234

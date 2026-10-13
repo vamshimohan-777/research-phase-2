@@ -1,0 +1,2163 @@
+[
+  {
+    "tag": "rett",
+    "gse": "GSE306651",
+    "n": 12,
+    "organism": "Mus musculus",
+    "title": "Astrocytic Regulation of aberrant perineuronal net formation in Mecp2-null Neocortex",
+    "suppl": [
+      "GSE306651_ACM_Raw_counts.csv.gz",
+      "GSE306651_KOACMvNCM.xlsx",
+      "GSE306651_KOACMvWTACM.xlsx",
+      "GSE306651_WTACMvNCM.xlsx"
+    ],
+    "count_files": [
+      "GSE306651_ACM_Raw_counts.csv.gz"
+    ]
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE300536",
+    "n": 137,
+    "organism": "Mus musculus",
+    "title": "Brain Mecp2 Genetic Dosage and Gene Therapy Shape Multi-omics Signatures and Biomarkers in Rett Syndrome [2]",
+    "suppl": [
+      "GSE300536_Normalized_Counts_SmallRNA_CircRNA.txt.gz",
+      "GSE300536_Normalized_Counts_SmallRNA_miRNA.txt.gz",
+      "GSE300536_Normalized_Counts_SmallRNA_piRNA.txt.gz",
+      "GSE300536_Normalized_Counts_SmallRNA_snRNA.txt.gz",
+      "GSE300536_Normalized_Counts_SmallRNA_snoRNA.txt.gz",
+      "GSE300536_Normalized_Counts_SmallRNA_tRNA.txt.gz",
+      "GSE300536_Raw_Counts_SmallRNA_CircRNA.txt.gz",
+      "GSE300536_Raw_Counts_SmallRNA_miRNA.txt.gz",
+      "GSE300536_Raw_Counts_SmallRNA_piRNA.txt.gz",
+      "GSE300536_Raw_Counts_SmallRNA_snRNA.txt.gz",
+      "GSE300536_Raw_Counts_SmallRNA_snoRNA.txt.gz",
+      "GSE300536_Raw_Counts_SmallRNA_tRNA.txt.gz"
+    ],
+    "count_files": [
+      "GSE300536_Normalized_Counts_SmallRNA_CircRNA.txt.gz",
+      "GSE300536_Normalized_Counts_SmallRNA_miRNA.txt.gz",
+      "GSE300536_Normalized_Counts_SmallRNA_piRNA.txt.gz",
+      "GSE300536_Normalized_Counts_SmallRNA_snRNA.txt.gz",
+      "GSE300536_Normalized_Counts_SmallRNA_snoRNA.txt.gz",
+      "GSE300536_Normalized_Counts_SmallRNA_tRNA.txt.gz",
+      "GSE300536_Raw_Counts_SmallRNA_CircRNA.txt.gz",
+      "GSE300536_Raw_Counts_SmallRNA_miRNA.txt.gz",
+      "GSE300536_Raw_Counts_SmallRNA_piRNA.txt.gz",
+      "GSE300536_Raw_Counts_SmallRNA_snRNA.txt.gz",
+      "GSE300536_Raw_Counts_SmallRNA_snoRNA.txt.gz",
+      "GSE300536_Raw_Counts_SmallRNA_tRNA.txt.gz"
+    ]
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE300534",
+    "n": 137,
+    "organism": "Mus musculus",
+    "title": "Brain Mecp2 Genetic Dosage and Gene Therapy Shape Multi-omics Signatures and Biomarkers in Rett Syndrome [1]",
+    "suppl": [
+      "GSE300534_MECP2_E2_CDS_Tau_counts.txt.gz",
+      "GSE300534_Normalized_counts.txt.gz",
+      "GSE300534_RTT271_counts.txt.gz",
+      "GSE300534_Raw_counts.txt.gz"
+    ],
+    "count_files": [
+      "GSE300534_MECP2_E2_CDS_Tau_counts.txt.gz",
+      "GSE300534_Normalized_counts.txt.gz",
+      "GSE300534_RTT271_counts.txt.gz",
+      "GSE300534_Raw_counts.txt.gz"
+    ]
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE296038",
+    "n": 12,
+    "organism": "Homo sapiens",
+    "title": "In vitro butyrate modifies epigenetic and immune pathways in peripheral mononuclear cells from children with neurodevelopmental disorders associated with chromatin dysregulation",
+    "suppl": [
+      "GSE296038_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE208258",
+    "n": 25,
+    "organism": "Homo sapiens",
+    "title": "Multiplex Epigenome Editing of MECP2 to Rescue Rett Syndrome Neurons",
+    "suppl": [
+      "GSE208258_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE208193",
+    "n": 6,
+    "organism": "Homo sapiens",
+    "title": "Multiplex Epigenome Editing of MECP2 to Rescue Rett Syndrome Neurons [RNA-Seq]",
+    "suppl": [
+      "GSE208193_deseq2_normalized_counts.txt.gz"
+    ],
+    "count_files": [
+      "GSE208193_deseq2_normalized_counts.txt.gz"
+    ]
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE229542",
+    "n": 199,
+    "organism": "Homo sapiens",
+    "title": "Amplified dosage of the NKX2-1 lineage transcription factor controls its oncogenic role in lung adenocarcinoma",
+    "suppl": [
+      "GSE229542_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE229541",
+    "n": 102,
+    "organism": "Homo sapiens",
+    "title": "Amplified dosage of the NKX2-1 lineage transcription factor controls its oncogenic role in lung adenocarcinoma [RNA-seq]",
+    "suppl": [
+      "GSE229541_NKX2-1_RNAseq_TPM_Final.csv.gz",
+      "GSE229541_NKX2-1_TTseq_TPM.csv.gz"
+    ],
+    "count_files": [
+      "GSE229541_NKX2-1_RNAseq_TPM_Final.csv.gz",
+      "GSE229541_NKX2-1_TTseq_TPM.csv.gz"
+    ]
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE291883",
+    "n": 18,
+    "organism": "Homo sapiens",
+    "title": "Self-regulating gene therapy ameliorates phenotypes and overcomes gene dosage sensitivity in a mouse model of Rett syndrome",
+    "suppl": [
+      "GSE291883_all_samples_gene_count_matrix.csv.gz"
+    ],
+    "count_files": [
+      "GSE291883_all_samples_gene_count_matrix.csv.gz"
+    ]
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE269155",
+    "n": 18,
+    "organism": "Saccharomyces cerevisiae",
+    "title": "Human MeCP2 binds to promoters and inhibits transcription in an unmethylated yeast genome",
+    "suppl": [
+      "GSE269155_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE287602",
+    "n": 12,
+    "organism": "Homo sapiens",
+    "title": "Effect PELO knockdown in FOCAD intact vs deleted KP4 pancreatic cancer cells",
+    "suppl": [
+      "GSE287602_RSEM_expected_count_RNAseq.txt.gz"
+    ],
+    "count_files": [
+      "GSE287602_RSEM_expected_count_RNAseq.txt.gz"
+    ]
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE260963",
+    "n": 24,
+    "organism": "Mus musculus",
+    "title": "Bulk RNA seq on cerebral cortices derived from WT and Mecp2 null mice (P60) tretaed or not with rhNGF",
+    "suppl": [
+      "GSE260963_raw_counts.txt.gz"
+    ],
+    "count_files": [
+      "GSE260963_raw_counts.txt.gz"
+    ]
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE246119",
+    "n": 144,
+    "organism": "Mus musculus",
+    "title": "Dynamic dysregulation of the transcriptome upon deletion of Mecp2 in adult mice",
+    "suppl": [
+      "GSE246119_Timecourse_RNAseq_normalized_counts_filteredexpression.txt.gz",
+      "GSE246119_Timecourse_RNAseq_raw_counts.txt.gz"
+    ],
+    "count_files": [
+      "GSE246119_Timecourse_RNAseq_normalized_counts_filteredexpression.txt.gz",
+      "GSE246119_Timecourse_RNAseq_raw_counts.txt.gz"
+    ]
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE271359",
+    "n": 186,
+    "organism": "Homo sapiens",
+    "title": "Identifying modulators of inflammation in an in vitro airway epithelial inflammation model using an arrayed CRISPRi screen",
+    "suppl": [
+      "GSE271359_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE271893",
+    "n": 26,
+    "organism": "Mus musculus",
+    "title": "Unraveling autophagic imbalances and therapeutic insights in Mecp2-deficient models",
+    "suppl": [
+      "GSE271893_raw_counts.txt.gz"
+    ],
+    "count_files": [
+      "GSE271893_raw_counts.txt.gz"
+    ]
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE269490",
+    "n": 8,
+    "organism": "Rattus norvegicus",
+    "title": "snRNA-seq dataset for \"Reelin marks cocaine-activated striatal ensembles, promotes neuronal excitability, and regulates cocaine reward\"",
+    "suppl": [
+      "GSE269490_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE269366",
+    "n": 8,
+    "organism": "Rattus norvegicus",
+    "title": "RNA-seq dataset for \"Reelin marks cocaine-activated striatal ensembles, promotes neuronal excitability, and regulates cocaine reward\"",
+    "suppl": [
+      "GSE269366_Count_matrix.txt.gz"
+    ],
+    "count_files": [
+      "GSE269366_Count_matrix.txt.gz"
+    ]
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE222803",
+    "n": 18,
+    "organism": "Danio rerio",
+    "title": "MBD5, a m5C RNA reader, regulates histone ubiquitylation in development and function",
+    "suppl": [
+      "GSE222803_Mbd5_CLIP_peaks.xlsx",
+      "GSE222803_mbd5MO_differentialExpression.xlsx"
+    ],
+    "count_files": [
+      "GSE222803_mbd5MO_differentialExpression.xlsx"
+    ]
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE214550",
+    "n": 24,
+    "organism": "Homo sapiens",
+    "title": "Multiplex Epigenome Editing of MECP2 to Rescue Rett Syndrome Neurons II",
+    "suppl": [
+      "GSE214550_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE214548",
+    "n": 9,
+    "organism": "Homo sapiens",
+    "title": "Multiplex Epigenome Editing of MECP2 to Rescue Rett Syndrome Neurons (RNA-Seq)",
+    "suppl": [
+      "GSE214548_deseq2_normalized_counts_gene_symbol.txt.gz"
+    ],
+    "count_files": [
+      "GSE214548_deseq2_normalized_counts_gene_symbol.txt.gz"
+    ]
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE214885",
+    "n": 14,
+    "organism": "Homo sapiens",
+    "title": "KW-2449 and VPA exert therapeutic effects on human neurons and cerebral organoids derived from MECP2-null hESCs",
+    "suppl": [
+      "GSE214885_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE139285",
+    "n": 43,
+    "organism": "Mus musculus",
+    "title": "Aberrant astrocyte protein secretion contributes to altered neuronal development in diverse disorders",
+    "suppl": [
+      "GSE139285_RNAseq_FPKM.xlsx",
+      "GSE139285_Table_S1_RNA_IPA_IPC_MDC.xlsx"
+    ],
+    "count_files": [
+      "GSE139285_RNAseq_FPKM.xlsx"
+    ]
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE151222",
+    "n": 24,
+    "organism": "Mus musculus",
+    "title": "RNA Sequencing on hippocampal tissue after ASO treatment overtime in MECP2 duplication mice",
+    "suppl": [
+      "GSE151222_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE180630",
+    "n": 18,
+    "organism": "Mus musculus",
+    "title": "Vitamin D modulates cortical transcriptome in an Mecp2 heterozygous Rett syndrome mouse model",
+    "suppl": [
+      "GSE180630_RUVrNormalizedCounts.csv.gz",
+      "GSE180630_Raw_Counts_Quantify_to_annotation_model_Partek_E_M_Gene_counts_-_Genecode.csv.gz"
+    ],
+    "count_files": [
+      "GSE180630_RUVrNormalizedCounts.csv.gz",
+      "GSE180630_Raw_Counts_Quantify_to_annotation_model_Partek_E_M_Gene_counts_-_Genecode.csv.gz"
+    ]
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE166147",
+    "n": 21,
+    "organism": "Mus musculus",
+    "title": "Genetic and epigenetic determinants of reactivation of Mecp2 and the inactive X chromosome in neural stem cells",
+    "suppl": [
+      "GSE166147_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE166145",
+    "n": 12,
+    "organism": "Mus musculus",
+    "title": "Genetic and epigenetic determinants of reactivation of Mecp2 and the inactive X chromosome in neural stem cells [RNA-seq]",
+    "suppl": [
+      "GSE166145_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE181421",
+    "n": 128,
+    "organism": "Mus musculus",
+    "title": "Chromatin accessibility underlies cell-type specific programs of amphetamine-regulated gene expression in Nucleus Accumbens interneurons",
+    "suppl": [
+      "GSE181421_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE124240",
+    "n": 21,
+    "organism": "Mus musculus",
+    "title": "MeCP2 is a microsatellite binding protein that protects CA repeats from nucleosome invasion",
+    "suppl": [
+      "GSE124240_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE138734",
+    "n": 921,
+    "organism": "Homo sapiens",
+    "title": "The RNA Atlas expands the catalog of human non-coding RNAs",
+    "suppl": [
+      "GSE138734_MALAT1_knockdown_cpm.tsv.gz",
+      "GSE138734_RNAAtlas_circRNA_backspliced_counts_filtered.txt.gz",
+      "GSE138734_RNAAtlas_circRNA_backspliced_rpm_filtered.txt.gz",
+      "GSE138734_RNAAtlas_miRNA_counts_filtered.txt.gz",
+      "GSE138734_RNAAtlas_miRNA_rpm_filtered.txt.gz",
+      "GSE138734_RNAAtlas_polyA_counts_filtered.txt.gz",
+      "GSE138734_RNAAtlas_polyA_tpm_filtered.txt.gz",
+      "GSE138734_RNAAtlas_totalRNA_counts_filtered.txt.gz",
+      "GSE138734_RNAAtlas_totalRNA_tpm_filtered.txt.gz"
+    ],
+    "count_files": [
+      "GSE138734_MALAT1_knockdown_cpm.tsv.gz",
+      "GSE138734_RNAAtlas_circRNA_backspliced_counts_filtered.txt.gz",
+      "GSE138734_RNAAtlas_miRNA_counts_filtered.txt.gz",
+      "GSE138734_RNAAtlas_polyA_counts_filtered.txt.gz",
+      "GSE138734_RNAAtlas_polyA_tpm_filtered.txt.gz",
+      "GSE138734_RNAAtlas_totalRNA_counts_filtered.txt.gz",
+      "GSE138734_RNAAtlas_totalRNA_tpm_filtered.txt.gz"
+    ]
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE160146",
+    "n": 12,
+    "organism": "Homo sapiens",
+    "title": "Pharmacological reversal of synaptic and network pathology in human MECP2-KO neurons and cortical organoids",
+    "suppl": [
+      "GSE160146_RTT_drug_screening_normalizedCountsWithAnnotations.txt.gz",
+      "GSE160146_RTT_drug_screening_rawCountsWithAnnotations.txt.gz"
+    ],
+    "count_files": [
+      "GSE160146_RTT_drug_screening_normalizedCountsWithAnnotations.txt.gz",
+      "GSE160146_RTT_drug_screening_rawCountsWithAnnotations.txt.gz"
+    ]
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE118849",
+    "n": 12,
+    "organism": "Mus musculus",
+    "title": "Integrated analysis of a compendium of RNA-Seq data reveals putative master splicing factors underlying Rett syndrome and thermogenesis",
+    "suppl": [
+      "GSE118849_GeneCountTable.txt.gz"
+    ],
+    "count_files": [
+      "GSE118849_GeneCountTable.txt.gz"
+    ]
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE150538",
+    "n": 191,
+    "organism": "Mus musculus",
+    "title": "An activity-mediated transition in transcription in early postnatal neurons",
+    "suppl": [
+      "GSE150538_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE139033",
+    "n": 12,
+    "organism": "Mus musculus",
+    "title": "MeCP2 links heterochromatin condensates and neurodevelopmental disease",
+    "suppl": [
+      "GSE139033_V6.5_ESC_MECP2-GFP_WT_R168X.ERCC.DESeq2.resLFC.txt.gz",
+      "GSE139033_V6.5_ESC_MECP2-GFP_WT_R168X.rsem.genes.results.counts.txt.gz",
+      "GSE139033_V6.5_Neuron_MECP2-GFP_WT_R168X.ERCC.DESeq2.resLFC.txt.gz",
+      "GSE139033_V6.5_Neuron_MECP2-GFP_WT_R168X.rsem.genes.results.counts.txt.gz"
+    ],
+    "count_files": [
+      "GSE139033_V6.5_ESC_MECP2-GFP_WT_R168X.rsem.genes.results.counts.txt.gz",
+      "GSE139033_V6.5_Neuron_MECP2-GFP_WT_R168X.rsem.genes.results.counts.txt.gz"
+    ]
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE117512",
+    "n": 8,
+    "organism": "Homo sapiens",
+    "title": "Inhibition of BET proteins rescues neural defects in Rett syndrome [scRNA-seq]",
+    "suppl": [
+      "GSE117512_barcodes.tsv.gz",
+      "GSE117512_genes.tsv.gz",
+      "GSE117512_matrix.mtx.gz"
+    ],
+    "count_files": [
+      "GSE117512_genes.tsv.gz",
+      "GSE117512_matrix.mtx.gz"
+    ]
+  },
+  {
+    "tag": "rett",
+    "gse": "GSE117511",
+    "n": 20,
+    "organism": "Homo sapiens",
+    "title": "Inhibition of BET proteins rescues neural defects in Rett syndrome [RNA-seq]",
+    "suppl": [
+      "GSE117511_RPKM_table_IN.xlsx",
+      "GSE117511_RPKM_table_JQ1KCl.xlsx"
+    ],
+    "count_files": [
+      "GSE117511_RPKM_table_IN.xlsx",
+      "GSE117511_RPKM_table_JQ1KCl.xlsx"
+    ]
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE285032",
+    "n": 20,
+    "organism": "Mus musculus",
+    "title": "CB1 receptor inhibition restores synaptoneurosomal alternative splicing landscape in fragile X syndrome mice",
+    "suppl": [
+      "GSE285032_FX_synaptoneurosomes_gene_counts.txt.gz",
+      "GSE285032_FX_synaptoneurosomes_transcript_counts.txt.gz"
+    ],
+    "count_files": [
+      "GSE285032_FX_synaptoneurosomes_gene_counts.txt.gz",
+      "GSE285032_FX_synaptoneurosomes_transcript_counts.txt.gz"
+    ]
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE291701",
+    "n": 36,
+    "organism": "Mus musculus",
+    "title": "FMRP Regulates Neuronal RNA Granules Containing Stalled Ribosomes, Not Where Ribosomes Stall",
+    "suppl": [
+      "GSE291701_RAW.tar",
+      "GSE291701_table_raw_count.csv.gz",
+      "filelist.txt"
+    ],
+    "count_files": [
+      "GSE291701_table_raw_count.csv.gz"
+    ]
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE307217",
+    "n": 25,
+    "organism": "Homo sapiens",
+    "title": "Activations of transposon elements are associated with onset of Fragile-X disorders",
+    "suppl": [
+      "GSE307217_rsem_tpm.txt.gz",
+      "GSE307217_star_counts.txt.gz"
+    ],
+    "count_files": [
+      "GSE307217_rsem_tpm.txt.gz",
+      "GSE307217_star_counts.txt.gz"
+    ]
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE287731",
+    "n": 12,
+    "organism": "Mus musculus",
+    "title": "Cerebellar microglia-derived IL-17A compensates for autism-related deficits [cerebellar crus 1]",
+    "suppl": [
+      "GSE287731_il17_counts.txt.gz"
+    ],
+    "count_files": [
+      "GSE287731_il17_counts.txt.gz"
+    ]
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE287705",
+    "n": 6,
+    "organism": "Mus musculus",
+    "title": "Cerebellar microglia-derived IL-17A compensates for autism-related deficits [purified cerebellar microglia]",
+    "suppl": [
+      "GSE287705_il17_MG_purified_counts.txt.gz"
+    ],
+    "count_files": [
+      "GSE287705_il17_MG_purified_counts.txt.gz"
+    ]
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE295664",
+    "n": 36,
+    "organism": "Mus musculus",
+    "title": "Cannabidiol-Induced Recovery of Social Behaviour in Mouse Models of Syndromic Autism",
+    "suppl": [
+      "GSE295664_Counts.xlsx"
+    ],
+    "count_files": [
+      "GSE295664_Counts.xlsx"
+    ]
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE276081",
+    "n": 6,
+    "organism": "Homo sapiens",
+    "title": "Profiling of Oestrogen Regulated RNA Binding Protein Landscape Identifies a Role for FXR1 in Endocrine Resistance",
+    "suppl": [
+      "GSE276081_GeneExpression.xlsx"
+    ],
+    "count_files": [
+      "GSE276081_GeneExpression.xlsx"
+    ]
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE272192",
+    "n": 8,
+    "organism": "Homo sapiens",
+    "title": "Sustained epigenetic reactivation in fragile X neurons with an RNA-binding small molecule [RNA-seq]",
+    "suppl": [
+      "GSE272192_RNAseqrpm.csv.gz"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE278037",
+    "n": 9,
+    "organism": "Mus musculus",
+    "title": "A serotonergic mechanism is involved in the procognitive effect of AM6545 treatment in a mouse model of fragile X syndrome",
+    "suppl": [
+      "GSE278037_Synaptic_genes_counts.txt.gz"
+    ],
+    "count_files": [
+      "GSE278037_Synaptic_genes_counts.txt.gz"
+    ]
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE254586",
+    "n": 18,
+    "organism": "Mus musculus",
+    "title": "Characterization of ribosome stalling and no-go mRNA decay stimulated by the Fragile X protein, FMRP",
+    "suppl": [
+      "GSE254586_RAW.tar",
+      "GSE254586_kearse0503.tsv.gz",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE231534",
+    "n": 6,
+    "organism": "Drosophila melanogaster",
+    "title": "Tet Controls Axon Guidance in Early Brain Development through Glutamatergic Signaling",
+    "suppl": [
+      "GSE231534_sum_rawcount_wt-axxc.txt.gz"
+    ],
+    "count_files": [
+      "GSE231534_sum_rawcount_wt-axxc.txt.gz"
+    ]
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE214882",
+    "n": 32,
+    "organism": "Homo sapiens; Mus musculus",
+    "title": "FMRP phosphorylation modulates neuronal translation through YTHDF1",
+    "suppl": [
+      "GSE214882_posterior_mean_estimate.xlsx"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE202179",
+    "n": 57,
+    "organism": "Homo sapiens",
+    "title": "Antisense Oligonucleotide Rescue of CGG Expansion-Dependent FMR1 Mis-Splicing in Fragile X Syndrome Restores FMRP",
+    "suppl": [
+      "GSE202179_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE202177",
+    "n": 42,
+    "organism": "Homo sapiens",
+    "title": "Antisense Oligonucleotide Rescue of CGG Expansion-Dependent FMR1 Mis-Splicing in Fragile X Syndrome Restores FMRP",
+    "suppl": [
+      "GSE202177_FXS_H_blood_vs_Control_H_blood_DE.csv.gz",
+      "GSE202177_normalized_gene_counts.csv.gz"
+    ],
+    "count_files": [
+      "GSE202177_normalized_gene_counts.csv.gz"
+    ]
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE117292",
+    "n": 16,
+    "organism": "Homo sapiens",
+    "title": "Systematic tethering approach assigns function to RNA binding proteins and identifies UBAP2L as an antagonist to FMRP-mediated translation repression (Neuron_polysome_RNA-seq)",
+    "suppl": [
+      "GSE117292_neuron_polysome_RPKM.csv.gz"
+    ],
+    "count_files": [
+      "GSE117292_neuron_polysome_RPKM.csv.gz"
+    ]
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE173464",
+    "n": 15,
+    "organism": "Rattus norvegicus",
+    "title": "Ribosome profiling and RNA-seq of Rat whole brain",
+    "suppl": [
+      "GSE173464_RAW.tar",
+      "GSE173464_raw_count.txt.gz",
+      "filelist.txt"
+    ],
+    "count_files": [
+      "GSE173464_raw_count.txt.gz"
+    ]
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE139285",
+    "n": 43,
+    "organism": "Mus musculus",
+    "title": "Aberrant astrocyte protein secretion contributes to altered neuronal development in diverse disorders",
+    "suppl": [
+      "GSE139285_RNAseq_FPKM.xlsx",
+      "GSE139285_Table_S1_RNA_IPA_IPC_MDC.xlsx"
+    ],
+    "count_files": [
+      "GSE139285_RNAseq_FPKM.xlsx"
+    ]
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE188574",
+    "n": 62,
+    "organism": "Homo sapiens",
+    "title": "A dual-activity topoisomerase complex regulates mRNA translation and turnover",
+    "suppl": [
+      "GSE188574_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE182391",
+    "n": 7,
+    "organism": "Homo sapiens",
+    "title": "RNAseq analysis of CRISPR/Cas9-based perturbation of DNMT1 in FXS induced pluripotent stem cells",
+    "suppl": [
+      "GSE182391_DNMT1_DE_EdgeR.csv.gz"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE201672",
+    "n": 12,
+    "organism": "Mus musculus",
+    "title": "Retinoic acid supplementation rescues the social deficits in Fmr1 knockout mice",
+    "suppl": [
+      "GSE201672_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE140702",
+    "n": 130,
+    "organism": "Homo sapiens",
+    "title": "Immune Gene Expression in Monocytes from Autism Spectrum Disorders",
+    "suppl": [
+      "GSE140702_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE180137",
+    "n": 20,
+    "organism": "Mus musculus",
+    "title": "NMD abnormalities during brain development in the Fmr1-knockout mouse model of fragile X syndrome",
+    "suppl": [],
+    "count_files": []
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE139309",
+    "n": 140,
+    "organism": "Mus musculus",
+    "title": "Functional coordination of BET family proteins",
+    "suppl": [
+      "GSE139309_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE169719",
+    "n": 22,
+    "organism": "Mus musculus",
+    "title": "Loss of Tsc1 in cerebellar Purkinje cells induces transcriptional and translation changes in FMRP target transcripts",
+    "suppl": [
+      "GSE169719_genes.count_table.txt.gz",
+      "GSE169719_trap_genes.count_table.txt.gz"
+    ],
+    "count_files": [
+      "GSE169719_genes.count_table.txt.gz",
+      "GSE169719_trap_genes.count_table.txt.gz"
+    ]
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE160277",
+    "n": 24,
+    "organism": "Homo sapiens",
+    "title": "FMRP REGULATES GENOME STABILITY THROUGH DIRECT INTERACTIONS WITH R-LOOPS AND R-LOOP\u00a0RESOLVASE",
+    "suppl": [
+      "GSE160277_FX_RNAseq_with_HGNC_110819.txt.gz"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE175782",
+    "n": 16,
+    "organism": "Drosophila melanogaster",
+    "title": "Identification of the stress granule transcriptome via RNA-editing in bulk S2 cells, single S2 cells and in Drosophila neurons",
+    "suppl": [
+      "GSE175782_Empirical_Bayes_Diss_brain_arsenite-Diss_brain_schneiders.csv.gz",
+      "GSE175782_Empirical_Bayes_S2_arsenite-S2_schneiders.csv.gz",
+      "GSE175782_Empirical_Bayes_single_S2_cells.csv.gz",
+      "GSE175782_Single-cell-seq-P1-P2-plate-info.tsv.gz",
+      "GSE175782_allelFreq_bulkS2_DissBrain.csv.gz",
+      "GSE175782_allelfreq_single-cell-seq.csv.gz",
+      "GSE175782_bulks_S2_and_dissociated_brain_vcf.txt.gz",
+      "GSE175782_single_cell_S2_vcf.txt.gz"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE146339",
+    "n": 12,
+    "organism": "Homo sapiens",
+    "title": "Cell-type-specific profiling of defects in translation and neurogenesis in a human iPSC model of fragile X syndrome",
+    "suppl": [
+      "GSE146339_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE161655",
+    "n": 27,
+    "organism": "Drosophila melanogaster",
+    "title": "Ythdf modulates Fmr1 target selection and restricts axonal growth in Drosophila",
+    "suppl": [
+      "GSE161655_rawcounts_genes.tsv.gz"
+    ],
+    "count_files": [
+      "GSE161655_rawcounts_genes.tsv.gz"
+    ]
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE158881",
+    "n": 19,
+    "organism": "Mus musculus",
+    "title": "Ribosome profiling and RNA-seq of wild-type hippocampal slices",
+    "suppl": [
+      "GSE158881_ca1.wt.dhpg.rep1-8.ribo.rsem.gene.summary.counts.txt.gz",
+      "GSE158881_ca1.wt.dhpg.rep1-8.rna.rsem.gene.summary.counts.txt.gz"
+    ],
+    "count_files": [
+      "GSE158881_ca1.wt.dhpg.rep1-8.ribo.rsem.gene.summary.counts.txt.gz",
+      "GSE158881_ca1.wt.dhpg.rep1-8.rna.rsem.gene.summary.counts.txt.gz"
+    ]
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE140642",
+    "n": 10,
+    "organism": "Mus musculus",
+    "title": "RNA metabolic rates profiling in Fragile X neurons",
+    "suppl": [
+      "GSE140642_INSPEcTrates.txt.gz",
+      "GSE140642_LimmaDiff_Deg.txt.gz",
+      "GSE140642_LimmaDiff_Pro.txt.gz",
+      "GSE140642_LimmaDiff_Syn.txt.gz"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE140565",
+    "n": 16,
+    "organism": "Mus musculus",
+    "title": "Ribosome profiling and RNA-seq of Fragile X mouse brain cortex",
+    "suppl": [
+      "GSE140565_RAW.tar",
+      "GSE140565_RNADEseq_2KxCK.txt.gz",
+      "GSE140565_RNADEseq_2KxFK.txt.gz",
+      "GSE140565_RNADEseq_FKxCK.txt.gz",
+      "GSE140565_RNADEseq_WT2KxFKCK.txt.gz",
+      "GSE140565_RNADEseq_WTx2K.txt.gz",
+      "GSE140565_RNADEseq_WTxCK.txt.gz",
+      "GSE140565_RNADEseq_WTxFK.txt.gz",
+      "GSE140565_ROXtail_2KxCK.txt.gz",
+      "GSE140565_ROXtail_2KxFK.txt.gz",
+      "GSE140565_ROXtail_2XxWT.txt.gz",
+      "GSE140565_ROXtail_CKxFK.txt.gz",
+      "GSE140565_ROXtail_CXxWT.txt.gz",
+      "GSE140565_ROXtail_FXxWT.txt.gz",
+      "GSE140565_RPFDEseq_2KxCK.txt.gz",
+      "GSE140565_RPFDEseq_2KxFK.txt.gz",
+      "GSE140565_RPFDEseq_2KxWT.txt.gz",
+      "GSE140565_RPFDEseq_CKxWT.txt.gz",
+      "GSE140565_RPFDEseq_FKxCK.txt.gz",
+      "GSE140565_RPFDEseq_FKxWT.txt.gz",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE137878",
+    "n": 70,
+    "organism": "Mus musculus; Homo sapiens",
+    "title": "Regulation of RNA localization by FMR1",
+    "suppl": [
+      "GSE137878_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE148185",
+    "n": 275,
+    "organism": "Homo sapiens",
+    "title": "Three-dimensional chromatin interactions remain stable upon CAG/CTG repeat expansion",
+    "suppl": [
+      "GSE148185_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE143333",
+    "n": 35,
+    "organism": "Mus musculus",
+    "title": "FMRP Control of Ribosome Translocation Promotes Chromatin Modifications and Alternative Splicing of Neuronal Genes Linked to Autism",
+    "suppl": [
+      "GSE143333_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE143332",
+    "n": 18,
+    "organism": "Mus musculus",
+    "title": "FMRP Control of Ribosome Translocation Promotes Chromatin Modifications and Alternative Splicing of Neuronal Genes Linked to Autism (Polysome RNA-seq)",
+    "suppl": [
+      "GSE143332_2batchN.slice.hht.polysome.rnaseq.counts.txt.gz",
+      "GSE143332_2batchN.slice.hht.polysome.rnaseq.tpm.txt.gz"
+    ],
+    "count_files": [
+      "GSE143332_2batchN.slice.hht.polysome.rnaseq.counts.txt.gz",
+      "GSE143332_2batchN.slice.hht.polysome.rnaseq.tpm.txt.gz"
+    ]
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE133724",
+    "n": 36,
+    "organism": "Mus musculus; Homo sapiens",
+    "title": "FMRP facilitates the nuclear export of N6-methyladenosine-containing mRNAs",
+    "suppl": [
+      "GSE133724_HEK_m6Aseq.xlsx",
+      "GSE133724_Mouse_RNAseq.xlsx",
+      "GSE133724_Mouse_m6Aseq.xlsx",
+      "GSE133724_PARCLIP_m6Aseq.xlsx",
+      "GSE133724_RPKM_HEK293T_siFMR1.xlsx"
+    ],
+    "count_files": [
+      "GSE133724_RPKM_HEK293T_siFMR1.xlsx"
+    ]
+  },
+  {
+    "tag": "fragile_x",
+    "gse": "GSE116233",
+    "n": 56,
+    "organism": "Mus musculus; Homo sapiens",
+    "title": "Optimization of Ribosome Profiling Using Brain Tissue from Fragile X Mice",
+    "suppl": [
+      "GSE116233_qc_sample_reads_overlap_CDS_base.tar.gz",
+      "GSE116233_qc_sample_reads_overlap_CDS_length.tar.gz",
+      "GSE116233_rnase.titration.rpf.rsem.gene.counts.txt.gz",
+      "GSE116233_rnase.titration.rpf.rsem.gene.tpm.txt.gz",
+      "GSE116233_rnase_titration_reads_overlap_CDS_base.tar.gz",
+      "GSE116233_rnase_titration_reads_overlap_CDS_length.tar.gz"
+    ],
+    "count_files": [
+      "GSE116233_rnase.titration.rpf.rsem.gene.counts.txt.gz",
+      "GSE116233_rnase.titration.rpf.rsem.gene.tpm.txt.gz"
+    ]
+  },
+  {
+    "tag": "angelman",
+    "gse": "GSE319851",
+    "n": 48,
+    "organism": "Mus musculus",
+    "title": "Persistent neuronal stress signaling underlies Angelman syndrome phenotypes",
+    "suppl": [
+      "GSE319851_Angelman_Het_allGenes_Cortex.txt.gz",
+      "GSE319851_Angelman_Het_allGenes_Hippocampus.txt.gz",
+      "GSE319851_Angelman_Rescue_allGenes_Cortex.txt.gz",
+      "GSE319851_Angelman_Rescue_allGenes_Hippocampus.txt.gz",
+      "GSE319851_Angelman_WT_allGenes_Cortex.txt.gz",
+      "GSE319851_Angelman_WT_allGenes_Hippocampus.txt.gz",
+      "GSE319851_Het_WT_allGenes_Cortex.txt.gz",
+      "GSE319851_Het_WT_allGenes_Hippocampus.txt.gz",
+      "GSE319851_Rescue_Het_allGenes_Cortex.txt.gz",
+      "GSE319851_Rescue_Het_allGenes_Hippocampus.txt.gz",
+      "GSE319851_Rescue_WT_allGenes_Cortex.txt.gz",
+      "GSE319851_Rescue_WT_allGenes_Hippocampus.txt.gz"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "angelman",
+    "gse": "GSE308563",
+    "n": 18,
+    "organism": "Homo sapiens",
+    "title": "Covalent inhibitors of human papillomavirus type 16 E6 protein restore p53 function and suppress growth of HPV-driven tumors in vivo",
+    "suppl": [
+      "GSE308563_RPE-1_DMSO_KTI-240.xlsx",
+      "GSE308563_Raw_counts_all_samples.xlsx",
+      "GSE308563_SiHa_C51S_DMSO_KTI-240.xlsx",
+      "GSE308563_SiHa_DMSO_KTI-240.xlsx"
+    ],
+    "count_files": [
+      "GSE308563_Raw_counts_all_samples.xlsx"
+    ]
+  },
+  {
+    "tag": "angelman",
+    "gse": "GSE284678",
+    "n": 14,
+    "organism": "Mus musculus",
+    "title": "UBE3A reinstatement restores behavior and proteome in an Angelman syndrome mouse model of imprinting defects",
+    "suppl": [
+      "GSE284678_refseq_count.gct.gz",
+      "GSE284678_refseq_tpm.gct.gz"
+    ],
+    "count_files": [
+      "GSE284678_refseq_count.gct.gz",
+      "GSE284678_refseq_tpm.gct.gz"
+    ]
+  },
+  {
+    "tag": "angelman",
+    "gse": "GSE262239",
+    "n": 39,
+    "organism": "Homo sapiens",
+    "title": "Gene reactivation upon erosion of X-chromosome inactivation in female hiPSCs is predictable yet variable and persists through differentiation",
+    "suppl": [
+      "GSE262239_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "angelman",
+    "gse": "GSE262233",
+    "n": 22,
+    "organism": "Homo sapiens",
+    "title": "Erosion of X-Chromosome Inactivation in female hiPSCs is heterogeneous and persists during differentiation (RNA-Seq)",
+    "suppl": [
+      "GSE262233_phaser_out.AS.gene_ae.txt.gz",
+      "GSE262233_phaser_out.C.gene_ae.txt.gz",
+      "GSE262233_phaser_out.F002.gene_ae.txt.gz",
+      "GSE262233_phaser_out.F7.gene_ae.txt.gz",
+      "GSE262233_readcounts_matrix_rna.txt.gz",
+      "GSE262233_readcounts_matrix_rna_diff.txt.gz"
+    ],
+    "count_files": [
+      "GSE262233_readcounts_matrix_rna.txt.gz",
+      "GSE262233_readcounts_matrix_rna_diff.txt.gz"
+    ]
+  },
+  {
+    "tag": "angelman",
+    "gse": "GSE201672",
+    "n": 12,
+    "organism": "Mus musculus",
+    "title": "Retinoic acid supplementation rescues the social deficits in Fmr1 knockout mice",
+    "suppl": [
+      "GSE201672_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "angelman",
+    "gse": "GSE160747",
+    "n": 36,
+    "organism": "Homo sapiens",
+    "title": "Establishing a molecular phenotype for Angelman Syndrome stem cell-derived neurons",
+    "suppl": [
+      "GSE160747_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "angelman",
+    "gse": "GSE137217",
+    "n": 72,
+    "organism": "Rattus norvegicus",
+    "title": "Imprinting effects of UBE3A loss on synaptic gene networks and Wnt signaling pathways",
+    "suppl": [
+      "GSE137217_DMRs.xlsx",
+      "GSE137217_control_background_smoothed_methylation.txt.gz",
+      "GSE137217_cortex_counts.txt.gz",
+      "GSE137217_hypothalamus_counts.txt.gz",
+      "GSE137217_maternal_background_smoothed_methylation.txt.gz",
+      "GSE137217_paternal_background_smoothed_methylation.txt.gz"
+    ],
+    "count_files": [
+      "GSE137217_cortex_counts.txt.gz",
+      "GSE137217_hypothalamus_counts.txt.gz"
+    ]
+  },
+  {
+    "tag": "angelman",
+    "gse": "GSE103553",
+    "n": 8,
+    "organism": "Mus musculus",
+    "title": "The E3 Ubiquitin Ligase UBE3A Antagonizes Steatosis by Targeting the Pro-Steatotic Epigenetic Regulator MLL4 for Degradation",
+    "suppl": [
+      "GSE103553_WT_Ube3a_TG_count_file.txt.gz",
+      "GSE103553_WT_Ube3a_het_count_file.txt.gz"
+    ],
+    "count_files": [
+      "GSE103553_WT_Ube3a_TG_count_file.txt.gz",
+      "GSE103553_WT_Ube3a_het_count_file.txt.gz"
+    ]
+  },
+  {
+    "tag": "angelman",
+    "gse": "GSE79951",
+    "n": 12,
+    "organism": "Mus musculus",
+    "title": "Topoisomerase 1 Regulates Gene Expression in Neurons through Cleavage Complex-Dependent and -Independent Mechanisms",
+    "suppl": [
+      "GSE79951_WT_Top1cKO_Veh_Topot_rawCounts_matrix.txt.gz"
+    ],
+    "count_files": [
+      "GSE79951_WT_Top1cKO_Veh_Topot_rawCounts_matrix.txt.gz"
+    ]
+  },
+  {
+    "tag": "angelman",
+    "gse": "GSE43900",
+    "n": 70,
+    "organism": "Homo sapiens; Mus musculus",
+    "title": "Co-ordinate inhibition of autism candidate genes by topoisomerase inhibitors",
+    "suppl": [
+      "GSE43900_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "angelman",
+    "gse": "GSE43526",
+    "n": 14,
+    "organism": "Homo sapiens; Mus musculus",
+    "title": "Co-ordinate inhibition of autism candidate genes by topoisomerase inhibitors [Seq]",
+    "suppl": [
+      "GSE43526_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE320428",
+    "n": 15,
+    "organism": "Mus musculus",
+    "title": "Gene expression profiling of vulnerable spinal motor neurons in the SMN\u03947 mouse model of SMA upon modulation of p53 signaling",
+    "suppl": [
+      "GSE320428_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE302774",
+    "n": 12,
+    "organism": "Homo sapiens",
+    "title": "KIF5A downregulation in spinal muscular atrophy links axonal regeneration defects with ALS",
+    "suppl": [
+      "GSE302774_Hb9-iMN_SMN_vs_Scramble_DESeq2_gene-results-LFC.csv.gz",
+      "GSE302774_RAW.tar",
+      "GSE302774_iN_SMN_vs_Scramble_DESeq2_gene-results-LFC.csv.gz",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE318459",
+    "n": 40,
+    "organism": "Homo sapiens",
+    "title": "RNA localization to nuclear speckles follows splicing logic",
+    "suppl": [
+      "GSE318459_processed_statistics.csv.gz"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE307431",
+    "n": 20,
+    "organism": "Homo sapiens",
+    "title": "A therapeutic antisense oligonucleotide encompassing 2\u2032-O-methoxyethyl modification triggers unique perturbation of the transcriptome",
+    "suppl": [
+      "GSE307431_Counts.csv.gz"
+    ],
+    "count_files": [
+      "GSE307431_Counts.csv.gz"
+    ]
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE290980",
+    "n": 8,
+    "organism": "Homo sapiens",
+    "title": "Targeted Antisense Oligonucleotide Treatment Rescues Developmental Alterations in Spinal Muscular Atrophy Organoids [scRNA-seq]",
+    "suppl": [
+      "GSE290980_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE290979",
+    "n": 31,
+    "organism": "Homo sapiens",
+    "title": "Targeted Antisense Oligonucleotide Treatment Rescues Developmental Alterations in Spinal Muscular Atrophy Organoids [bulk RNA-seq]",
+    "suppl": [
+      "GSE290979_count_matrix.txt.gz"
+    ],
+    "count_files": [
+      "GSE290979_count_matrix.txt.gz"
+    ]
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE252128",
+    "n": 15,
+    "organism": "Homo sapiens",
+    "title": "Characterization of SMA Type II Skeletal Muscle from Treated Patients shows Mitochondrial Deficiency and Denervation",
+    "suppl": [
+      "GSE252128_salmon.merged.gene_counts.tsv.gz",
+      "GSE252128_salmon.merged.gene_tpm.tsv.gz",
+      "GSE252128_salmon.merged.transcript_counts.tsv.gz"
+    ],
+    "count_files": [
+      "GSE252128_salmon.merged.gene_counts.tsv.gz",
+      "GSE252128_salmon.merged.gene_tpm.tsv.gz",
+      "GSE252128_salmon.merged.transcript_counts.tsv.gz"
+    ]
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE207181",
+    "n": 17,
+    "organism": "Mus musculus",
+    "title": "Therapeutic strategy for spinal muscular atrophy by combining gene supplementation and genome editing",
+    "suppl": [
+      "GSE207181_kallisto_raw_count.txt.gz"
+    ],
+    "count_files": [
+      "GSE207181_kallisto_raw_count.txt.gz"
+    ]
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE232391",
+    "n": 47,
+    "organism": "Homo sapiens",
+    "title": "Cell-mediated cytotoxicity surrounding the brain in spinal muscular atrophy",
+    "suppl": [
+      "GSE232391_RAW.tar",
+      "GSE232391_meta.csv.gz",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE221900",
+    "n": 36,
+    "organism": "Homo sapiens",
+    "title": "Preliminary insights into RNA in CSF of SMA patients after Nusinersen \u201cloading dose\u201d",
+    "suppl": [
+      "GSE221900_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE206400",
+    "n": 20,
+    "organism": "Mus musculus",
+    "title": "Type I PRMT inhibitor MS023 promotes SMN2 exon 7 inclusion and synergizes with nusinersen to rescue the phenotype of SMA mice",
+    "suppl": [
+      "GSE206400_gene_count.txt.gz",
+      "GSE206400_gene_fpkm.txt.gz"
+    ],
+    "count_files": [
+      "GSE206400_gene_count.txt.gz",
+      "GSE206400_gene_fpkm.txt.gz"
+    ]
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE221868",
+    "n": 94,
+    "organism": "synthetic construct; Homo sapiens",
+    "title": "Specificity, synergy, and mechanisms of splice-modifying drugs",
+    "suppl": [
+      "GSE221868_SE.MATS.JC.txt.gz",
+      "GSE221868_elp1_psi.csv.gz",
+      "GSE221868_exon_skipping.filtered.psi.csv.gz",
+      "GSE221868_smn2_psi.csv.gz"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE167762",
+    "n": 28,
+    "organism": "Homo sapiens",
+    "title": "Counteracting chromatin effects of a splicing-correcting antisense oligonucleotide improves its therapeutic efficacy in spinal muscular atrophy",
+    "suppl": [
+      "GSE167762_RAW.tar",
+      "GSE167762_RNAseq_counts.tsv.gz",
+      "filelist.txt"
+    ],
+    "count_files": [
+      "GSE167762_RNAseq_counts.tsv.gz"
+    ]
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE150563",
+    "n": 30,
+    "organism": "Mus musculus",
+    "title": "Combining multi-omics and drug perutbation profiles to identify novel treatments that improve disease phenotypes in spinal muscular atrophy",
+    "suppl": [
+      "GSE150563_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE150510",
+    "n": 12,
+    "organism": "Mus musculus",
+    "title": "Combining multi-omics and drug perutbation profiles to identify novel treatments that improve disease phenotypes in spinal muscular atrophy [RNA-seq]",
+    "suppl": [
+      "GSE150510_Raw_gene_counts_matrix.txt.gz"
+    ],
+    "count_files": [
+      "GSE150510_Raw_gene_counts_matrix.txt.gz"
+    ]
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE138183",
+    "n": 8,
+    "organism": "Drosophila melanogaster",
+    "title": "Defective minor spliceosomes induce SMA-associated phenotypes through sensitive intron-containing neural genes in Drosophila",
+    "suppl": [
+      "GSE138183_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE112771",
+    "n": 12,
+    "organism": "Mus musculus",
+    "title": "R-Roscovitine improves motoneuron function in mouse models for Spinal Muscular Atrophy.",
+    "suppl": [
+      "GSE112771_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE143520",
+    "n": 8,
+    "organism": "Arabidopsis thaliana",
+    "title": "RNA-Seq of wild-type (WT) and smn2 mutants for quantitative analysis of transcriptomes and mapping SMN2-dependent degraded regions",
+    "suppl": [
+      "GSE143520_WT_0_hr_vs._WT_4_hr_vs._smn_0_hr_vs._smn_4_hr-1.xlsx"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE94111",
+    "n": 8,
+    "organism": "Homo sapiens",
+    "title": "Rational targeting of RNA structure in SMN2 transcripts reverses Spinal Muscular Atrophy molecular phenotypes",
+    "suppl": [
+      "GSE94111_PK4C9_counts.gct.gz",
+      "GSE94111_PK4C9_rpkms.gct.gz"
+    ],
+    "count_files": [
+      "GSE94111_PK4C9_counts.gct.gz",
+      "GSE94111_PK4C9_rpkms.gct.gz"
+    ]
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE86001",
+    "n": 6,
+    "organism": "Homo sapiens",
+    "title": "Binding to SMN2 pre-mRNA-Protein complex elicits specificity for small molecule splicing modifiers",
+    "suppl": [
+      "GSE86001_NVS-SM1_counts.gct.gz",
+      "GSE86001_NVS-SM1_junction_read_counts.txt.gz",
+      "GSE86001_NVS-SM1_nojunction_read_counts.txt.gz",
+      "GSE86001_NVS-SM1_read_counts.txt.gz",
+      "GSE86001_NVS-SM1_rpkms.gct.gz"
+    ],
+    "count_files": [
+      "GSE86001_NVS-SM1_counts.gct.gz",
+      "GSE86001_NVS-SM1_junction_read_counts.txt.gz",
+      "GSE86001_NVS-SM1_nojunction_read_counts.txt.gz",
+      "GSE86001_NVS-SM1_read_counts.txt.gz",
+      "GSE86001_NVS-SM1_rpkms.gct.gz"
+    ]
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE87281",
+    "n": 101,
+    "organism": "Mus musculus; Homo sapiens",
+    "title": "SMN deficiency in spinal muscular atrophy causes widespread intron retention and DNA damage",
+    "suppl": [
+      "GSE87281_SHSY5Y.RSEM.genes.results.human_names.txt.gz",
+      "GSE87281_SHSY5Y_shSMN-1_vs_shCtrl_FDR0.05.sepnames.txt.gz",
+      "GSE87281_SHSY5Y_shSMN-2_vs_shCtrl_FDR0.05.sepnames.txt.gz",
+      "GSE87281_SMAinduction.rsem.data.matrix.txt.gz",
+      "GSE87281_SMAinduction_SKIPvsCTRL_alltimepoints_DESeq2ContrastTest_splitnames.txt.gz",
+      "GSE87281_SMArescueIJKvsE.DESeq2ContrastTest.txt.gz",
+      "GSE87281_SMArescue_all_RSEM.genes.results.human_names_split.txt.gz",
+      "GSE87281_SMArescue_d20d30_DvsE_all_DESeqOutput.txt.gz",
+      "GSE87281_hiPSC-MN.RSEM.genes.results.human_names.txt.gz",
+      "GSE87281_hiPSC_shSMN-1_vs_shCtrl_FDR0.05.sepnames.txt.gz",
+      "GSE87281_hiPSC_shSMN-2_vs_shCtrl_FDR0.05.sepnames.txt.gz",
+      "GSE87281_shCtrlrep1_S96_vs_IgG_summits_win250rep2.bed.gz",
+      "GSE87281_shSMNrep1_S96_vs_IgG_summits_win250rep2.bed.gz"
+    ],
+    "count_files": [
+      "GSE87281_SHSY5Y.RSEM.genes.results.human_names.txt.gz",
+      "GSE87281_SMAinduction.rsem.data.matrix.txt.gz",
+      "GSE87281_SMArescue_all_RSEM.genes.results.human_names_split.txt.gz",
+      "GSE87281_hiPSC-MN.RSEM.genes.results.human_names.txt.gz"
+    ]
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE83549",
+    "n": 12,
+    "organism": "Homo sapiens",
+    "title": "RNA-seq characterization of downstream effects of upregulating SMN2 via down-regulating PRC2 or blocking the PRC2:SMN-AS1 interaction with a mixmer oligonucleotide",
+    "suppl": [
+      "GSE83549_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE64078",
+    "n": 49,
+    "organism": "Homo sapiens",
+    "title": "ALS-causative mutations in FUS/TLS confer gain- and loss-of-function by altered association with SMN and U1-snRNP",
+    "suppl": [
+      "GSE64078_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE62540",
+    "n": 12,
+    "organism": "Homo sapiens",
+    "title": "SMN2 splicing modifiers improve motor function and longevity in mice with spinal muscular atrophy",
+    "suppl": [
+      "GSE62540_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "sma",
+    "gse": "GSE56284",
+    "n": 6,
+    "organism": "Mus musculus",
+    "title": "Transcriptome profiling of severe spinal muscular atrophy mouse embryonic stem cell-derived motor neurons",
+    "suppl": [
+      "GSE56284_gene_exp.txt.gz"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "dravet",
+    "gse": "GSE334405",
+    "n": 44,
+    "organism": "Mus musculus",
+    "title": "cGAS-mediated IFN-I signaling contributes to disease progression in drug-refractory epilepsy",
+    "suppl": [
+      "GSE334405_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "dravet",
+    "gse": "GSE272214",
+    "n": 12,
+    "organism": "Homo sapiens",
+    "title": "RNA changes upon glucose starvation treat with or without NAC",
+    "suppl": [
+      "GSE272214_counts.txt.gz"
+    ],
+    "count_files": [
+      "GSE272214_counts.txt.gz"
+    ]
+  },
+  {
+    "tag": "dravet",
+    "gse": "GSE171191",
+    "n": 24,
+    "organism": "Mus musculus",
+    "title": "Temporally controlled Scn1a gene reconstitution rescues seizures, behavioral deficits and altered gene expression after symptom onset in Dravet syndrome mice",
+    "suppl": [
+      "GSE171191_normalized_counts.tsv.gz"
+    ],
+    "count_files": [
+      "GSE171191_normalized_counts.tsv.gz"
+    ]
+  },
+  {
+    "tag": "dravet",
+    "gse": "GSE111436",
+    "n": 6,
+    "organism": "Mus musculus",
+    "title": "dCas9-based Scn1a gene activation restores inhibitory interneuron excitability and restrains epileptic crises in Dravet syndrome mice",
+    "suppl": [
+      "GSE111436_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE292393",
+    "n": 9,
+    "organism": "Mus musculus",
+    "title": "Fibrogenic macrophages drive cardiac fibrosis via MMP12-mediated tissue remodeling",
+    "suppl": [
+      "GSE292393_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE330231",
+    "n": 12,
+    "organism": "Homo sapiens",
+    "title": "Divergent signaling profiles in mTOR gain-of-function Smith-Kingsmore syndrome and TSC2 deficiency",
+    "suppl": [
+      "GSE330231_RNA_seq_raw_data.xlsx"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE301899",
+    "n": 282,
+    "organism": "Mus musculus",
+    "title": "mTOR signaling contributes to system-driven rhythmic gene expression in mouse liver",
+    "suppl": [
+      "GSE301899_Table1_13rhythms_counts.txt.gz",
+      "GSE301899_Table2_Tunicamycin_counts.txt.gz"
+    ],
+    "count_files": [
+      "GSE301899_Table1_13rhythms_counts.txt.gz",
+      "GSE301899_Table2_Tunicamycin_counts.txt.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE314956",
+    "n": 6,
+    "organism": "Homo sapiens",
+    "title": "Targeting mTORC2-Dependent AKT/FOXO1/RNF125 Signaling Exploits a Therapeutic Vulnerability in c-MET-Activated and \u03b2-catenin-Mutated Hepatocellular Carcinoma [SNU449]",
+    "suppl": [
+      "GSE314956_Processed_data_fpkm.txt.gz"
+    ],
+    "count_files": [
+      "GSE314956_Processed_data_fpkm.txt.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE314652",
+    "n": 6,
+    "organism": "Homo sapiens",
+    "title": "Targeting mTORC2-Dependent AKT/FOXO1/RNF125 Signaling Exploits a Therapeutic Vulnerability in c-MET-Activated and \u03b2-catenin-Mutated Hepatocellular Carcinoma",
+    "suppl": [
+      "GSE314652_Processed_data_fpkm.txt.gz"
+    ],
+    "count_files": [
+      "GSE314652_Processed_data_fpkm.txt.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE286949",
+    "n": 96,
+    "organism": "Homo sapiens",
+    "title": "Neuronal hyperactivity becomes mTORC1 independent due to epigenetic changes in Tuberous Sclerosis Complex [RNA-seq]",
+    "suppl": [
+      "GSE286949_expression_counts.csv.gz"
+    ],
+    "count_files": [
+      "GSE286949_expression_counts.csv.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE286912",
+    "n": 8,
+    "organism": "Mus musculus",
+    "title": "Neuronal hyperactivity becomes mTORC1 independent due to epigenetic changes in Tuberous Sclerosis Complex",
+    "suppl": [
+      "GSE286912_barcodes.tsv.gz",
+      "GSE286912_features.tsv.gz",
+      "GSE286912_mouse_expression.mtx.gz"
+    ],
+    "count_files": [
+      "GSE286912_mouse_expression.mtx.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE307366",
+    "n": 6,
+    "organism": "Mus musculus",
+    "title": "RNA-seq of lungs from SCID mice pre-treated with EVs from Tsc1-null or wild-type E15.5 neural progenitors prior to ELT3 cell injection",
+    "suppl": [
+      "GSE307366_TMM_allSamples.csv.gz"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE300960",
+    "n": 16,
+    "organism": "Homo sapiens",
+    "title": "Targeting NRF2 and FSP1 to Overcome Ferroptosis Resistance in TSC2-Deficient and Cancer Cells",
+    "suppl": [
+      "GSE300960_FSP1vsCTRL_deg.xls.xlsx",
+      "GSE300960_IONPvsCTRL_deg.xls.xlsx",
+      "GSE300960_NRF2vsCTRL_deg.xls.xlsx"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE301923",
+    "n": 8,
+    "organism": "Homo sapiens; Mus musculus",
+    "title": "Transcriptome profiles of LAM cell models exposed to oleic acid",
+    "suppl": [
+      "GSE301923_TPM_submission_Pujana_070325.xlsx"
+    ],
+    "count_files": [
+      "GSE301923_TPM_submission_Pujana_070325.xlsx"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE270779",
+    "n": 64,
+    "organism": "Homo sapiens; Mus musculus",
+    "title": "MYC couples SWI/SNF and metabolic reprogramming to sustain minimal residual disease in mTORC1-activated cancer cells",
+    "suppl": [
+      "GSE270779_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE270777",
+    "n": 18,
+    "organism": "Homo sapiens; Mus musculus",
+    "title": "MYC couples SWI/SNF and metabolic reprogramming to sustain minimal residual disease in mTORC1-activated cancer cells [RNA-seq]",
+    "suppl": [
+      "GSE270777_Rawcounts.xlsx"
+    ],
+    "count_files": [
+      "GSE270777_Rawcounts.xlsx"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE277844",
+    "n": 32,
+    "organism": "Homo sapiens",
+    "title": "TSC2 loss in neural progenitor cells suppresses mRNA translation of neurodevelopmental genes",
+    "suppl": [
+      "GSE277844_raw_counts.txt.gz"
+    ],
+    "count_files": [
+      "GSE277844_raw_counts.txt.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE288965",
+    "n": 22,
+    "organism": "Mus musculus",
+    "title": "Phenotypic rescue via mTOR inhibition in neuron-specific Pten knockout mice reveals AKT and mTORC1-site specific changes",
+    "suppl": [
+      "GSE288965_pten_gene_count.txt.gz",
+      "GSE288965_tsc2_gene_count.txt.gz"
+    ],
+    "count_files": [
+      "GSE288965_pten_gene_count.txt.gz",
+      "GSE288965_tsc2_gene_count.txt.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE273387",
+    "n": 21,
+    "organism": "Homo sapiens",
+    "title": "Effect of the reduced mTORC1 activity on gene expression in LAM cells",
+    "suppl": [
+      "GSE273387_LAMgenecounts.txt.gz",
+      "GSE273387_LAMisoformscounts.txt.gz"
+    ],
+    "count_files": [
+      "GSE273387_LAMgenecounts.txt.gz",
+      "GSE273387_LAMisoformscounts.txt.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE276215",
+    "n": 10,
+    "organism": "Mus musculus",
+    "title": "TSC/mTORC1 mediates mTORC2/AKT1 signaling in c-MYC-induced murine hepatocarcinogenesis via centromere protein M",
+    "suppl": [
+      "GSE276215_Processed_data_Tissue_fpkm.txt.gz"
+    ],
+    "count_files": [
+      "GSE276215_Processed_data_Tissue_fpkm.txt.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE275889",
+    "n": 12,
+    "organism": "Mus musculus",
+    "title": "TSC/mTORC1 mediates mTORC2/AKT1 signaling in c-MYC-induced murine hepatocarcinogenesis via centromere protein M",
+    "suppl": [
+      "GSE275889_Processed_data_Tissue_fpkm.csv.gz"
+    ],
+    "count_files": [
+      "GSE275889_Processed_data_Tissue_fpkm.csv.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE274328",
+    "n": 16,
+    "organism": "Mus musculus",
+    "title": "mTORC1 hyperactivation blocks pluripotent stem cells fate transitions through TFE3-NuRD association [RNA-Seq]",
+    "suppl": [
+      "GSE274328_iPSC_RawCounts_anno_RNAseq.txt.gz"
+    ],
+    "count_files": [
+      "GSE274328_iPSC_RawCounts_anno_RNAseq.txt.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE273321",
+    "n": 6,
+    "organism": "Homo sapiens",
+    "title": "TBC1 domain-containing proteins are frequently involved in triple-negative breast cancers in connection with the induction of a glycolytic phenotype",
+    "suppl": [
+      "GSE273321_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE253480",
+    "n": 66,
+    "organism": "Mus musculus",
+    "title": "FoxO transcription factors actuate the formative pluripotency specific gene expression programme",
+    "suppl": [],
+    "count_files": []
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE253473",
+    "n": 26,
+    "organism": "Mus musculus",
+    "title": "FoxO transcription factors actuate the formative pluripotency specific gene expression programme [RNA-Seq]",
+    "suppl": [
+      "GSE253473_norm_counts_MK.csv.gz",
+      "GSE253473_norm_counts_RNAi.csv.gz",
+      "GSE253473_norm_counts_Rapa.csv.gz"
+    ],
+    "count_files": [
+      "GSE253473_norm_counts_MK.csv.gz",
+      "GSE253473_norm_counts_RNAi.csv.gz",
+      "GSE253473_norm_counts_Rapa.csv.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE264590",
+    "n": 10,
+    "organism": "Homo sapiens",
+    "title": "Patient TSC2 Mutant Cells Exhibit Aberrations in Early Neurodevelopment Accompanied by Changes in the DNA Methylome",
+    "suppl": [
+      "GSE264590_all.gene_CPM.txt.gz",
+      "GSE264590_all.gene_counts.txt.gz",
+      "GSE264590_all.transcript_CPM.txt.gz",
+      "GSE264590_all.transcript_counts.txt.gz"
+    ],
+    "count_files": [
+      "GSE264590_all.gene_CPM.txt.gz",
+      "GSE264590_all.gene_counts.txt.gz",
+      "GSE264590_all.transcript_CPM.txt.gz",
+      "GSE264590_all.transcript_counts.txt.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE235862",
+    "n": 6,
+    "organism": "Homo sapiens",
+    "title": "Rescue of Impaired Blood-Brain Barrier in a Tuberous Sclerosis Complex Patient Derived Neurovascular Unit",
+    "suppl": [
+      "GSE235862_raw_counts.txt.gz"
+    ],
+    "count_files": [
+      "GSE235862_raw_counts.txt.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE236742",
+    "n": 18,
+    "organism": "Homo sapiens; Mus musculus",
+    "title": "Bi-steric mTORC1 inhibitors induce apoptotic cell death in tumor models with hyperactivated mTORC1",
+    "suppl": [
+      "GSE236742_Rawcounts.xlsx"
+    ],
+    "count_files": [
+      "GSE236742_Rawcounts.xlsx"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE246886",
+    "n": 24,
+    "organism": "Homo sapiens",
+    "title": "MTOR modulation induces selective perturbations in histone methylation which influence the anti-proliferative effects of mTOR inhibitors [RNA-Seq]",
+    "suppl": [
+      "GSE246886_raw_counts.txt.gz"
+    ],
+    "count_files": [
+      "GSE246886_raw_counts.txt.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE239412",
+    "n": 24,
+    "organism": "Homo sapiens",
+    "title": "Translatome analysis of Tuberous Sclerosis Complex 1 patient-derived isogenic neural progenitor cells reveal rapamycin-dependent and independent alterations",
+    "suppl": [
+      "GSE239412_raw_counts.txt.gz"
+    ],
+    "count_files": [
+      "GSE239412_raw_counts.txt.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE244072",
+    "n": 42,
+    "organism": "Mus musculus",
+    "title": "TFEB drives mTORC1 hyperactivation and kidney disease in Tuberous Sclerosis Complex",
+    "suppl": [
+      "GSE244072_Cagg_fpkm.txt.gz",
+      "GSE244072_Cagg_readcount.txt.gz",
+      "GSE244072_KSP_DMSO_RAPA_gene_count.txt.gz",
+      "GSE244072_KSP_DMSO_RAPA_gene_fpkm.txt.gz",
+      "GSE244072_KSP_gene_count.txt.gz",
+      "GSE244072_KSP_gene_fpkm.txt.gz"
+    ],
+    "count_files": [
+      "GSE244072_Cagg_fpkm.txt.gz",
+      "GSE244072_Cagg_readcount.txt.gz",
+      "GSE244072_KSP_DMSO_RAPA_gene_count.txt.gz",
+      "GSE244072_KSP_DMSO_RAPA_gene_fpkm.txt.gz",
+      "GSE244072_KSP_gene_count.txt.gz",
+      "GSE244072_KSP_gene_fpkm.txt.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE244091",
+    "n": 40,
+    "organism": "Homo sapiens",
+    "title": "Integrated multi-omics reveals mTOR-LPL-driven dysregulated lipid metabolism induces neuronal hyperexcitability in human microglia of tuberous sclerosis complex",
+    "suppl": [
+      "GSE244091_raw_read_counts.csv.gz"
+    ],
+    "count_files": [
+      "GSE244091_raw_read_counts.csv.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE229657",
+    "n": 9,
+    "organism": "Homo sapiens",
+    "title": "FAM120A couples SREBP-dependent transcription and splicing of lipogenesis enzymes downstream of mTORC1",
+    "suppl": [
+      "GSE229657_RAW.tar",
+      "GSE229657_featureCounts_raw.txt.gz",
+      "filelist.txt"
+    ],
+    "count_files": [
+      "GSE229657_featureCounts_raw.txt.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE157051",
+    "n": 160,
+    "organism": "Mus musculus",
+    "title": "AMPK regulation of Raptor and TSC2 mediate Metformin effects on transcriptional control of anabolism and inflammation",
+    "suppl": [],
+    "count_files": []
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE157050",
+    "n": 66,
+    "organism": "Mus musculus",
+    "title": "Ribosome profiling of  metformin treatment in primary murine hepatocytes in WT, Raptor Ser-Ala mutant, Tsc2-null, Raptor mutant;Tsc2-null, and Ampk-null cells",
+    "suppl": [
+      "GSE157050_AATSC_ins_PvsI.edgeR.txt.gz",
+      "GSE157050_AATSC_insmet_PvsI.edgeR.txt.gz",
+      "GSE157050_AATSC_met_PvsI.edgeR.txt.gz",
+      "GSE157050_AATSC_ut_PvsI.edgeR.txt.gz",
+      "GSE157050_AA_ins_PvsI.edgeR.txt.gz",
+      "GSE157050_AA_insmet_PvsI.edgeR.txt.gz",
+      "GSE157050_AA_met_PvsI.edgeR.txt.gz",
+      "GSE157050_AA_ut_PvsI.edgeR.txt.gz",
+      "GSE157050_AMPK_ins_PvsI.edgeR.txt.gz",
+      "GSE157050_AMPK_insmet_PvsI.edgeR.txt.gz",
+      "GSE157050_AMPK_met_PvsI.edgeR.txt.gz",
+      "GSE157050_AMPK_ut_PvsI.edgeR.txt.gz",
+      "GSE157050_TSC_ins_PvsI.edgeR.txt.gz",
+      "GSE157050_TSC_insmet_PvsI.edgeR.txt.gz",
+      "GSE157050_TSC_met_PvsI.edgeR.txt.gz",
+      "GSE157050_TSC_ut_PvsI.edgeR.txt.gz",
+      "GSE157050_WT_ink_PvsI.edgeR.txt.gz",
+      "GSE157050_WT_ins_PvsI.edgeR.txt.gz",
+      "GSE157050_WT_insink_PvsI.edgeR.txt.gz",
+      "GSE157050_WT_insmet_PvsI.edgeR.txt.gz",
+      "GSE157050_WT_met_PvsI.edgeR.txt.gz",
+      "GSE157050_WT_ut_PvsI.edgeR.txt.gz"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE157049",
+    "n": 29,
+    "organism": "Mus musculus",
+    "title": "RNA-seq of metformin treatment in liver in WT, Raptor Ser-Ala mutant, Tsc2-null, Raptor mutant;Tsc2-null, and Ampk-null",
+    "suppl": [
+      "GSE157049_normed_liver.txt.gz"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE157048",
+    "n": 65,
+    "organism": "Mus musculus",
+    "title": "RNA-seq of metformin treatment in primary murine hepatocytes in WT, Raptor Ser-Ala mutant, Tsc2-null, Raptor mutant;Tsc2-null, and Ampk-null cells",
+    "suppl": [
+      "GSE157048_normed_heps.txt.gz"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE225636",
+    "n": 12,
+    "organism": "Rattus norvegicus",
+    "title": "TGF-\u03b2 signaling links early-life endocrine-disrupting chemicals exposure to suppression of nucleotide excision repair in rat myometrial stem cells",
+    "suppl": [
+      "GSE225636_salmon.merged.gene_counts.tsv.gz"
+    ],
+    "count_files": [
+      "GSE225636_salmon.merged.gene_counts.tsv.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE179044",
+    "n": 16,
+    "organism": "Homo sapiens",
+    "title": "Tissue-Engineered Disease Modeling of Lymphangioleiomyomatosis Exposes a Therapeutic Vulnerability to HDAC Inhibition",
+    "suppl": [
+      "GSE179044_RAW.tar",
+      "GSE179044_normalized_counts_matrix.csv.gz",
+      "GSE179044_raw_counts_matrix.csv.gz",
+      "GSE179044_rlog_counts_matrix.csv.gz",
+      "filelist.txt"
+    ],
+    "count_files": [
+      "GSE179044_normalized_counts_matrix.csv.gz",
+      "GSE179044_raw_counts_matrix.csv.gz",
+      "GSE179044_rlog_counts_matrix.csv.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE233140",
+    "n": 12,
+    "organism": "Homo sapiens",
+    "title": "Next Generation Sequencing of human trophoblast stem cells expressing a doxycycline-inducible dominant-negative MAML1 construct.",
+    "suppl": [
+      "GSE233140_Dietrich_12samples_raw_gene_counts_GeneSymbols_GeneTypes.tsv.gz"
+    ],
+    "count_files": [
+      "GSE233140_Dietrich_12samples_raw_gene_counts_GeneSymbols_GeneTypes.tsv.gz"
+    ]
+  },
+  {
+    "tag": "tuberous_sclerosis",
+    "gse": "GSE230175",
+    "n": 16,
+    "organism": "Mus musculus",
+    "title": "Persistent mTORC1 activation due to loss of liver tuberous sclerosis complex 1 promotes liver injury in alcoholic hepatitis.",
+    "suppl": [
+      "GSE230175_TSC1_KO_Gao-binge_result.xlsx"
+    ],
+    "count_files": []
+  },
+  {
+    "tag": "phelan_mcdermid",
+    "gse": "GSE248859",
+    "n": 16,
+    "organism": "Mus musculus",
+    "title": "Disrupted extracellular matrix and cell cycle genes in autism-associated Shank3 deficiency can be rescued with Lithium",
+    "suppl": [
+      "GSE248859_counts_batch1_final.xlsx",
+      "GSE248859_counts_batch2_final.xlsx"
+    ],
+    "count_files": [
+      "GSE248859_counts_batch1_final.xlsx",
+      "GSE248859_counts_batch2_final.xlsx"
+    ]
+  },
+  {
+    "tag": "phelan_mcdermid",
+    "gse": "GSE139683",
+    "n": 8,
+    "organism": "Mus musculus",
+    "title": "Inhibition of TRPV4 rescues impaired excitability and social deficits in NAc-specific Shank3-deficient mice.",
+    "suppl": [
+      "GSE139683_RAW.tar",
+      "GSE139683_count_table.csv.gz",
+      "filelist.txt"
+    ],
+    "count_files": [
+      "GSE139683_count_table.csv.gz"
+    ]
+  },
+  {
+    "tag": "phelan_mcdermid",
+    "gse": "GSE155291",
+    "n": 9,
+    "organism": "Mus musculus",
+    "title": "Amelioration of autism-like social deficits by targeting histone  methyltransferases EHMT1/2 in Shank3-deficient mice",
+    "suppl": [
+      "GSE155291_CPM_value_matrix.txt.gz",
+      "GSE155291_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": [
+      "GSE155291_CPM_value_matrix.txt.gz"
+    ]
+  },
+  {
+    "tag": "phelan_mcdermid",
+    "gse": "GSE109328",
+    "n": 8,
+    "organism": "Mus musculus",
+    "title": "Epigenetic Rescue of Autism-like Social Deficits in Shank3-Deficient Mouse Models",
+    "suppl": [
+      "GSE109328_RAW.tar",
+      "filelist.txt"
+    ],
+    "count_files": []
+  }
+]

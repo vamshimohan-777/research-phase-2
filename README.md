@@ -47,6 +47,20 @@ samples (no rescue), with the same reference groups.
 * Of five published studies whose criteria the paper uses as examples, three
   deposited enough data to be placed against their own floors, and all three
   were compatible with no rescue.
+* Trained models do not call rescue better than the published statistic. On
+  1.2M labelled genes from 193 datasets, scored by grouped cross-validation,
+  a gradient-boosted ensemble raised the median AUC from 0.775 to 0.782 and a
+  neural network lowered it to 0.759; with labels shuffled the same pipeline
+  scores 0.501. The limit is the design, not the estimator.
+* Two attempts to improve the empirical intervals failed, informatively: a
+  conformalised quantile model was valid but a quarter wider, and a
+  simulation-based posterior covered the truth in 29% of validation
+  experiments (73% after adding the measured prediction error), because the
+  effect distribution is estimated from the same few units.
+* Stress tests: a negative-binomial count model moves the two most-used
+  floors by <0.02; donor clustering (ICC 0 to 0.8) raises the
+  no-longer-significant floor from 48% to 53%, lowers separation from 0.81 to
+  0.64, and nearly triples the FDR gene count.
 * Refractory gene lists overlapped beyond what effect size predicts only when
   the same treatment was repeated, and after correcting across the six pairs
   only CDKL5 base editing in two batches of the same lines survives
@@ -78,6 +92,10 @@ samples (no rescue), with the same reference groups.
 | Coding of every surveyed paper | `survey_code.py` | `survey_coding.csv` |
 | Refractory lists: correction, power, false discovery | `run_refractory_tests.py` | `refractory_pairs.csv`, `refractory_fdp.csv` |
 | Constructed experiments in mouse brain; validation of the headline metric | `run_mouse_nulls.py` | `mouse_nulls.csv`, `p05_validation*.csv` |
+| Trained models for the gene-level call | `run_ml_calls.py` | `ml_calls*.csv` |
+| Learned and conformalised intervals | `run_ml_intervals.py` | `ml_intervals*.csv` |
+| Simulation-based posterior | `run_posterior.py` | `posterior_*.csv` |
+| Count model and donor clustering | `run_stress.py` | `stress_*.csv` |
 | Every quoted number | `analyse_v3.py` | `results/tables/v3_numbers.json` |
 | Molecular Autism figures, tables, supplement | `figures_ma.py`, `make_tables_v3.py --ma`, `make_supplementary_v3.py --ma`, `make_data_refs.py` | `paper/molecular_autism/` |
 

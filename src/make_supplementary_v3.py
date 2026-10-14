@@ -615,6 +615,14 @@ its source table, are in the software repository.
             "S15 interval coverage": pd.read_csv(
                 TABDIR / "v3_interval_coverage.csv"),
             "S16 real controls": pd.read_csv(TABDIR / "real_controls.csv"),
+            "S23 trained models": pd.read_csv(
+                TABDIR / "ml_calls_by_dataset.csv"),
+            "S24 learned intervals": pd.read_csv(TABDIR / "ml_intervals.csv"),
+            "S25 posterior": pd.read_csv(
+                TABDIR / "posterior_validation.csv"),
+            "S26 count model": pd.read_csv(TABDIR / "stress_counts.csv"),
+            "S27 donor clustering": pd.read_csv(TABDIR / "stress_donor.csv"),
+            "S28 mouse nulls": pd.read_csv(TABDIR / "mouse_nulls.csv"),
             "S17 control separation": pd.read_csv(
                 TABDIR / "real_controls_auc.csv"),
             "S18 survey coding": pd.read_csv(TABDIR / "survey_coding.csv"),

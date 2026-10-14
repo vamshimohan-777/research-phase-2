@@ -16363,6 +16363,374 @@
   "value": 42,
   "source": "mouse_nulls.csv; p05_validation.csv; p05_validation_disjoint.csv"
  },
+ "mlcalls_datasets": {
+  "value": 193,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlcalls_rho_median": {
+  "value": 0.7749661639919505,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlcalls_logistic_median": {
+  "value": 0.7817216007991585,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlcalls_logistic_gain_median": {
+  "value": 0.001656026163166402,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlcalls_logistic_gain_range": {
+  "value": [
+   -0.0028863492099188144,
+   0.006679874368132504
+  ],
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlcalls_logistic_better": {
+  "value": 2,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlcalls_logistic_worse": {
+  "value": 0,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlcalls_boosted_trees_median": {
+  "value": 0.7821650805991798,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlcalls_boosted_trees_gain_median": {
+  "value": 0.005697999999999981,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlcalls_boosted_trees_gain_range": {
+  "value": [
+   -0.05839013851187051,
+   0.0448601375166126
+  ],
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlcalls_boosted_trees_better": {
+  "value": 63,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlcalls_boosted_trees_worse": {
+  "value": 31,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlcalls_neural_network_median": {
+  "value": 0.7590184,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlcalls_neural_network_gain_median": {
+  "value": -0.0009902715980300014,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlcalls_neural_network_gain_range": {
+  "value": [
+   -0.18209667441218075,
+   0.041768967463601814
+  ],
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlcalls_neural_network_better": {
+  "value": 42,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlcalls_neural_network_worse": {
+  "value": 58,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlcalls_permuted_median": {
+  "value": 0.50074010403905,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlint_n": {
+  "value": 2495,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlint_datasets": {
+  "value": 68,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlint_learned_90": {
+  "value": [
+   0.9014028056112224,
+   1.318291342371503
+  ],
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlint_binned_90": {
+  "value": [
+   0.9038076152304609,
+   1.127111406315166
+  ],
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlint_learned_95": {
+  "value": [
+   0.9511022044088177,
+   1.784499811630619
+  ],
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlint_binned_95": {
+  "value": [
+   0.9478957915831663,
+   1.4268704227491673
+  ],
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlint_learned_99": {
+  "value": [
+   0.9911823647294589,
+   2.9384273006989776
+  ],
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlint_binned_99": {
+  "value": [
+   0.983567134268537,
+   2.14387008024036
+  ],
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlint_cohort_informative": {
+  "value": 23,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlint_cohort_90_excl_none": {
+  "value": 12,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlint_cohort_90_excl_complete": {
+  "value": 11,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlint_cohort_95_excl_none": {
+  "value": 8,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlint_cohort_95_excl_complete": {
+  "value": 5,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlint_cohort_99_excl_none": {
+  "value": 0,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "mlint_cohort_99_excl_complete": {
+  "value": 0,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "posterior_datasets": {
+  "value": 24,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "posterior_corrected_n": {
+  "value": 120,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "posterior_corrected_cov90": {
+  "value": [
+   0.65,
+   0.38749999999999996
+  ],
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "posterior_corrected_cov95": {
+  "value": [
+   0.7333333333333333,
+   0.45
+  ],
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "posterior_corrected_cov99": {
+  "value": [
+   0.8083333333333333,
+   0.5750000000000001
+  ],
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "posterior_corrected_median_at_pi0": {
+  "value": 0.375,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "posterior_corrected_median_at_pi0.25": {
+  "value": 0.45,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "posterior_corrected_median_at_pi0.5": {
+  "value": 0.525,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "posterior_corrected_median_at_pi0.75": {
+  "value": 0.6375000000000001,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "posterior_corrected_median_at_pi1": {
+  "value": 0.8375000000000001,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "posterior_naive_n": {
+  "value": 120,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "posterior_naive_cov90": {
+  "value": [
+   0.2833333333333333,
+   0.05
+  ],
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "posterior_naive_cov95": {
+  "value": [
+   0.2916666666666667,
+   0.06249999999999995
+  ],
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "posterior_naive_cov99": {
+  "value": [
+   0.35,
+   0.075
+  ],
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "posterior_naive_median_at_pi0": {
+  "value": 0.3125,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "posterior_naive_median_at_pi0.25": {
+  "value": 0.45,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "posterior_naive_median_at_pi0.5": {
+  "value": 0.5375000000000001,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "posterior_naive_median_at_pi0.75": {
+  "value": 0.75,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "posterior_naive_median_at_pi1": {
+  "value": 0.925,
+  "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+ },
+ "stress_nb_datasets": {
+  "value": 9,
+  "source": "stress_counts.csv; stress_donor.csv; stress_donor_real.csv"
+ },
+ "stress_nb_direction": {
+  "value": [
+   0.8073929961089494,
+   0.827551498708141,
+   0.004982739828100824
+  ],
+  "source": "stress_counts.csv; stress_donor.csv; stress_donor_real.csv"
+ },
+ "stress_nb_ratio": {
+  "value": [
+   0.3014705882352941,
+   0.4284037279503012,
+   -0.054168760040765235
+  ],
+  "source": "stress_counts.csv; stress_donor.csv; stress_donor_real.csv"
+ },
+ "stress_nb_venn": {
+  "value": [
+   0.6982248520710059,
+   0.6810150807554712,
+   0.017209771315534694
+  ],
+  "source": "stress_counts.csv; stress_donor.csv; stress_donor_real.csv"
+ },
+ "stress_nb_reversal": {
+  "value": [
+   0.067193675889328,
+   0.2239811353274728,
+   -0.12839290003335518
+  ],
+  "source": "stress_counts.csv; stress_donor.csv; stress_donor_real.csv"
+ },
+ "stress_donor_icc": {
+  "value": [
+   0.0,
+   0.2,
+   0.4,
+   0.6,
+   0.8
+  ],
+  "source": "stress_counts.csv; stress_donor.csv; stress_donor_real.csv"
+ },
+ "stress_donor_icc0": {
+  "value": {
+   "venn_floor": 0.4755043227665706,
+   "auc": 0.8125348620458739,
+   "fdr_genes": 632.0
+  },
+  "source": "stress_counts.csv; stress_donor.csv; stress_donor_real.csv"
+ },
+ "stress_donor_icc0.2": {
+  "value": {
+   "venn_floor": 0.489159891598916,
+   "auc": 0.7556663159788779,
+   "fdr_genes": 813.0
+  },
+  "source": "stress_counts.csv; stress_donor.csv; stress_donor_real.csv"
+ },
+ "stress_donor_icc0.4": {
+  "value": {
+   "venn_floor": 0.5218732473359506,
+   "auc": 0.7108205369525672,
+   "fdr_genes": 1066.0
+  },
+  "source": "stress_counts.csv; stress_donor.csv; stress_donor_real.csv"
+ },
+ "stress_donor_icc0.6": {
+  "value": {
+   "venn_floor": 0.5247924080664295,
+   "auc": 0.6772927281963388,
+   "fdr_genes": 1386.0
+  },
+  "source": "stress_counts.csv; stress_donor.csv; stress_donor_real.csv"
+ },
+ "stress_donor_icc0.8": {
+  "value": {
+   "venn_floor": 0.527276498651732,
+   "auc": 0.6437959557854666,
+   "fdr_genes": 1733.0
+  },
+  "source": "stress_counts.csv; stress_donor.csv; stress_donor_real.csv"
+ },
+ "stress_donor_real_cultures": {
+  "value": {
+   "n_H": 8,
+   "n_D": 8,
+   "n_p05": 2531,
+   "n_fdr05": 31
+  },
+  "source": "stress_counts.csv; stress_donor.csv; stress_donor_real.csv"
+ },
+ "stress_donor_real_lines": {
+  "value": {
+   "n_H": 4,
+   "n_D": 4,
+   "n_p05": 750,
+   "n_fdr05": 1
+  },
+  "source": "stress_counts.csv; stress_donor.csv; stress_donor_real.csv"
+ },
+ "extbench_asd_genes": {
+  "value": 1611,
+  "source": "PsychENCODE DER-13_Disorder_DEX_Genes.csv; ndd_corpus_results.csv"
+ },
+ "extbench_asd_up_down": {
+  "value": [
+   746,
+   865
+  ],
+  "source": "PsychENCODE DER-13_Disorder_DEX_Genes.csv; ndd_corpus_results.csv"
+ },
  "thesis_n_rows": {
   "value": 132,
   "source": "v3_cohort_calls.csv (linear models)"

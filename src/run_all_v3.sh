@@ -52,6 +52,10 @@ step "published studies re-read";    "$PY" -W ignore -B run_table1_rereads.py > 
 step "refractory lists";             "$PY" -W ignore -B run_refractory_tests.py > $L/refractory_tests.log 2>&1
 step "selection rules";              "$PY" -W ignore -B run_selection_rules.py > $L/selection_rules.log 2>&1
 step "mouse brain, metric check";    "$PY" -W ignore -B run_mouse_nulls.py 4  > $L/mouse_nulls.log 2>&1
+step "trained models";               "$PY" -W ignore -B run_ml_calls.py        > $L/ml_calls.log 2>&1
+step "learned intervals";            "$PY" -W ignore -B run_ml_intervals.py    > $L/ml_intervals.log 2>&1
+step "posterior";                    "$PY" -W ignore -B run_posterior.py       > $L/posterior.log 2>&1
+step "count model, donor clustering"; "$PY" -W ignore -B run_stress.py         > $L/stress.log 2>&1
 
 # 5. literature (network)
 step "survey (network)";             "$PY" -B survey_mine.py 7000 > $L/survey_mine.log 2>&1

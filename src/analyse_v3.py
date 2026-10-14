@@ -19,7 +19,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from config import LOGS, TABDIR
+from config import DATA_RAW, LOGS, TABDIR
 
 RULES = ("direction", "ratio", "venn", "reversal")
 RULE_LABEL = {"direction": "moved toward healthy (any amount)",
@@ -920,6 +920,120 @@ def mouse_nulls():
             put("p05val_disjoint_n", int(len(g)), src)
 
 
+def learned_models():
+    """What trained models add, and what they do not (run_ml_calls.py,
+    run_ml_intervals.py, run_posterior.py)."""
+    src = "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
+    f = TABDIR / "ml_calls_by_dataset.csv"
+    if f.exists():
+        t = pd.read_csv(f).set_index("gse")
+        names = [c for c in t.columns if c != "rho"]
+        put("mlcalls_datasets", int(len(t)), src)
+        put("mlcalls_rho_median", float(t["rho"].median()), src)
+        for name in names:
+            key = name.replace(" ", "_")
+            gain = t[name] - t["rho"]
+            put(f"mlcalls_{key}_median", float(t[name].median()), src)
+            put(f"mlcalls_{key}_gain_median", float(gain.median()), src)
+            put(f"mlcalls_{key}_gain_range",
+                [float(gain.quantile(.025)), float(gain.quantile(.975))], src)
+            put(f"mlcalls_{key}_better", int((gain > 0.01).sum()), src)
+            put(f"mlcalls_{key}_worse", int((gain < -0.01).sum()), src)
+        p = TABDIR / "ml_calls_permuted.csv"
+        if p.exists():
+            put("mlcalls_permuted_median",
+                float(pd.read_csv(p)["auc"].median()), src)
+    f = TABDIR / "ml_intervals.csv"
+    if f.exists():
+        a = pd.read_csv(f)
+        b = pd.read_csv(TABDIR / "ml_intervals_baseline.csv")
+        put("mlint_n", int(len(a[a["level"] == 0.95])), src)
+        put("mlint_datasets", int(a["gse"].nunique()), src)
+        for lev in (0.90, 0.95, 0.99):
+            lv = int(lev * 100)
+            x, y = a[a["level"] == lev], b[b["level"] == lev]
+            put(f"mlint_learned_{lv}", [float(x["covered"].mean()),
+                                        float(x["width"].median())], src)
+            put(f"mlint_binned_{lv}", [float(y["covered"].mean()),
+                                       float(y["width"].median())], src)
+        c = TABDIR / "ml_intervals_cohort.csv"
+        if c.exists():
+            ch = pd.read_csv(c)
+            groups = cohort_groups()
+            ch = ch[ch["study"].map(groups).isin(AUTISM_GROUPS)]
+            inf = ch[ch["band"] >= UNINFORMATIVE_BAND]
+            put("mlint_cohort_informative", int(len(inf)), src)
+            for lv in (90, 95, 99):
+                put(f"mlint_cohort_{lv}_excl_none",
+                    int((inf[f"lo{lv}"] > 0).sum()), src)
+                put(f"mlint_cohort_{lv}_excl_complete",
+                    int((inf[f"hi{lv}"] < 1).sum()), src)
+    f = TABDIR / "posterior_validation.csv"
+    if f.exists():
+        v = pd.read_csv(f)
+        if "variant" not in v:
+            v = v.assign(variant="corrected")
+        put("posterior_datasets", int(v["gse"].nunique()), src)
+        for tag, sub in v.groupby("variant"):
+            put(f"posterior_{tag}_n", int(len(sub)), src)
+            for lev in (90, 95, 99):
+                put(f"posterior_{tag}_cov{lev}",
+                    [float(sub[f"cov{lev}"].mean()),
+                     float(sub[f"width{lev}"].median())], src)
+            for pi, s in sub.groupby("pi"):
+                put(f"posterior_{tag}_median_at_pi{pi:g}",
+                    float(s["median"].median()), src)
+
+
+def stress_tests():
+    """Count models and donor clustering (run_stress.py)."""
+    src = "stress_counts.csv; stress_donor.csv; stress_donor_real.csv"
+    f = TABDIR / "stress_counts.csv"
+    if f.exists():
+        c = pd.read_csv(f).set_index("gse")
+        ref = pd.read_csv(TABDIR / "ndd_corpus_results.csv").set_index("gse")
+        j = c.join(ref[[f"emp_cr_p05_{r}_n" for r in RULES]])
+        put("stress_nb_datasets", int(len(j)), src)
+        for rule in RULES:
+            d = j[f"floor_{rule}_nb"] - j[f"emp_cr_p05_{rule}_n"]
+            put(f"stress_nb_{rule}", [float(j[f"floor_{rule}_nb"].median()),
+                                      float(j[f"emp_cr_p05_{rule}_n"]
+                                            .median()),
+                                      float(d.median())], src)
+    f = TABDIR / "stress_donor.csv"
+    if f.exists():
+        d = pd.read_csv(f).set_index("icc")
+        put("stress_donor_icc", [float(i) for i in d.index], src)
+        for i, r in d.iterrows():
+            put(f"stress_donor_icc{i:g}",
+                dict(venn_floor=float(r["venn_n"]),
+                     auc=float(r["auc_p05"]),
+                     fdr_genes=float(r["n_fdr_n"])), src)
+    f = TABDIR / "stress_donor_real.csv"
+    if f.exists():
+        r = pd.read_csv(f).set_index("level")
+        for lvl, row in r.iterrows():
+            tag = lvl.split()[0]
+            put(f"stress_donor_real_{tag}",
+                dict(n_H=int(row["n_H"]), n_D=int(row["n_D"]),
+                     n_p05=int(row["n_p05"]),
+                     n_fdr05=int(row["n_fdr05"])), src)
+
+
+def external_benchmark():
+    """How many genes a large autism cohort reports, against these datasets."""
+    f = DATA_RAW / "psychencode" / "DER-13_Disorder_DEX_Genes.csv"
+    if not f.exists():
+        return
+    src = "PsychENCODE DER-13_Disorder_DEX_Genes.csv; ndd_corpus_results.csv"
+    d = pd.read_csv(f)
+    v = d["Disorder.DGE_RegulationDirection"].value_counts()
+    put("extbench_asd_genes", int(v.get("ASD.DGE_up", 0)
+                                  + v.get("ASD.DGE_down", 0)), src)
+    put("extbench_asd_up_down", [int(v.get("ASD.DGE_up", 0)),
+                                 int(v.get("ASD.DGE_down", 0))], src)
+
+
 def thesis_variance():
     """How much of the variation in reported rescue shares is accounted for
     by the criterion and the design, before anything about the treatment is
@@ -1427,6 +1541,9 @@ def main():
     table1_rereads()
     nexmif_design()
     mouse_nulls()
+    learned_models()
+    stress_tests()
+    external_benchmark()
     thesis_variance()
     selection_rules()
     survey_floors()

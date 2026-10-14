@@ -196,10 +196,16 @@ def _one_disjoint(args):
 
 
 def corpus_paths():
+    """The curated analysis set only, so that the validation shares its
+    denominator with the rest of the paper."""
+    from analyse_v3 import load_sets
+    _, _, _, both = load_sets()
+    keep = set(both["gse"])
     for which, d in (("ndd", DATA_PROC / "ndd_corpus"),
                      ("general", DATA_PROC / "corpus")):
         for p in sorted(d.glob("*.npz")):
-            yield p, which
+            if p.stem in keep:
+                yield p, which
 
 
 if __name__ == "__main__":

@@ -1,0 +1,11 @@
+stage,datasets,note
+neurodevelopmental analysed,26,human series meeting the design rule and curated as a neurodevelopmental condition
+replication analysed,134,"further human series screened by the same rule, any biology"
+all analysed,160,the two sets together
+with at least four per group,160,datasets large enough to split into halves of two
+with at least eight per group,34,datasets large enough for the disjoint-sample test
+position validation,68,datasets with at least three units per constructed group
+trained models,159,datasets contributing labelled genes
+headline-metric validation,160,datasets with at least four per group
+mouse brain,18,treatment series with at least four in the smaller group
+real-data controls,40,control experiments (not datasets of the corpus)

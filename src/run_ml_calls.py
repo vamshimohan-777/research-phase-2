@@ -168,10 +168,15 @@ def models(seed=RANDOM_SEED):
 if __name__ == "__main__":
     pd.set_option("display.width", 250)
     limit = int(sys.argv[1]) if len(sys.argv) > 1 else 0
+    # the curated analysis set, not every series ever built, so that this
+    # shares its denominator with the rest of the paper
+    from analyse_v3 import load_sets
+    _, _nd, _gn, _both = load_sets()
+    keep = set(_both["gse"])
     paths = [("ndd", p) for p in sorted((DATA_PROC / "ndd_corpus")
-                                        .glob("*.npz"))]
+                                        .glob("*.npz")) if p.stem in keep]
     paths += [("general", p) for p in sorted((DATA_PROC / "corpus")
-                                             .glob("*.npz"))]
+                                             .glob("*.npz")) if p.stem in keep]
     if limit:
         paths = paths[:limit]
     print(f"building features from {len(paths)} datasets")

@@ -1,4 +1,44 @@
 {
+ "flow_neurodevelopmental_analysed": {
+  "value": 26,
+  "source": "ndd_corpus_curation.csv; corpus_results.csv; result tables"
+ },
+ "flow_replication_analysed": {
+  "value": 134,
+  "source": "ndd_corpus_curation.csv; corpus_results.csv; result tables"
+ },
+ "flow_all_analysed": {
+  "value": 160,
+  "source": "ndd_corpus_curation.csv; corpus_results.csv; result tables"
+ },
+ "flow_with_at_least_four_per_group": {
+  "value": 160,
+  "source": "ndd_corpus_curation.csv; corpus_results.csv; result tables"
+ },
+ "flow_with_at_least_eight_per_group": {
+  "value": 34,
+  "source": "ndd_corpus_curation.csv; corpus_results.csv; result tables"
+ },
+ "flow_position_validation": {
+  "value": 68,
+  "source": "ndd_corpus_curation.csv; corpus_results.csv; result tables"
+ },
+ "flow_trained_models": {
+  "value": 159,
+  "source": "ndd_corpus_curation.csv; corpus_results.csv; result tables"
+ },
+ "flow_headline-metric_validation": {
+  "value": 160,
+  "source": "ndd_corpus_curation.csv; corpus_results.csv; result tables"
+ },
+ "flow_mouse_brain": {
+  "value": 18,
+  "source": "ndd_corpus_curation.csv; corpus_results.csv; result tables"
+ },
+ "flow_real-data_controls": {
+  "value": 40,
+  "source": "ndd_corpus_curation.csv; corpus_results.csv; result tables"
+ },
  "structured_flagged": {
   "value": 34,
   "source": "exchangeability.csv; corpus results"
@@ -16320,51 +16360,51 @@
   "source": "mouse_nulls.csv; p05_validation.csv; p05_validation_disjoint.csv"
  },
  "p05val_n": {
-  "value": 201,
+  "value": 160,
   "source": "mouse_nulls.csv; p05_validation.csv; p05_validation_disjoint.csv"
  },
  "p05val_r": {
-  "value": 0.9430542752593846,
+  "value": 0.9458919386003344,
   "source": "mouse_nulls.csv; p05_validation.csv; p05_validation_disjoint.csv"
  },
  "p05val_mae": {
-  "value": 0.04186020971213303,
+  "value": 0.04248179798346512,
   "source": "mouse_nulls.csv; p05_validation.csv; p05_validation_disjoint.csv"
  },
  "p05val_bias": {
-  "value": 0.005632297486274251,
+  "value": 0.00924580165286737,
   "source": "mouse_nulls.csv; p05_validation.csv; p05_validation_disjoint.csv"
  },
  "p05val_ndd_r": {
-  "value": 0.9475448777684923,
+  "value": 0.9653813805834301,
   "source": "mouse_nulls.csv; p05_validation.csv; p05_validation_disjoint.csv"
  },
  "p05val_ndd_n": {
-  "value": 66,
+  "value": 32,
   "source": "mouse_nulls.csv; p05_validation.csv; p05_validation_disjoint.csv"
  },
  "p05val_general_r": {
-  "value": 0.9413338427796653,
+  "value": 0.9389633860656229,
   "source": "mouse_nulls.csv; p05_validation.csv; p05_validation_disjoint.csv"
  },
  "p05val_general_n": {
-  "value": 135,
+  "value": 128,
   "source": "mouse_nulls.csv; p05_validation.csv; p05_validation_disjoint.csv"
  },
  "p05val_disjoint_r": {
-  "value": 0.9125836493297101,
+  "value": 0.9063318026852398,
   "source": "mouse_nulls.csv; p05_validation.csv; p05_validation_disjoint.csv"
  },
  "p05val_disjoint_mae": {
-  "value": 0.05629441256494635,
+  "value": 0.058231604675075176,
   "source": "mouse_nulls.csv; p05_validation.csv; p05_validation_disjoint.csv"
  },
  "p05val_disjoint_n": {
-  "value": 42,
+  "value": 34,
   "source": "mouse_nulls.csv; p05_validation.csv; p05_validation_disjoint.csv"
  },
  "mlcalls_datasets": {
-  "value": 193,
+  "value": 159,
   "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
  },
  "mlcalls_rho_median": {
@@ -16372,17 +16412,17 @@
   "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
  },
  "mlcalls_logistic_median": {
-  "value": 0.7817216007991585,
+  "value": 0.7816769102959109,
   "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
  },
  "mlcalls_logistic_gain_median": {
-  "value": 0.001656026163166402,
+  "value": 0.001705635953276774,
   "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
  },
  "mlcalls_logistic_gain_range": {
   "value": [
-   -0.0028863492099188144,
-   0.006679874368132504
+   -0.0023620706739477747,
+   0.0065229119999998956
   ],
   "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
  },
@@ -16395,53 +16435,53 @@
   "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
  },
  "mlcalls_boosted_trees_median": {
-  "value": 0.7821650805991798,
+  "value": 0.7980821852840586,
   "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
  },
  "mlcalls_boosted_trees_gain_median": {
-  "value": 0.005697999999999981,
+  "value": 0.005566836004076037,
   "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
  },
  "mlcalls_boosted_trees_gain_range": {
   "value": [
-   -0.05839013851187051,
-   0.0448601375166126
+   -0.030624772830260542,
+   0.04955456272094222
   ],
   "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
  },
  "mlcalls_boosted_trees_better": {
-  "value": 63,
+  "value": 52,
   "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
  },
  "mlcalls_boosted_trees_worse": {
-  "value": 31,
+  "value": 20,
   "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
  },
  "mlcalls_neural_network_median": {
-  "value": 0.7590184,
+  "value": 0.7786557069946853,
   "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
  },
  "mlcalls_neural_network_gain_median": {
-  "value": -0.0009902715980300014,
+  "value": 0.005613919999999939,
   "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
  },
  "mlcalls_neural_network_gain_range": {
   "value": [
-   -0.18209667441218075,
-   0.041768967463601814
+   -0.1445681299999999,
+   0.05567890673751429
   ],
   "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
  },
  "mlcalls_neural_network_better": {
-  "value": 42,
+  "value": 48,
   "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
  },
  "mlcalls_neural_network_worse": {
-  "value": 58,
+  "value": 45,
   "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
  },
  "mlcalls_permuted_median": {
-  "value": 0.50074010403905,
+  "value": 0.49924871693196193,
   "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
  },
  "mlint_n": {
@@ -16617,38 +16657,38 @@
   "source": "ml_calls_by_dataset.csv; ml_calls_permuted.csv; ml_intervals.csv"
  },
  "stress_nb_datasets": {
-  "value": 9,
+  "value": 22,
   "source": "stress_counts.csv; stress_donor.csv; stress_donor_real.csv"
  },
  "stress_nb_direction": {
   "value": [
-   0.8073929961089494,
-   0.827551498708141,
-   0.004982739828100824
+   0.7715910019614254,
+   0.7302128278783668,
+   0.009188515158007338
   ],
   "source": "stress_counts.csv; stress_donor.csv; stress_donor_real.csv"
  },
  "stress_nb_ratio": {
   "value": [
-   0.3014705882352941,
-   0.4284037279503012,
-   -0.054168760040765235
+   0.17657601795818678,
+   0.278427543898635,
+   -0.0508195057618213
   ],
   "source": "stress_counts.csv; stress_donor.csv; stress_donor_real.csv"
  },
  "stress_nb_venn": {
   "value": [
-   0.6982248520710059,
-   0.6810150807554712,
-   0.017209771315534694
+   0.4509743253737138,
+   0.49568402373759946,
+   0.010580214941718347
   ],
   "source": "stress_counts.csv; stress_donor.csv; stress_donor_real.csv"
  },
  "stress_nb_reversal": {
   "value": [
-   0.067193675889328,
-   0.2239811353274728,
-   -0.12839290003335518
+   0.03168715090826745,
+   0.15472462636365086,
+   -0.06579684870404125
   ],
   "source": "stress_counts.csv; stress_donor.csv; stress_donor_real.csv"
  },
@@ -16755,10 +16795,18 @@
   "value": 0.9519476425172123,
   "source": "v3_cohort_calls.csv (linear models)"
  },
+ "thesis_r2_design_increment": {
+  "value": 0.11437206707957548,
+  "source": "v3_cohort_calls.csv (linear models)"
+ },
+ "thesis_n_series": {
+  "value": 24,
+  "source": "v3_cohort_calls.csv (linear models)"
+ },
  "thesis_r2_criterion_design_ci": {
   "value": [
-   0.5217287973321799,
-   0.7706068070266442
+   0.5209397771808328,
+   0.7748317194716481
   ],
   "source": "v3_cohort_calls.csv (linear models)"
  },

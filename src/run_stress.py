@@ -35,7 +35,7 @@ from ebayes import bh_fdr, fit_prior
 from run_corpus import prepare, seed_of
 from sham2 import auc, split_units
 
-N_DATASETS = 12
+N_DATASETS = 26
 
 
 # ------------------------------------------------------------ count models

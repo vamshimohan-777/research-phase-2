@@ -623,6 +623,7 @@ its source table, are in the software repository.
             "S26 count model": pd.read_csv(TABDIR / "stress_counts.csv"),
             "S27 donor clustering": pd.read_csv(TABDIR / "stress_donor.csv"),
             "S28 mouse nulls": pd.read_csv(TABDIR / "mouse_nulls.csv"),
+            "S29 dataset flow": pd.read_csv(TABDIR / "v3_dataset_flow.csv"),
             "S17 control separation": pd.read_csv(
                 TABDIR / "real_controls_auc.csv"),
             "S18 survey coding": pd.read_csv(TABDIR / "survey_coding.csv"),

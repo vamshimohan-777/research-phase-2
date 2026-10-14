@@ -888,10 +888,9 @@ def mouse_nulls():
     v = TABDIR / "p05_validation.csv"
     if v.exists():
         p = pd.read_csv(v).dropna(subset=["obs_auc_p05", "pred_auc_p05"])
-        # the datasets of the analysis, not every series ever built
-        keep = set(pd.read_csv(TABDIR / "ndd_corpus_results.csv")["gse"]) | \
-            set(pd.read_csv(TABDIR / "corpus_results.csv")["gse"])
-        p = p[p["gse"].isin(keep)]
+        # the curated analysis set, not every series ever built; a series
+        # present in both corpus directories is counted once
+        p = p[p["gse"].isin(CURATED)].drop_duplicates("gse")
         put("p05val_n", int(len(p)), src)
         put("p05val_r", float(np.corrcoef(p["pred_auc_p05"],
                                           p["obs_auc_p05"])[0, 1]), src)
@@ -909,6 +908,7 @@ def mouse_nulls():
     dj = TABDIR / "p05_validation_disjoint.csv"
     if dj.exists():
         q = pd.read_csv(dj)
+        q = q[q["gse"].isin(CURATED)]
         g = q.groupby("gse")[["pred_auc_p05", "obs_auc_p05"]].mean().dropna()
         if len(g) > 2:
             put("p05val_disjoint_r",
@@ -918,6 +918,52 @@ def mouse_nulls():
                 float((g["pred_auc_p05"] - g["obs_auc_p05"]).abs().mean()),
                 src)
             put("p05val_disjoint_n", int(len(g)), src)
+
+
+CURATED: set = set()           # filled by main(): the 160 analysed datasets
+
+
+def dataset_flow(cur, n, g, both):
+    """One place that reconciles every denominator in the paper, so that the
+    counts of datasets can be followed from the archive to each analysis."""
+    src = "ndd_corpus_curation.csv; corpus_results.csv; result tables"
+    rows = []
+
+    def add(stage, n_sets, note):
+        rows.append(dict(stage=stage, datasets=int(n_sets), note=note))
+        put(f"flow_{stage.replace(' ', '_')}", int(n_sets), src)
+
+    add("neurodevelopmental analysed", len(n),
+        "human series meeting the design rule and curated as a "
+        "neurodevelopmental condition")
+    add("replication analysed", len(g),
+        "further human series screened by the same rule, any biology")
+    add("all analysed", len(both), "the two sets together")
+    add("with at least four per group", int((both["min_arm"] >= 4).sum()),
+        "datasets large enough to split into halves of two")
+    add("with at least eight per group", int((both["min_arm"] >= 8).sum()),
+        "datasets large enough for the disjoint-sample test")
+    for f, stage, note in (
+            ("position_validation_raw.csv", "position validation",
+             "datasets with at least three units per constructed group"),
+            ("ml_calls_by_dataset.csv", "trained models",
+             "datasets contributing labelled genes"),
+            ("p05_validation.csv", "headline-metric validation",
+             "datasets with at least four per group"),
+            ("mouse_nulls.csv", "mouse brain",
+             "treatment series with at least four in the smaller group"),
+            ("real_controls.csv", "real-data controls",
+             "control experiments (not datasets of the corpus)")):
+        p = TABDIR / f
+        if not p.exists():
+            continue
+        t = pd.read_csv(p)
+        key = "gse" if "gse" in t.columns else t.columns[0]
+        if stage not in ("mouse brain", "real-data controls"):
+            t = t[t[key].isin(set(both["gse"]))]
+        add(stage, t[key].nunique(), note)
+    t = pd.DataFrame(rows)
+    t.to_csv(TABDIR / "v3_dataset_flow.csv", index=False)
 
 
 def learned_models():
@@ -1065,12 +1111,22 @@ def thesis_variance():
         src)
     put("thesis_r2_criterion_study", r2(np.c_[crit, study]), src)
     put("thesis_r2_full", r2(np.c_[crit, crit * f, crit * ce, study]), src)
+    # what the design adds once the criterion is known, which is the part
+    # that is not simply a difference between criteria
+    put("thesis_r2_design_increment",
+        r2(np.c_[crit, crit * f, crit * ce]) - r2(crit), src)
+    # resample GEO series, not experiments: several experiments can come from
+    # one series and are not independent of each other
+    series = pd.read_csv(TABDIR / "cohort_predicted.csv").set_index(
+        "study")["series"]
+    c = c.assign(series=c["study"].map(series))
+    put("thesis_n_series", int(c["series"].nunique()), src)
     rng = np.random.default_rng(0)
-    keys = c["study"].unique()
+    keys = c["series"].unique()
     bs = []
     for _ in range(2000):
         pick = rng.choice(keys, len(keys), replace=True)
-        sub = pd.concat([c[c["study"] == k] for k in pick])
+        sub = pd.concat([c[c["series"] == k] for k in pick])
         yy = sub["observed"].to_numpy()
         X = np.c_[pd.get_dummies(sub["rule"]).to_numpy(float),
                   pd.get_dummies(sub["rule"]).to_numpy(float)
@@ -1519,7 +1575,10 @@ def null_gene_shares(n):
 
 
 def main():
+    global CURATED
     cur, n, g, both = load_sets()
+    CURATED = set(both["gse"])
+    dataset_flow(cur, n, g, both)
     sensitivity(n, g, both)
     null_gene_shares(n)
     autism_subsets(n)

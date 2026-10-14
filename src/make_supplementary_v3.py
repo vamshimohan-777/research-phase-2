@@ -564,6 +564,11 @@ its source table, are in the software repository.
              "Disease genes", "Band", "Position", "95\\% interval"],
             "p{5.0cm}llrrrrl", rows, "tab:S16", size=r"\small"))
 
+        # narrative moved out of the main text, kept with its tables
+        supp_text = ROOT / "paper" / "molecular_autism" / "ma_supp_text.tex"
+        if supp_text.exists():
+            parts.append(supp_text.read_text(encoding="utf-8"))
+
         # supplementary figures
         for k, cap in FIGS_S.items():
             parts.append(r"\clearpage" "\n" r"\begin{center}" "\n"

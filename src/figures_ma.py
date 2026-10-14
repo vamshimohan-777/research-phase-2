@@ -280,7 +280,11 @@ COHORT_SECTIONS = [
 
 
 def fig4():
-    """Forest plot: one row per treatment experiment, four panels."""
+    """Forest plot: one row per treatment experiment, four panels.
+
+    The spinal muscular atrophy reference experiments are a different
+    condition, kept as a reference in the supplement rather than here.
+    """
     from analyse_v3 import cohort_groups
     groups = cohort_groups()
     p = pd.read_csv(TABDIR / "cohort_predicted.csv").set_index("study")
@@ -291,6 +295,8 @@ def fig4():
 
     rows, heads, y = [], [], 0.0
     for head, items in COHORT_SECTIONS:
+        if head.startswith("SMA"):
+            continue
         items = [(k, lab) for k, lab in items if k in p.index]
         if not items:
             continue

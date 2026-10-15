@@ -55,10 +55,13 @@ labelled.
 * **Calibrated estimation helps, within limits.** An empirical-Bayes reading
   (`ebrescue.py`) estimates the share of genes rescued from all genes and
   gives refractory lists with a controlled error rate. In 2,720 experiments
-  built from real data with a known fraction rescued it errs less than the
-  calibrated position (mean absolute error 0.24 against 0.37), but its
-  validated 95% intervals are no narrower (median width 1.52 against 1.43).
-  In simulation, a study-style refractory list at three units per group is
+  built from real data with a known fraction rescued, each gene either
+  rescued or not, it errs less than the calibrated position (mean absolute
+  error 0.24 against 0.37), but its validated 95% intervals are no narrower
+  (median width 1.52 against 1.43). Where every gene is partly rescued (SEQC
+  titration mixtures, true mean 0.78 and 0.35) it reports which state genes
+  are nearer, not how far they moved (0.99 and 0.07), while the position
+  tracks the truth (0.82 and 0.50). In simulation, a study-style refractory list at three units per group is
   79% genes that were in truth rescued when a tenth are refractory; the
   empirical-Bayes list holds this at 6-8% but is short or empty. Pooled over
   real-data experiments in which most genes were rescued, its lists are as
@@ -83,6 +86,7 @@ labelled.
 | Treated-group variance | `run_variance_check.py` | `variance_check.csv` |
 | Thresholds (p, FDR, ashr lfsr) and group sizes 2-6 | `run_thresholds.py` | `thresholds_raw.csv` |
 | Empirical-Bayes reading: checks, validation, readings | `ebrescue.py`, `test_ebrescue.py`, `run_eb_validation.py`, `run_eb_readings.py` | `eb_validation_raw.csv`, `eb_readings.csv` |
+| Graded rescue of known extent (SEQC titration mixtures, GSE47774) | `fetch_seqc.py`, `run_seqc_mixtures.py` | `seqc_mixtures.csv`, `seqc_mixing.csv` |
 | Planning table (refractory lists, effect sizes) | `run_design_table.py` | `design_table.csv` |
 | Autism risk and constrained genes | `fetch_annotations.py`, `run_gene_sets.py` | `gene_sets*.csv*` |
 | The largest idiopathic autism cohorts | `run_asd_large.py` | `asd_large.csv` |

@@ -36,6 +36,7 @@ step "design curves";                "$PY" -W ignore -B run_design_curve.py gene
 
 # 3. calibration and pooled estimates on known truth
 step "calibrated position";          "$PY" -W ignore -B run_position_validation.py 6 > $L/position_validation.log 2>&1
+step "graded rescue, simulated";     "$PY" -W ignore -B run_partial_rescue.py 8 > $L/partial_rescue.log 2>&1
 step "pooled slope, general";        "$PY" -W ignore -B run_pooled_validation.py corpus > $L/pooled_corpus.log 2>&1
 step "pooled slope, NDD";            "$PY" -W ignore -B run_pooled_validation.py ndd    > $L/pooled_ndd.log 2>&1
 
@@ -62,7 +63,8 @@ step "DESeq2 reanalysis";            "$PY" -W ignore -B run_deseq2.py human 8 3 
                                      "$PY" -W ignore -B run_deseq2.py cohort 8  > $L/deseq2_cohort.log 2>&1
 
 # 4b. the within-group check, count models in R, thresholds and group sizes,
-#     the empirical-Bayes reading, the planning table and autism genes.
+#     the empirical-Bayes reading, graded rescue in the SEQC titration
+#     mixtures, the planning table and autism genes.
 #     R (with DESeq2, edgeR, limma, ashr) is needed for count_check.R:
 #     RSCRIPT=/path/to/Rscript
 RSCRIPT="${RSCRIPT:-Rscript}"
@@ -78,6 +80,8 @@ step "thresholds and group sizes";   "$PY" -W ignore -B run_thresholds.py 8 6 3 
 step "empirical-Bayes checks";       "$PY" -B test_ebrescue.py > $L/test_ebrescue.log 2>&1
                                      "$PY" -W ignore -B run_eb_validation.py 8 > $L/eb_validation.log 2>&1
                                      "$PY" -W ignore -B run_eb_readings.py > $L/eb_readings.log 2>&1
+step "SEQC mixtures (network)";      "$PY" -B fetch_seqc.py > $L/fetch_seqc.log 2>&1
+                                     "$PY" -W ignore -B run_seqc_mixtures.py 8 > $L/seqc_mixtures.log 2>&1
 step "planning table";               "$PY" -W ignore -B run_design_table.py 4 > $L/design_table.log 2>&1
 step "autism genes, large cohorts";  "$PY" -W ignore -B run_gene_sets.py > $L/gene_sets.log 2>&1
                                      "$PY" -W ignore -B run_asd_large.py > $L/asd_large.log 2>&1

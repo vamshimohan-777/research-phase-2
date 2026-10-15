@@ -198,7 +198,7 @@ def longtable(caption, cols, spec, rows, label, size=r"\scriptsize"):
     return "\n".join(out)
 
 
-# ------------------------------------------------------- S29 to S36
+# ------------------------------------------------------- S29 to S37
 def _pct(v, d=0):
     if v is None or (isinstance(v, float) and not np.isfinite(v)):
         return "--"
@@ -206,10 +206,11 @@ def _pct(v, d=0):
 
 
 def revision_tables(N):
-    """Tables S29-S36: the within-group check, count models, thresholds and
+    """Tables S29-S37: the within-group check, count models, thresholds and
     group sizes, the empirical-Bayes reading, the planning table, autism
-    genes, the largest idiopathic cohorts and the readings of real treated
-    groups. Each is skipped if its result table is missing."""
+    genes, the largest idiopathic cohorts, the readings of real treated
+    groups and the SEQC titration mixtures. Each is skipped if its result
+    table is missing."""
     parts = []
     # S29 within-group check, per neurodevelopmental dataset
     f = TABDIR / "v3_null_calibration.csv"
@@ -419,6 +420,49 @@ def revision_tables(N):
             ["Experiment", "Truth", "Units", "Share", "95\\% interval",
              "Extra variance", "Refractory list", "Position", "Band"],
             "llrrrrrrr", rows, "tab:S36", size=r"\scriptsize"))
+    # S37 graded rescue of known extent: the SEQC titration mixtures
+    f = TABDIR / "v3_seqc_mixtures.csv"
+    if f.exists():
+        t = pd.read_csv(f)
+        plat = {"ILM": "Illumina", "LIF": "SOLiD"}
+        rows = [[esc(r.mixture), plat.get(r.platform, esc(r.platform)),
+                 f"{int(r.n)}", f"{int(r.experiments)}",
+                 f"{r.truth_mean:.2f}", _pct(r.truth_half),
+                 f"{r.position:.2f}", _pct(r.pos_cover), f"{r.pi_ebk:.2f}",
+                 _pct(r.ebk_cover), _pct(r.flag), f"{int(r.ebk_lists)}",
+                 _pct(r.ebk_list_wrong, 1), _pct(r.naive_list_wrong, 1)]
+                for r in t.itertuples()]
+        mix = (f" A share of {fmt(N.get('seqc_phi_C_median'), 2)} of mixture "
+               f"C's reads came from A (nominal 0.75) and "
+               f"{fmt(N.get('seqc_phi_D_median'), 2)} of D's (0.25): A carries "
+               f"{fmt(N.get('seqc_mrna_ratio_C_median'), 2)} (from C) and "
+               f"{fmt(N.get('seqc_mrna_ratio_D_median'), 2)} (from D) times "
+               f"as much mRNA per unit of total RNA as B.")
+        parts.append(longtable(
+            r"\textbf{Table S37.} The SEQC titration mixtures read as rescue "
+            r"experiments: healthy group, Universal Human Reference RNA (A); "
+            r"disease group, Human Brain Reference RNA (B); treated group, "
+            r"mixture C (3 parts A to 1 of B) or D (1 to 3), so that every "
+            r"gene is partly rescued by an amount known from the design "
+            r"(Section S11). Units per group (three to five libraries from "
+            r"one site, or six from two sites, three each); experiments; "
+            r"truth: mean rescue fraction of genes with a disease effect of at "
+            r"least one residual standard deviation, and the share of them "
+            r"that recovered at least half of it (\%); median calibrated "
+            r"position and empirical-Bayes share (extra treated-group variance "
+            r"profiled), each with the share of experiments whose 95\% "
+            r"interval, from validation experiments of the same band, covered "
+            r"the mean rescue fraction (\%); experiments with an extra "
+            r"variance of at least 8 (\%); experiments with an "
+            r"empirical-Bayes refractory list; and, for that list and the list "
+            r"a study would report (rescue fraction below 0.5 among disease "
+            r"genes at $p<0.05$), the share of all listed genes that in truth "
+            r"recovered at least half (\%)." + mix,
+            ["Mixture", "Platform", "Units", "Experiments", "Truth",
+             "Half (\\%)", "Position", "Covered (\\%)", "EB share",
+             "Covered (\\%)", "Extra variance (\\%)", "EB lists",
+             "EB list wrong (\\%)", "Study list wrong (\\%)"],
+            "llrrrrrrrrrrrr", rows, "tab:S37", size=r"\scriptsize"))
     return parts
 
 
@@ -660,9 +704,11 @@ its source table, are in the software repository.
     # S9 graded versus mixture rescue (simulation)
     pr = pd.read_csv(TABDIR / "partial_rescue.csv")
     rules = ("direction", "ratio", "venn", "reversal")
+    eb = "pi_ebk" in pr.columns
     rows = [[esc(r.model), fmt(float(r.rho), 2)] +
             [fmt(float(getattr(r, f"{x}_pos")), 3) for x in rules] +
             [fmt(float(N[f"partial_{r.model}_rho{float(r.rho):g}_mean"]), 3)]
+            + ([fmt(float(r.pi_ebk), 3)] if eb else [])
             for r in pr.itertuples()]
     parts.append(longtable(
         r"\textbf{Table S9.} Median calibrated position over the 26 "
@@ -672,10 +718,14 @@ its source table, are in the software repository.
         r"fraction of its disease effect (graded). Average: the median over "
         r"distributions of the position averaged over the four criteria, as "
         r"used for the treatment experiments; it differs slightly from the "
-        r"mean of the four medians.",
+        r"mean of the four medians."
+        + (r" EB share: the median empirical-Bayes share of genes rescued in "
+           r"the same simulated experiments (extra treated-group variance "
+           r"profiled; Section S11)." if eb else ""),
         ["Model", "True fraction", "Moved toward healthy",
          "Half or more recovered", "No longer significant",
-         "Significant reversal", "Average"], "lrrrrrr", rows, "tab:S9",
+         "Significant reversal", "Average"] + (["EB share"] if eb else []),
+        "lrrrrrr" + ("r" if eb else ""), rows, "tab:S9",
         size=r"\small"))
 
     # S10 prediction on disjoint samples
@@ -1145,7 +1195,10 @@ its source table, are in the software repository.
                 ("S33 planning table", "v3_design_table.csv"),
                 ("S34 autism genes", "gene_sets.csv"),
                 ("S35 largest ASD cohorts", "asd_large.csv"),
-                ("S36 EB readings", "v3_eb_readings.csv"))
+                ("S36 EB readings", "v3_eb_readings.csv"),
+                ("S37 SEQC mixtures", "v3_seqc_mixtures.csv"),
+                ("Data SEQC experiments", "v3_seqc_experiments.csv"),
+                ("Data SEQC mixing", "seqc_mixing.csv"))
                if (TABDIR / fn).exists()},
             # per-experiment records behind the tables and Additional file 2
             "Data cohort readings": pd.read_csv(

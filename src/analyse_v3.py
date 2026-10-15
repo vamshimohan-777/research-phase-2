@@ -1732,6 +1732,18 @@ def partial_rescue():
                 float(s[f"{rule}_pos"].median()), src)
         mean_pos = s[[f"{r}_pos" for r in RULES]].mean(axis=1)
         put(f"partial_{model}_rho{rho:g}_mean", float(mean_pos.median()), src)
+        # the empirical-Bayes share of the same simulated experiments
+        if "pi_ebk" in s.columns:
+            for c in ("pi_eb", "pi_ebk"):
+                put(f"partial_{model}_rho{rho:g}_{c}",
+                    float(s[c].median()), src)
+                put(f"partial_{model}_rho{rho:g}_{c}_iqr",
+                    [float(s[c].quantile(.25)), float(s[c].quantile(.75))],
+                    src)
+            put(f"partial_{model}_rho{rho:g}_tau_max",
+                float(s["tau_ebk"].max()), src)
+            put(f"partial_{model}_rho{rho:g}_flagged",
+                int((s["tau_ebk"] >= TAU_FLAG).sum()), src)
 
 
 def null_calibration(n, g, both):
@@ -2209,6 +2221,156 @@ def eb_readings():
     put("ebread_treatment_n", int(len(tr)), src)
 
 
+TAU_FLAG = 8          # extra treated-group variance flagged (figures_ma.py)
+
+
+def seqc_mixtures():
+    """Graded rescue of known extent in real data: the SEQC titration
+    mixtures read as rescue experiments (run_seqc_mixtures.py). Intervals
+    for the position and the empirical-Bayes share come from the validation
+    errors of experiments with the same band, as for every real reading."""
+    f = TABDIR / "seqc_mixtures.csv"
+    if not f.exists() or not (TABDIR / "eb_validation_raw.csv").exists():
+        return
+    src = "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+    d = pd.read_csv(f)
+    v = _eb_validation_frame()
+    v = v[v["m"] <= 4]
+    for est, col, tag in (("position", "err_pos", "pos"),
+                          ("pi_ebk", "err_ebk", "ebk"),
+                          ("pi_eb", "err_eb", "eb")):
+        iv = [eb_interval(r[est], r["band"], 0.95, v, col)
+              for _, r in d.iterrows()]
+        d[f"{tag}_lo95"] = [a for a, _, _ in iv]
+        d[f"{tag}_hi95"] = [b for _, b, _ in iv]
+        d[f"{tag}_err"] = d[est] - d["truth_mean"]
+        # no interval where fewer than 20 validation experiments are near
+        has = d[f"{tag}_lo95"].notna()
+        for c, truth in (("cover", "truth_mean"), ("cover_half",
+                                                   "truth_half")):
+            d[f"{tag}_{c}"] = ((d[f"{tag}_lo95"] <= d[truth]) &
+                               (d[truth] <= d[f"{tag}_hi95"])
+                               ).astype(float).where(has)
+    d["flag"] = d["tau_ebk"] >= TAU_FLAG
+    d.to_csv(TABDIR / "v3_seqc_experiments.csv", index=False)
+    # controls: the treated group is two further libraries of A (complete
+    # rescue) or of B (none), so any extra variance is not graded rescue
+    ctl = d[d["mixture"].isin(["A", "B"])]
+    for truth, s in ctl.groupby("mixture"):
+        k = f"seqc_control_{'complete' if truth == 'A' else 'none'}"
+        put(f"{k}_experiments", int(len(s)), src)
+        put(f"{k}_n", sorted(int(x) for x in s["n"].unique()), src)
+        for c in ("pi_ebk", "pi_eb", "position", "tau_ebk"):
+            put(f"{k}_{c}_median", float(s[c].median()), src)
+            put(f"{k}_{c}_range", [float(s[c].min()), float(s[c].max())],
+                src)
+        put(f"{k}_flag_share", float(s["flag"].mean()), src)
+        put(f"{k}_ebk_list_n_max", int(s["ebk_list_n"].max()), src)
+    d = d[d["mixture"].isin(["C", "D"])]
+    mx = pd.read_csv(TABDIR / "seqc_mixing.csv")
+    put("seqc_sites", int(len(mx)), src)
+    put("seqc_genes", int(mx["n_genes"].iloc[0]), src)
+    put("seqc_experiments", int(len(d)), src)
+    put("seqc_libraries_per_sample", [int(mx[[f"libraries_{k}" for k in
+                                              "ABCD"]].min().min()),
+                                      int(mx[[f"libraries_{k}" for k in
+                                              "ABCD"]].max().max())], src)
+    for k in "CD":
+        put(f"seqc_phi_{k}_median", float(mx[f"phi_{k}"].median()), src)
+        put(f"seqc_phi_{k}_range", [float(mx[f"phi_{k}"].min()),
+                                    float(mx[f"phi_{k}"].max())], src)
+        put(f"seqc_mrna_ratio_{k}_median",
+            float(mx[f"mrna_ratio_{k}"].median()), src)
+        put(f"seqc_mrna_ratio_{k}_range",
+            [float(mx[f"mrna_ratio_{k}"].min()),
+             float(mx[f"mrna_ratio_{k}"].max())], src)
+    put("seqc_mrna_ratio_c_minus_d_max",
+        float((mx["mrna_ratio_C"] - mx["mrna_ratio_D"]).abs().max()), src)
+    def pooled(s, tag):
+        """Share of all genes listed over the experiments that had in
+        truth recovered at least half."""
+        w = s.dropna(subset=[f"{tag}_list_fdp"])
+        n_ = w[f"{tag}_list_n"].sum()
+        return ((w[f"{tag}_list_fdp"] * w[f"{tag}_list_n"]).sum() / n_
+                if n_ else np.nan)
+
+    rows = []
+    for (mix, plat, n), s in d.groupby(["mixture", "platform", "n"]):
+        rows.append(dict(
+            mixture=mix, platform=plat, n=n, experiments=len(s),
+            truth_mean=s["truth_mean"].median(),
+            truth_half=s["truth_half"].median(),
+            position=s["position"].median(),
+            pos_cover=s["pos_cover"].mean(),
+            pi_ebk=s["pi_ebk"].median(), ebk_cover=s["ebk_cover"].mean(),
+            flag=s["flag"].mean(),
+            ebk_lists=int((s["ebk_list_n"] > 0).sum()),
+            ebk_list_n=s["ebk_list_n"].median(),
+            ebk_list_wrong=pooled(s, "ebk"),
+            naive_list_n=s["naive_list_n"].median(),
+            naive_list_wrong=pooled(s, "naive")))
+    pd.DataFrame(rows).to_csv(TABDIR / "v3_seqc_mixtures.csv", index=False)
+    for mix, s in d.groupby("mixture"):
+        k = f"seqc_{mix}"
+        put(f"{k}_experiments", int(len(s)), src)
+        put(f"{k}_truth_mean_median", float(s["truth_mean"].median()), src)
+        put(f"{k}_truth_mean_range", [float(s["truth_mean"].min()),
+                                      float(s["truth_mean"].max())], src)
+        put(f"{k}_truth_median_median", float(s["truth_median"].median()),
+            src)
+        put(f"{k}_truth_half_median", float(s["truth_half"].median()), src)
+        put(f"{k}_ratio_median_p05", float(s["ratio_median_p05"].median()),
+            src)
+        put(f"{k}_refractory_share_p05",
+            float(s["refractory_share_p05"].median()), src)
+        for tag, est in (("pos", "position"), ("ebk", "pi_ebk"),
+                         ("eb", "pi_eb")):
+            put(f"{k}_{tag}_median", float(s[est].median()), src)
+            put(f"{k}_{tag}_iqr", [float(s[est].quantile(.25)),
+                                   float(s[est].quantile(.75))], src)
+            put(f"{k}_{tag}_err_median", float(s[f"{tag}_err"].median()),
+                src)
+            put(f"{k}_{tag}_mae", float(s[f"{tag}_err"].abs().mean()), src)
+            put(f"{k}_{tag}_with_interval", int(s[f"{tag}_lo95"].notna()
+                                                .sum()), src)
+            put(f"{k}_{tag}_cover95", float(s[f"{tag}_cover"].mean()), src)
+            put(f"{k}_{tag}_cover95_half",
+                float(s[f"{tag}_cover_half"].mean()), src)
+            put(f"{k}_{tag}_width95_median",
+                float((s[f"{tag}_hi95"] - s[f"{tag}_lo95"]).median()), src)
+        for rule in RULES:
+            put(f"{k}_pos_{rule}_median", float(s[f"pos_{rule}"].median()),
+                src)
+        put(f"{k}_band_median", float(s["band"].median()), src)
+        put(f"{k}_tau_median", float(s["tau_ebk"].median()), src)
+        put(f"{k}_flag_share", float(s["flag"].mean()), src)
+        put(f"{k}_tau_range", [float(s["tau_ebk"].min()),
+                               float(s["tau_ebk"].max())], src)
+        for tag in ("ebk", "eb", "naive"):
+            n_, f_ = s[f"{tag}_list_n"], s[f"{tag}_list_fdp"]
+            w = s.dropna(subset=[f"{tag}_list_fdp"])
+            put(f"{k}_{tag}_list_any", float((n_ > 0).mean()), src)
+            put(f"{k}_{tag}_list_n_median", float(n_.median()), src)
+            put(f"{k}_{tag}_list_fdp_median",
+                float(f_.median()) if f_.notna().any() else None, src)
+            put(f"{k}_{tag}_list_fdp_pooled",
+                float((w[f"{tag}_list_fdp"] * w[f"{tag}_list_n"]).sum() /
+                      max(w[f"{tag}_list_n"].sum(), 1)), src)
+        for c in ("auc_ratio_p05", "auc_llr_p05", "spearman_ratio_p05"):
+            put(f"{k}_{c}_median", float(s[c].median()), src)
+        for n, sn in s.groupby("n"):
+            put(f"{k}_n{n}_pos_median", float(sn["position"].median()), src)
+            put(f"{k}_n{n}_ebk_median", float(sn["pi_ebk"].median()), src)
+            put(f"{k}_n{n}_experiments", int(len(sn)), src)
+    put("seqc_effect_ge1_share", float((d["truth_n"] / d["n_genes"])
+                                       .median()), src)
+    put("seqc_flag_share", float(d["flag"].mean()), src)
+    put("seqc_pos_cover95", float(d["pos_cover"].mean()), src)
+    put("seqc_ebk_cover95", float(d["ebk_cover"].mean()), src)
+    put("seqc_eb_cover95", float(d["eb_cover"].mean()), src)
+    put("seqc_ebk_cover95_half", float(d["ebk_cover_half"].mean()), src)
+
+
 def variance_check():
     """Treated-group tests with the variance of the reference groups only
     (main analysis) or pooled over all three groups (run_variance_check.py)."""
@@ -2294,6 +2456,7 @@ def main():
     design_table(n)
     eb_validation()
     eb_readings()
+    seqc_mixtures()
     gene_sets()
     asd_large()
     (TABDIR / "v3_numbers.json").write_text(json.dumps(NUM, indent=1))

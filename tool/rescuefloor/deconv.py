@@ -24,10 +24,13 @@ from sham2 import auc
 
 
 # --------------------------------------------------------------- NPMLE
-def npmle(x, v, n_grid=241, iters=600, tol=1e-7):
+def npmle(x, v, n_grid=241, iters=600, tol=1e-7, df=None):
     """Kiefer-Wolfowitz NPMLE of the mixing distribution of mu.
 
     x : observed standardised effects; v : their sampling variance (scalar).
+    df : when given, the noise is t with df degrees of freedom (the residual
+    SD is estimated, so the standardised effect is t- rather than normally
+    distributed around mu); by default it is normal, as in the main analysis.
     Returns (grid, weights). Weights sum to one.
     """
     x = np.asarray(x, float)
@@ -37,7 +40,10 @@ def npmle(x, v, n_grid=241, iters=600, tol=1e-7):
     lim = min(max(np.quantile(np.abs(x), 0.999) + 1.0, 2.0), 20.0)
     grid = np.linspace(-lim, lim, n_grid)
     sd = np.sqrt(v)
-    L = stats.norm.pdf((x[:, None] - grid[None, :]) / sd) / sd    # g x k
+    if df is None or df > 1e5:
+        L = stats.norm.pdf((x[:, None] - grid[None, :]) / sd) / sd
+    else:
+        L = stats.t.pdf((x[:, None] - grid[None, :]) / sd, df) / sd
     w = np.full(n_grid, 1.0 / n_grid)
     prev = -np.inf
     for _ in range(iters):

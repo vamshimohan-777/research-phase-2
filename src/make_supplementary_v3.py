@@ -1,6 +1,15 @@
-"""Supplementary Data for the manuscript, generated from the result tables.
+"""Supplementary tables and figures, generated from the result tables.
 
-    python make_supplementary_v3.py  ->  paper/nargab/supplementary.tex
+    python make_supplementary_v3.py       ->  paper/nargab/supplementary.tex
+    python make_supplementary_v3.py --ma  ->  paper/molecular_autism/
+                                              additional_file_1.tex (tables
+                                              S1-S28, figures S1-S5) and
+                                              additional_file_3.xlsx (the
+                                              same tables, same numbers, and
+                                              the per-experiment records)
+
+The supplementary methods and results are a separate document
+(paper/molecular_autism/additional_file_2.tex, built by assemble_ma.py).
 
 Tables:
   S1  curation of the 66 neurodevelopmental series that met the design rule
@@ -25,6 +34,7 @@ import pandas as pd
 from config import LOGS, ROOT, TABDIR
 
 OUT = ROOT / "paper" / "nargab" / "supplementary.tex"
+RULES = ("direction", "ratio", "venn", "reversal")
 
 # names used in the paper for the four criteria, the cohort and the estimands
 RULE_NAME = {"direction": "moved toward healthy",
@@ -108,6 +118,42 @@ FIGS_S = {
           r"95th percentile of a permutation null (dashes). \textbf{b} Overlap "
           r"of refractory lists against the overlap expected from effect size, "
           r"with permutation $p$ values not adjusted for multiple comparisons.",
+    "S4": r"\textbf{Floors by design, and the designs of published rescue "
+          r"claims.} \textbf{a} Median floors (solid) and ceilings (dotted) of "
+          r"the four criteria in experiments simulated from the 26 "
+          r"neurodevelopmental effect distributions, by units per group "
+          r"(disease genes at $p<0.05$). \textbf{b} Units per group in "
+          r"published transcriptomic rescue claims (all conditions, not only "
+          r"autism), from the cited GEO series where resolvable or otherwise "
+          r"from the text.",
+    "S5": r"\textbf{The analysis repeated with DESeq2.} Each point is one "
+          r"dataset, averaged over the same three splits scored by both "
+          r"pipelines; neurodevelopmental datasets (orange) and mouse "
+          r"autism-model series (dark red). \textbf{a} Genes passing FDR "
+          r"$<0.05$ in the disease contrast of the constructed experiments. "
+          r"\textbf{b} Separation among disease genes at $p<0.05$. "
+          r"\textbf{c} Floor of the no-longer-significant criterion. "
+          r"\textbf{d} Share of genes reaching $p<0.05$ when two halves of "
+          r"the same disease group are compared, where 5\% is expected; "
+          r"line, identity.",
+    "S6": r"\textbf{How the datasets and treatment series were found.} The "
+          r"three searches of the Gene Expression Omnibus, with their dates, "
+          r"what each step kept and what it excluded, and why.",
+    "S7": r"\textbf{The within-group check.} Two random halves of one group, "
+          r"where nothing differs, compared as a study would compare two "
+          r"groups (40 splits per group). \textbf{a} Share of comparisons "
+          r"with at least one gene at FDR $<0.05$, per dataset "
+          r"(neurodevelopmental, orange; replication, grey; bars, means), "
+          r"with the variance taken from the reference halves of a "
+          r"constructed experiment instead of the halves compared, from the "
+          r"two halves compared, with a mean-variance trend, and with halves "
+          r"balanced for sex; dashed line, 5\%. \textbf{b} The same split "
+          r"into comparisons with one to nine such genes (light), as chance "
+          r"produces, and with ten or more (dark). \textbf{c} Genomic "
+          r"inflation factor per dataset. \textbf{d} The same check with "
+          r"DESeq2, edgeR's quasi-likelihood test, voom and limma-trend in R "
+          r"and the moderated $t$ test, on the same eight splits per group, "
+          r"in the 26 neurodevelopmental datasets and ten mouse series.",
 }
 
 
@@ -152,6 +198,230 @@ def longtable(caption, cols, spec, rows, label, size=r"\scriptsize"):
     return "\n".join(out)
 
 
+# ------------------------------------------------------- S29 to S36
+def _pct(v, d=0):
+    if v is None or (isinstance(v, float) and not np.isfinite(v)):
+        return "--"
+    return f"{100 * v:.{d}f}"
+
+
+def revision_tables(N):
+    """Tables S29-S36: the within-group check, count models, thresholds and
+    group sizes, the empirical-Bayes reading, the planning table, autism
+    genes, the largest idiopathic cohorts and the readings of real treated
+    groups. Each is skipped if its result table is missing."""
+    parts = []
+    # S29 within-group check, per neurodevelopmental dataset
+    f = TABDIR / "v3_null_calibration.csv"
+    if f.exists():
+        t = pd.read_csv(f)
+        t = t[t["set"] == "ndd"].sort_values(["category", "gse"])
+        rows = [[esc(r.gse), esc(r.category), f"{int(r.k)}",
+                 _pct(r.any_fdr), _pct(r.ge10), f"{r.lam:.2f}",
+                 "yes" if r.structured else "no"] for r in t.itertuples()]
+        parts.append(longtable(
+            r"\textbf{Table S29.} The within-group check in the 26 "
+            r"neurodevelopmental datasets: two random halves of one group "
+            r"compared by the moderated $t$ test with the variance of the two "
+            r"halves (40 splits per group; the larger of the two groups' "
+            r"values). Units per half; share of comparisons with at least one "
+            r"gene at FDR $<0.05$ and with ten or more (\%); median genomic "
+            r"inflation factor; and whether the dataset counts as structured "
+            r"(more than 5\% of comparisons with ten or more such genes).",
+            ["Dataset", "Category", "Units", "Any FDR (\\%)",
+             "10 or more (\\%)", "$\\lambda$", "Structured"], "llrrrrl", rows,
+            "tab:S29", size=r"\small"))
+    # S30 count models on the same splits
+    f = TABDIR / "v3_count_checks.csv"
+    if f.exists():
+        t = pd.read_csv(f)
+        name = {"DESeq2": "DESeq2", "edgeR_QL": "edgeR quasi-likelihood",
+                "voom": "voom", "limma_trend": "limma-trend",
+                "modt": "moderated $t$", "modt_trend": "moderated $t$, trend"}
+        rows = []
+        for r in t.itertuples():
+            k = f"countcheck_{r.species}_{r.method}_hd_datasets_30"
+            rows.append([esc(r.species), name.get(r.method, esc(r.method)),
+                         f"{int(r.comparisons)}", _pct(r.any_fdr),
+                         _pct(r.ge10), _pct(r.p05, 1), f"{r.lam:.2f}",
+                         fmt(N.get(k))])
+        parts.append(longtable(
+            r"\textbf{Table S30.} Two halves of one group, and the disease "
+            r"contrasts of constructed experiments, analysed by five tests on "
+            r"the same splits (26 human datasets, ten mouse series; eight "
+            r"splits per group and eight constructed experiments each). "
+            r"Within-group comparisons: share with at least one gene at FDR "
+            r"$<0.05$ and with ten or more (\%), median share of genes at "
+            r"$p<0.05$ (\%) and median inflation factor. Last column: datasets "
+            r"whose disease contrast gave at least 30 genes at FDR $<0.05$ in "
+            r"most splits.",
+            ["Species", "Test", "Comparisons", "Any FDR", "10 or more",
+             "$p<0.05$", "$\\lambda$", "Datasets with 30"], "llrrrrrr",
+            rows, "tab:S30", size=r"\small"))
+    # S31 thresholds and group sizes
+    labs = [("max", "largest"), ("m2", "2"), ("m3", "3"), ("m4", "4"),
+            ("m5", "5"), ("m6", "6")]
+    gates = [("p05", "$p<0.05$"), ("lfsr10", "lfsr $<0.10$"),
+             ("q20", "FDR $<0.20$"), ("q10", "FDR $<0.10$"),
+             ("q05", "FDR $<0.05$")]
+    rows = []
+    for lab, ltxt in labs:
+        for gate, gtxt in gates:
+            k = f"thr_ndd_{lab}_{gate}"
+            if f"{k}_datasets" not in N:
+                continue
+            rows.append([ltxt, gtxt, fmt(N[f"{k}_datasets"]),
+                         fmt(N[f"{k}_with30"]),
+                         fmt(N.get(f"{k}_n_genes_median"), 0),
+                         fmt(N.get(f"{k}_auc_median"), 2),
+                         fmt(N.get(f"{k}_reliable"))] +
+                        [_pct(N.get(f"{k}_floor_{r}")) for r in RULES] +
+                        [_pct(N.get(f"{k}_ceil_{r}")) for r in RULES])
+    if rows:
+        parts.append(longtable(
+            r"\textbf{Table S31.} Constructed experiments of the 26 "
+            r"neurodevelopmental datasets by units per group (each dataset's "
+            r"largest, or fixed at two to six where it fits) and selection "
+            r"threshold. Datasets; datasets with at least 30 selected genes in "
+            r"most splits; median genes selected; median separation (AUC) and "
+            r"datasets reaching 0.80 among those with 30 genes; floors (F1 to "
+            r"F4) and ceilings (C1 to C4), in \%, of the four criteria in the "
+            r"order moved toward healthy, half recovered, no longer "
+            r"significant, significant reversal. Six splits per dataset (three "
+            r"for the replication datasets) rather than the fifteen of the "
+            r"main analysis, so values at a dataset's largest size differ "
+            r"slightly from those of Table S8.",
+            ["Units", "Threshold", "Datasets", "With 30", "Genes", "AUC",
+             "$\\ge$0.80", "F1", "F2", "F3", "F4", "C1", "C2", "C3", "C4"],
+            "llrrrrrrrrrrrrr", rows, "tab:S31", size=r"\scriptsize"))
+    # S32 the empirical-Bayes share against the calibrated position
+    f = TABDIR / "v3_eb_precision.csv"
+    if f.exists():
+        t = pd.read_csv(f)
+        rows = [[f"{r.lo:g}--{r.hi:g}", f"{int(r.n)}", f"{r.sd_pos:.2f}",
+                 f"{r.sd_ebk:.2f}", f"{r.mae_pos:.2f}", f"{r.mae_ebk:.2f}"]
+                for r in t.itertuples()]
+        cov = (f" Leaving one dataset out, 95\\% intervals covered the truth "
+               f"in {_pct(N.get('ebval_err_ebk_coverage95'))}\\% of experiments "
+               f"for the empirical-Bayes share (median width "
+               f"{fmt(N.get('ebval_err_ebk_width95_median'), 2)}) and "
+               f"{_pct(N.get('ebval_err_pos_coverage95'))}\\% for the position "
+               f"(median width {fmt(N.get('ebval_err_pos_width95_median'), 2)}).")
+        parts.append(longtable(
+            r"\textbf{Table S32.} Error of the calibrated position and of the "
+            r"empirical-Bayes share in experiments with a known fraction of "
+            r"genes rescued (0 to 1), by band between floor and ceiling: "
+            r"number of experiments, standard deviation and mean absolute "
+            r"value of the error." + cov,
+            ["Band", "Experiments", "SD, position", "SD, EB",
+             "MAE, position", "MAE, EB"], "lrrrrr", rows, "tab:S32",
+            size=r"\small"))
+    # S33 the planning table
+    f = TABDIR / "v3_design_table.csv"
+    if f.exists():
+        t = pd.read_csv(f)
+        t = t[t["category"] == "all"]
+        rows = [[f"{int(r.n)}", _pct(r.prevalence), _pct(r.p05_rescued),
+                 _pct(r.fdr_rescued), f"{int(r.fdr_lists)}",
+                 _pct(r.eb_rescued), f"{int(r.eb_lists)}",
+                 fmt(float(r.eb_list_n), 0)] for r in t.itertuples()]
+        parts.append(longtable(
+            r"\textbf{Table S33.} Refractory lists in experiments simulated "
+            r"from the 26 neurodevelopmental effect distributions, with a known "
+            r"share of truly refractory genes: the share of each list that was "
+            r"in truth rescued (\%, median over signatures) for the list a "
+            r"study would report (rescue fraction below 0.5 among disease "
+            r"genes at $p<0.05$, or at FDR $<0.05$) and for the "
+            r"empirical-Bayes list with an expected false discovery "
+            r"proportion of 10\%; signatures giving a list of at least ten "
+            r"genes, and the median size of the empirical-Bayes list.",
+            ["Units", "Refractory (\\%)", "$p<0.05$ list", "FDR list",
+             "Signatures", "EB list", "Signatures", "EB list size"],
+            "rrrrrrrr", rows, "tab:S33", size=r"\small"))
+    # S34 autism risk genes and constrained genes
+    f = TABDIR / "gene_sets.csv"
+    if f.exists():
+        t = pd.read_csv(f).sort_values(["category", "gse"])
+        rows = [[esc(r.gse), esc(r.category), _pct(r.all_p_big, 1),
+                 _pct(r.sfari1_p_big, 1), _pct(r.sfari_any_p_big, 1),
+                 _pct(r.constrained_p_big, 1),
+                 f"{r.sfari_any_resid_sd_diff:+.3f}",
+                 f"{r.constrained_resid_sd_diff:+.3f}"]
+                for r in t.itertuples()]
+        parts.append(longtable(
+            r"\textbf{Table S34.} Genes with a disease effect of at least one "
+            r"residual standard deviation (posterior mean probability, \%) "
+            r"among all genes, SFARI genes of score 1 and of any score, and "
+            r"genes under strong constraint (LOEUF $<0.35$); and the "
+            r"difference in residual standard deviation ($\log_2$ scale) "
+            r"between SFARI or constrained genes and genes of the same "
+            r"expression decile.",
+            ["Dataset", "Category", "All", "SFARI 1", "SFARI", "Constrained",
+             "SD, SFARI", "SD, constrained"], "llrrrrrr", rows, "tab:S34",
+            size=r"\small"))
+    # S35 the largest idiopathic autism cohorts
+    f = TABDIR / "asd_large.csv"
+    if f.exists():
+        t = pd.read_csv(f)
+        med = t.groupby(["gse", "m"]).median(numeric_only=True).reset_index()
+        rows = []
+        for r in med.itertuples():
+            pe = getattr(r, "p05_psychencode", np.nan)
+            rows.append([esc(r.gse), f"{int(r.m)}", fmt(r.p05_n, 0),
+                         fmt(r.fdr05_n, 0), _pct(r.p05_same_sign),
+                         _pct(r.p05_replicated), _pct(pe),
+                         fmt(r.p05_auc, 2), fmt(r.pred_auc_p05, 2),
+                         _pct(r.p05_floor_direction), _pct(r.p05_floor_venn)])
+        parts.append(longtable(
+            r"\textbf{Table S35.} Constructed experiments in the two largest "
+            r"open idiopathic autism datasets (GSE102741, prefrontal cortex, 39 "
+            r"controls and 13 autism; GSE211154, Purkinje neurons, 19 and 20), "
+            r"median over ten splits per size: genes at $p<0.05$ and at FDR "
+            r"$<0.05$; share of the $p<0.05$ genes whose effect in all "
+            r"remaining samples points the same way (50\% by chance) and that "
+            r"reaches $p<0.05$ there; share among the genes PsychENCODE called "
+            r"changed in autism cortex in the same direction (7\% of all genes "
+            r"are such genes); separation observed and predicted from the "
+            r"reference groups; and two floors (\%).",
+            ["Dataset", "Units", "$p<0.05$", "FDR", "Same sign", "Replicated",
+             "PsychENCODE", "AUC", "Predicted", "Floor, moved",
+             "Floor, n.s."], "lrrrrrrrrrr", rows, "tab:S35",
+            size=r"\scriptsize"))
+    # S36 empirical-Bayes readings of real treated groups
+    f = TABDIR / "v3_eb_readings.csv"
+    if f.exists():
+        t = pd.read_csv(f)
+        kind_lab = {"positive": "complete", "negative": "none",
+                    "treatment": "treatment"}
+        rows = []
+        for r in t.itertuples():
+            lo, hi = getattr(r, "eb_lo95", np.nan), getattr(r, "eb_hi95",
+                                                              np.nan)
+            iv = (f"{max(lo, -9.99):.2f} to {min(hi, 9.99):.2f}"
+                  if np.isfinite(lo) else "--")
+            rows.append([esc(r.key), kind_lab.get(r.kind, esc(r.kind)),
+                         f"{int(r.n_H)}/{int(r.n_D)}/{int(r.n_T)}",
+                         f"{r.pi_ebk:.2f}", iv, f"{r.tau_ebk:.1f}",
+                         f"{int(r.ebk_list_n)}", fmt(r.position, 2),
+                         fmt(r.band, 2)])
+        parts.append(longtable(
+            r"\textbf{Table S36.} The empirical-Bayes reading of every real "
+            r"control (truth: complete or no rescue) and treatment experiment: "
+            r"units per group (healthy/disease/treated); estimated share of "
+            r"genes rescued, with extra treated-group variance profiled, and "
+            r"its 95\% interval from validation experiments of the same band; "
+            r"the extra variance of the treated group (in units of the "
+            r"variance of its mean; large values mean the treated group "
+            r"differs from both reference groups for reasons other than "
+            r"rescue); the size of the refractory list at an expected false "
+            r"discovery proportion of 10\%; and, for comparison, the "
+            r"calibrated position and its band.",
+            ["Experiment", "Truth", "Units", "Share", "95\\% interval",
+             "Extra variance", "Refractory list", "Position", "Band"],
+            "llrrrrrrr", rows, "tab:S36", size=r"\scriptsize"))
+    return parts
+
+
 # ------------------------------------------------------------------ S2
 def synthetic_check():
     """The null construction on data with known effects (as test_sham2)."""
@@ -181,9 +451,9 @@ def synthetic_check():
     return pd.DataFrame(rows)
 
 
-MA_TITLE = (r"Transcriptomic rescue experiments in autism and related "
-            r"neurodevelopmental conditions cannot yet identify which genes "
-            r"resist treatment: a known-truth reanalysis of public datasets")
+MA_TITLE = (r"How many genes can a transcriptomic rescue experiment resolve? "
+            r"Experiments with known outcomes in autism and related "
+            r"neurodevelopmental conditions")
 NARGAB_TITLE = (r"Transcriptomic rescue experiments in neurodevelopmental "
                 r"disorders cannot yet identify which genes resist therapy")
 
@@ -211,7 +481,8 @@ Every table is generated from the analysis output by
 underlying files, and a record of every number quoted in the main text with
 its source table, are in the software repository.
 \vspace{3mm}
-""".replace("HEADING", "Additional file 1: Supplementary tables" if ma
+""".replace("HEADING", "Additional file 1: Supplementary tables and "
+            "figures" if ma
             else "Supplementary Data").replace(
                 "TITLE", MA_TITLE if ma else NARGAB_TITLE)]
 
@@ -275,10 +546,14 @@ its source table, are in the software repository.
         r"\textbf{Table S3.} Main results with all datasets and without the "
         f"{N['structured_flagged']} datasets "
         r"in which random halves of the same arm differed at $p<0.05$ for "
-        r"more than 10\% of genes, indicating structure within an arm. The "
-        r"four datasets with inverted separation over FDR-passing genes ("
-        + ", ".join(N["gated_inverted_series"]) +
-        r") are all among the excluded.",
+        r"more than 10\% of genes, indicating structure within an arm. "
+        + (("Datasets with inverted separation over FDR-passing genes ("
+            + ", ".join(N["gated_inverted_series"]) + ") are "
+            + ("all among the excluded." if N["gated_inverted_structured"]
+               else "not all among the excluded."))
+           if N["gated_inverted_series"] else
+           r"No dataset whose FDR-passing genes were reported (at least 30 "
+           r"in most splits) showed inverted separation."),
         ["Quantity", "All datasets", "Excluding structured"], "lrr", rows,
         "tab:S3", size=r"\small"))
 
@@ -542,9 +817,11 @@ its source table, are in the software repository.
              "Width, 95\\%"], "lrrrrrr", rows, "tab:S15", size=r"\small"))
 
         # S16 the real-data control experiments
+        from analyse_v3 import EXCLUDED_CONTROLS
         rc = pd.read_csv(TABDIR / "real_controls.csv")
         rows = [[esc(r.description), esc(r.series),
-                 "complete" if r.kind == "positive" else "none",
+                 ("excluded" if r.key in EXCLUDED_CONTROLS else
+                  "complete" if r.kind == "positive" else "none"),
                  f"{int(r.n_H)}/{int(r.n_D)}/{int(r.n_T)}",
                  f"{int(r.n_p05)}",
                  fmt(r.band, 2),
@@ -553,8 +830,11 @@ its source table, are in the software repository.
                  f"{fmt(max(r.lo95, 0.0), 2)}, {fmt(min(r.hi95, 1.0), 2)}"]
                 for r in rc.itertuples()]
         parts.append(longtable(
-            r"\textbf{Table S16.} The 40 control experiments whose treated "
-            r"group is a real, separately handled group of known status. "
+            r"\textbf{Table S16.} The 39 control experiments whose treated "
+            r"group is a real, separately handled group of known status, and "
+            r"one excluded (wild-type neurons given topotecan, which inhibits "
+            r"the product of that series' disease gene and so reproduces part "
+            r"of the condition; Additional file~2, Section~S8). "
             r"Truth: whether every disease gene is corrected (complete) or "
             r"none is (none). Reference groups, analysis and intervals are "
             r"those of the treatment experiments; the interval is truncated "
@@ -564,10 +844,235 @@ its source table, are in the software repository.
              "Disease genes", "Band", "Position", "95\\% interval"],
             "p{5.0cm}llrrrrl", rows, "tab:S16", size=r"\small"))
 
-        # narrative moved out of the main text, kept with its tables
-        supp_text = ROOT / "paper" / "molecular_autism" / "ma_supp_text.tex"
-        if supp_text.exists():
-            parts.append(supp_text.read_text(encoding="utf-8"))
+        # S17, S18: the cohort tables (generated by make_tables_v3.py --ma)
+        ct = ROOT / "paper" / "molecular_autism" / "supp_table_cohort.tex"
+        if ct.exists():
+            parts.append(r"\clearpage")
+            parts.append(ct.read_text(encoding="utf-8"))
+
+        # S19 the hand check of the survey coding
+        sc = pd.read_csv(TABDIR / "survey_code_check.csv")
+
+        def yn(v):
+            return "--" if pd.isna(v) else ("yes" if bool(v) else "no")
+        rows = [[esc(r.pmcid), yn(r.selection_ok), yn(r.fc_ok),
+                 esc(r.criterion_manual),
+                 esc("" if pd.isna(r.note) else str(r.note)[:90])]
+                for r in sc.itertuples()]
+        parts.append(longtable(
+            r"\textbf{Table S19.} Forty-five surveyed papers whose "
+            r"automatically coded selection rule and rescue criterion were "
+            r"checked by hand against the full text (Additional file 2, "
+            r"Section S6). Threshold and fold change: whether the coded "
+            r"selection threshold and fold-change cut-off were correct (--, "
+            r"not checked). Criterion: the criterion read by hand. This check "
+            r"of the coding is distinct from the check of detection "
+            r"precision in Table S7.",
+            ["PMCID", "Threshold", "Fold change", "Criterion", "Note"],
+            "lllp{4.2cm}p{11cm}", rows, "tab:S19", size=r"\small"))
+
+        # S20 dataset reconciliation
+        fl = pd.read_csv(TABDIR / "v3_dataset_flow.csv")
+        rows = [[esc(r.stage), f"{int(r.datasets)}", esc(r.note)]
+                for r in fl.itertuples()]
+        parts.append(longtable(
+            r"\textbf{Table S20.} How every count of datasets in the paper "
+            r"follows from one curated set of 160 human series. The "
+            r"treatment experiments, the mouse constructed experiments and "
+            r"the real-data controls are separate collections, counted "
+            r"separately.",
+            ["Analysis", "Datasets", "Note"], "lrp{14cm}", rows, "tab:S20",
+            size=r"\small"))
+
+        # S21 trained classifiers, by dataset
+        ml = pd.read_csv(TABDIR / "ml_calls_by_dataset.csv")
+        nd_ids = set(cur.loc[cur["decision"] == "include", "gse"])
+        rows = [[esc(r.gse),
+                 "neurodevelopmental" if r.gse in nd_ids else "replication",
+                 fmt(r.rho), fmt(r.logistic), fmt(getattr(r, "_4")),
+                 fmt(getattr(r, "_5"))]
+                for r in ml.sort_values("gse").itertuples()]
+        parts.append(longtable(
+            r"\textbf{Table S21.} Trained classifiers against the rescue "
+            r"fraction, by dataset: area under the curve separating the same "
+            r"disease genes ($p<0.05$) between the complete-rescue and "
+            r"no-rescue experiments, each model scored on datasets it was "
+            r"not trained on (grouped ten-fold cross-validation over "
+            r"datasets). With labels shuffled within each dataset the "
+            r"pipeline scored a median of " +
+            f"{N['mlcalls_permuted_median']:.3f}.",
+            ["Series", "Set", "Rescue fraction", "Logistic",
+             "Boosted trees", "Neural network"], "llrrrr", rows, "tab:S21",
+            size=r"\small"))
+
+        # S22 DESeq2 against the moderated t test, constructed experiments
+        dsr = []
+        for tag, lab in (("human", "human"), ("mouse", "mouse")):
+            f = TABDIR / f"v3_deseq2_{tag}.csv"
+            if f.exists():
+                dsr.append(pd.read_csv(f).assign(species=lab))
+        if dsr:
+            ds = pd.concat(dsr, ignore_index=True)
+
+            def pair(r, a, b, d=2, pct=False):
+                x, y = getattr(r, a), getattr(r, b)
+                if pct:
+                    x, y = 100 * x, 100 * y
+                f_ = (lambda v: "--" if pd.isna(v) else f"{v:.{d}f}")
+                return f"{f_(x)} / {f_(y)}"
+            rows = [[STUDY_NAME.get(r.dataset, esc(r.dataset)), r.species,
+                     f"{int(round(r.m))}",
+                     pair(r, "t_n_fdr05", "deseq2_n_fdr05", 0),
+                     pair(r, "t_auc_p05", "deseq2_auc_p05"),
+                     pair(r, "t_auc_fdr05", "deseq2_auc_fdr05"),
+                     pair(r, "t_p05_direction_n", "deseq2_p05_direction_n"),
+                     pair(r, "t_p05_venn_n", "deseq2_p05_venn_n"),
+                     pair(r, "t_null_dd_p05", "deseq2_null_dd_p05", 1, True)]
+                    for r in ds.itertuples()]
+            parts.append(longtable(
+                r"\textbf{Table S22.} The constructed experiments scored by "
+                r"the moderated $t$ test and by DESeq2 on the same splits and "
+                r"genes (three splits per dataset; moderated $t$ / DESeq2). "
+                r"FDR genes: genes passing FDR $<0.05$ in the disease "
+                r"contrast. AUC: separation of the rescue fraction between the "
+                r"complete-rescue and no-rescue experiments among disease "
+                r"genes at $p<0.05$ or FDR $<0.05$ (--, fewer than 30 genes). "
+                r"Floors: share of disease genes at $p<0.05$ called moved "
+                r"toward healthy or no longer significant when the treated "
+                r"group is untreated. Null: percentage of all genes at "
+                r"$p<0.05$ when two halves of the disease group are compared, "
+                r"where 5\% is expected.",
+                ["Dataset", "Species", "$m$", "FDR genes", "AUC, $p<0.05$",
+                 "AUC, FDR", "Floor, moved", "Floor, n.s.", "Null, \\%"],
+                "p{4.4cm}lrlllllr", rows, "tab:S22", size=r"\footnotesize"))
+
+        # S23 DESeq2 in the treatment experiments
+        f = TABDIR / "v3_deseq2_cohort.csv"
+        if f.exists():
+            dc = pd.read_csv(f)
+            rows = []
+            for r in dc.itertuples():
+                row = [STUDY_NAME.get(r.study, esc(r.study)),
+                       f"{100 * r.t_frac_fdr:.1f} / "
+                       f"{100 * r.deseq2_frac_fdr:.1f}"]
+                for rule in ("direction", "ratio", "venn", "reversal"):
+                    a = getattr(r, f"t_p05_{rule}")
+                    b = getattr(r, f"deseq2_p05_{rule}")
+                    row.append("--" if pd.isna(a) or pd.isna(b) else
+                               f"{a:.2f} / {b:.2f}")
+                rows.append(row)
+            parts.append(longtable(
+                r"\textbf{Table S23.} The treatment experiments that deposited "
+                r"raw counts, analysed by the moderated $t$ test and by DESeq2 "
+                r"(moderated $t$ / DESeq2). FDR genes: percentage of genes "
+                r"passing FDR $<0.05$ between the untreated and healthy groups. "
+                r"Shares: disease genes ($p<0.05$) called rescued by the real "
+                r"treatment under each criterion.",
+                ["Experiment", "FDR genes, \\%", "Moved toward",
+                 "Half recovered", "No longer sig.", "Sig. reversal"],
+                "p{6.4cm}lllll", rows, "tab:S23", size=r"\small"))
+
+        # S24 the cohort read with an FDR rule
+        f = TABDIR / "v3_cohort_fdr_rule.csv"
+        if f.exists():
+            fr = pd.read_csv(f)
+            fr = fr[fr["n_fdr05"] >= 30]
+            rows = [[STUDY_NAME.get(r.study, esc(r.study)),
+                     fmt(int(r.n_fdr05)),
+                     f"{r.floor_p05:.2f}, {r.ceiling_p05:.2f}",
+                     f"{r.floor_fdr05:.2f}, {r.ceiling_fdr05:.2f}",
+                     fmt(r.position_p05, 2), fmt(r.position_fdr05, 2)]
+                    for r in fr.itertuples()]
+            parts.append(longtable(
+                r"\textbf{Table S24.} Treatment experiments in which at least "
+                r"30 genes passed FDR $<0.05$, read with disease genes "
+                r"selected at $p<0.05$ (as in the main text) and at FDR "
+                r"$<0.05$. Floor and ceiling averaged over the four criteria; "
+                r"position likewise. The validation intervals were built at "
+                r"$p<0.05$, so only positions are given for the FDR rule.",
+                ["Experiment", "FDR genes", "Floor, ceiling ($p<0.05$)",
+                 "Floor, ceiling (FDR)", "Position ($p<0.05$)",
+                 "Position (FDR)"], "p{6.4cm}rllrr", rows, "tab:S24",
+                size=r"\small"))
+
+        # S25 the constructed experiments in mouse brain
+        mn = pd.read_csv(TABDIR / "mouse_nulls.csv")
+        rows = [[STUDY_NAME.get(r.study, esc(r.study)), esc(r.series),
+                 f"{int(r.m)}", fmt(r.auc_p05), fmt(r.pred_auc_p05),
+                 f"{100 * r.p05_direction_n:.0f}",
+                 f"{100 * r.p05_ratio_n:.0f}",
+                 f"{100 * r.p05_venn_n:.0f}",
+                 f"{100 * r.p05_reversal_n:.0f}"]
+                for r in mn.itertuples()]
+        parts.append(longtable(
+            r"\textbf{Table S25.} Constructed experiments inside the mouse "
+            r"treatment series (healthy and untreated groups split in half, "
+            r"15 splits). AUC among disease genes at $p<0.05$, observed and "
+            r"predicted from the healthy and disease groups alone; floors (\%) "
+            r"of the four criteria.",
+            ["Series", "GEO", "$m$", "AUC", "AUC, predicted",
+             "Floor, moved", "Floor, half", "Floor, n.s.", "Floor, rev."],
+            "p{5.8cm}lrrrrrrr", rows, "tab:S25", size=r"\small"))
+
+        # S26 the published studies re-read against their own floors
+        t1 = pd.read_csv(TABDIR / "table1_rereads.csv")
+        rows = [[esc(r.arm), f"{int(r.n_p05)}",
+                 fmt(r.obs_p05_direction, 2), fmt(r.obs_p05_ratio, 2),
+                 fmt(r.obs_p05_venn, 2), fmt(r.obs_p05_reversal, 2),
+                 fmt(r.emp_pos_p05_mean, 2)]
+                for r in t1.itertuples()]
+        parts.append(longtable(
+            r"\textbf{Table S26.} \textit{MECP2} duplication syndrome neurons "
+            r"(antisense oligonucleotide study, Zenodo 11637510) re-read "
+            r"against the floor and ceiling measured by its own untreated "
+            r"patient and control lines, all against the scramble-treated "
+            r"lines. Shares of disease genes ($p<0.05$) called rescued by each "
+            r"criterion; position averaged over the criteria (0, the patient "
+            r"lines without oligonucleotide; 1, the control lines without "
+            r"oligonucleotide). The \textit{Syngap1} and \textit{MECP2} T158M "
+            r"studies are in Tables S17 and S18; the \textit{Nexmif} design is "
+            r"in Additional file 2, Section S5.",
+            ["Arm", "Disease genes", "Moved toward", "Half recovered",
+             "No longer sig.", "Sig. reversal", "Position"],
+            "p{5cm}rrrrrr", rows, "tab:S26", size=r"\small"))
+
+        # S27 refractory lists: correction, power
+        rp = pd.read_csv(TABDIR / "refractory_pairs.csv")
+        rows = [[esc(r.pair), "same" if r.same_treatment else "different",
+                 f"{int(r.shared_disease_genes)}",
+                 f"{int(r.refractory_a)}/{int(r.refractory_b)}",
+                 f"{r.jaccard:.2f} ({r.null_mean:.2f})", f"{r.z:.2f}",
+                 f"{r.p:.3f}", f"{r.p_holm:.3f}",
+                 f"{r.min_detectable_core:.2f}"]
+                for r in rp.itertuples()]
+        parts.append(longtable(
+            r"\textbf{Table S27.} Refractory-list overlap in the six pairs of "
+            r"autism-model experiments: Jaccard overlap with the overlap "
+            r"expected from effect size in parentheses, its standardised "
+            r"excess ($z$), the permutation $p$ value and its Holm adjustment "
+            r"over the six pairs, and the smallest shared refractory core "
+            r"(as a fraction of the smaller list) detectable with 80\% power.",
+            ["Pair", "Treatment", "Shared genes", "Refractory", "Jaccard",
+             "$z$", "$p$", "Holm $p$", "Detectable core"],
+            "p{6cm}lrrlrrrr", rows, "tab:S27", size=r"\small"))
+
+        # S28 how much of a refractory list is in truth rescued
+        fd = pd.read_csv(TABDIR / "v3_refractory_fdp.csv")
+        rows = [[GATE_NAME.get(r.gate, esc(r.gate)), f"{int(r.n)}",
+                 f"{r.prevalence:.1f}", f"{r.fdp:.2f}",
+                 f"{r.sensitivity:.2f}"] for r in fd.itertuples()]
+        parts.append(longtable(
+            r"\textbf{Table S28.} Simulated refractory lists (rescue fraction "
+            r"below 0.5) when a known fraction of disease genes is truly "
+            r"refractory and the rest completely rescued, from the 26 "
+            r"neurodevelopmental effect distributions: false-discovery "
+            r"proportion (share of the list in truth rescued) and "
+            r"sensitivity, by selection rule and units per group.",
+            ["Selection", "Units per group", "Refractory fraction",
+             "False-discovery proportion", "Sensitivity"], "lrrrr", rows,
+            "tab:S28", size=r"\small"))
+
+        parts.extend(revision_tables(N))
 
         # supplementary figures
         for k, cap in FIGS_S.items():
@@ -620,28 +1125,60 @@ its source table, are in the software repository.
             "S15 interval coverage": pd.read_csv(
                 TABDIR / "v3_interval_coverage.csv"),
             "S16 real controls": pd.read_csv(TABDIR / "real_controls.csv"),
-            "S23 trained models": pd.read_csv(
+            "S17-S18 cohort": pd.read_csv(TABDIR / "cohort_predicted.csv"),
+            "S19 survey coding check": sc,
+            "S20 dataset flow": pd.read_csv(TABDIR / "v3_dataset_flow.csv"),
+            "S21 trained classifiers": pd.read_csv(
                 TABDIR / "ml_calls_by_dataset.csv"),
-            "S24 learned intervals": pd.read_csv(TABDIR / "ml_intervals.csv"),
-            "S25 posterior": pd.read_csv(
-                TABDIR / "posterior_validation.csv"),
-            "S26 count model": pd.read_csv(TABDIR / "stress_counts.csv"),
-            "S27 donor clustering": pd.read_csv(TABDIR / "stress_donor.csv"),
-            "S28 mouse nulls": pd.read_csv(TABDIR / "mouse_nulls.csv"),
-            "S29 dataset flow": pd.read_csv(TABDIR / "v3_dataset_flow.csv"),
-            "S17 control separation": pd.read_csv(
-                TABDIR / "real_controls_auc.csv"),
-            "S18 survey coding": pd.read_csv(TABDIR / "survey_coding.csv"),
-            "S19 refractory pairs": pd.read_csv(
-                TABDIR / "refractory_pairs.csv"),
-            "S20 refractory FDP": pd.read_csv(
-                TABDIR / "v3_refractory_fdp.csv"),
-            "S21 cohort readings": pd.read_csv(
-                TABDIR / "v3_cohort_robustness.csv"),
-            "S22 published re-reads": pd.read_csv(
+            "S25 mouse constructed": pd.read_csv(TABDIR / "mouse_nulls.csv"),
+            "S26 published re-reads": pd.read_csv(
                 TABDIR / "table1_rereads.csv"),
+            "S27 refractory pairs": pd.read_csv(
+                TABDIR / "refractory_pairs.csv"),
+            "S28 refractory FDP": pd.read_csv(
+                TABDIR / "v3_refractory_fdp.csv"),
+            **{name: pd.read_csv(TABDIR / fn) for name, fn in (
+                ("S29 within-group check", "v3_null_calibration.csv"),
+                ("S30 count models", "v3_count_checks.csv"),
+                ("S31 thresholds and sizes", "v3_thresholds.csv"),
+                ("S32 EB precision", "v3_eb_precision.csv"),
+                ("S33 planning table", "v3_design_table.csv"),
+                ("S34 autism genes", "gene_sets.csv"),
+                ("S35 largest ASD cohorts", "asd_large.csv"),
+                ("S36 EB readings", "v3_eb_readings.csv"))
+               if (TABDIR / fn).exists()},
+            # per-experiment records behind the tables and Additional file 2
+            "Data cohort readings": pd.read_csv(
+                TABDIR / "v3_cohort_robustness.csv"),
+            "Data control separation": pd.read_csv(
+                TABDIR / "real_controls_auc.csv"),
+            "Data survey coding": pd.read_csv(TABDIR / "survey_coding.csv"),
+            "Data classifiers by split": pd.read_csv(
+                TABDIR / "ml_calls.csv"),
+            "Data learned intervals": pd.read_csv(
+                TABDIR / "ml_intervals.csv"),
+            "Data posterior": pd.read_csv(
+                TABDIR / "posterior_validation.csv"),
+            "Data own NB model": pd.read_csv(TABDIR / "stress_counts.csv"),
+            "Data donor clustering": pd.read_csv(
+                TABDIR / "stress_donor.csv"),
         }
-        xl = ROOT / "paper" / "molecular_autism" / "additional_file_2.xlsx"
+        for name, fname in (("S22 DESeq2 constructed", None),
+                            ("S23 DESeq2 cohort", "v3_deseq2_cohort.csv"),
+                            ("S24 cohort FDR rule",
+                             "v3_cohort_fdr_rule.csv"),
+                            ("Data DESeq2 human splits", "deseq2_human.csv"),
+                            ("Data DESeq2 mouse splits", "deseq2_mouse.csv")):
+            if fname is None:
+                fs = [TABDIR / f"v3_deseq2_{t}.csv" for t in ("human",
+                                                              "mouse")]
+                if any(f_.exists() for f_ in fs):
+                    sheets[name] = pd.concat(
+                        [pd.read_csv(f_).assign(species=t) for f_, t in
+                         zip(fs, ("human", "mouse")) if f_.exists()])
+            elif (TABDIR / fname).exists():
+                sheets[name] = pd.read_csv(TABDIR / fname)
+        xl = ROOT / "paper" / "molecular_autism" / "additional_file_3.xlsx"
         with pd.ExcelWriter(xl) as w:
             for name, df in sheets.items():
                 df.to_excel(w, sheet_name=name[:31], index=False)

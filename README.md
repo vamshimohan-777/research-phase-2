@@ -1,13 +1,20 @@
 # Gene-level rescue in autism and related neurodevelopmental conditions
 
-Code for *Transcriptomic rescue experiments in autism and related
-neurodevelopmental conditions rarely identify which genes resist
-treatment: a known-truth reanalysis of public datasets* (Puppala, Kasi,
-Tanuku, Kota, Annabathula; research article prepared for Molecular Autism).
+Code for *How many genes can a transcriptomic rescue experiment resolve?
+Experiments with known outcomes in autism and related neurodevelopmental
+conditions* (Puppala, Kasi, Tanuku, Kota, Annabathula; research article
+prepared for Molecular Autism).
 
 Licensed under the [MIT License](LICENSE). Everything runs on one machine with
-Python and numpy / scipy / pandas / matplotlib / openpyxl. No R, no GPU, no
-compiled dependency. All inputs are public and downloaded by the scripts.
+Python (numpy / scipy / pandas / scikit-learn / statsmodels / PyDESeq2 /
+matplotlib / openpyxl; exact versions in `requirements-lock.txt`) and, for the
+count-model checks only, R with DESeq2, edgeR, limma and ashr
+(`src/r_versions.txt`). All inputs are public and downloaded by the scripts.
+
+**Quick start:** `notebooks/quick_headlines.ipynb` (or
+`python src/quick_headlines.py`) reproduces the headline numbers for the 26
+neurodevelopmental datasets in a few minutes; `tool/planner.html` is a static
+page that predicts what a planned experiment can resolve.
 
 ## The findings
 
@@ -15,60 +22,55 @@ Rescue experiments sequence healthy, untreated and treated tissue and report
 which disease genes a treatment returned toward normal. We built rescue
 experiments whose answer is known, from real data: the treated group is drawn
 from held-out healthy samples (complete rescue) or held-out untreated disease
-samples (no rescue), with the same reference groups.
+samples (no rescue), with the same reference groups, so every gene is
+labelled.
 
-* Among the disease genes studies classify (p < 0.05), gene-level calls
-  separate complete from absent rescue with a median AUC of 0.72 in 26
-  neurodevelopmental datasets, but 0.57 in idiopathic autism. Against a
-  pre-specified threshold of 0.80, calls are reliable in 8 of 26 datasets and
-  16 of 33 treatment experiments, and in no idiopathic autism dataset.
-* Depending on the criterion, an untreated group would be credited with
-  rescuing 16-75% of disease genes (the floor); in idiopathic autism almost as
-  many as a completely effective treatment (the ceiling).
-* Floors, ceilings and resolution are predictable from the healthy and
-  disease groups alone (r = 0.94 for resolution on samples not used for the
-  prediction).
-* The criterion and the design together account for 60% (95% CI 52-77%) of
-  the variation in the shares the 33 treatment experiments report, before
-  anything about the treatment is known.
-* 40 control experiments with real, separately handled treated groups of
-  known status: the reading finds complete rescue in 15 of 18 informative
-  controls, and reports rescue that is not there only where the treated group
-  is a separate clone. Gene by gene, separation falls about 0.3 of AUC short
-  of what the design predicts whenever the treated group comes from a
-  separate cohort, batch or clone.
-* 33 treatment experiments in autism models (24 GEO series; 26 in mice, 7 in
-  human cells): in 22 of the 26 mouse experiments fewer than 1% of genes
-  passed FDR < 0.05. Against their own floors at 95% intervals, reported
-  shares excluded no rescue in 9 experiments, fell short of complete rescue in
-  5, were compatible with anything in 9, and carried too little information to
-  place in 10. Five of the 9 are confounded by processing or single clonal
-  lines; 4 from 2 series survive both.
-* Of five published studies whose criteria the paper uses as examples, three
-  deposited enough data to be placed against their own floors, and all three
-  were compatible with no rescue.
-* Trained models do not call rescue better than the published statistic. On
-  1.2M labelled genes from 193 datasets, scored by grouped cross-validation,
-  a gradient-boosted ensemble raised the median AUC from 0.775 to 0.782 and a
-  neural network lowered it to 0.759; with labels shuffled the same pipeline
-  scores 0.501. The limit is the design, not the estimator.
-* Two attempts to improve the empirical intervals failed, informatively: a
-  conformalised quantile model was valid but a quarter wider, and a
-  simulation-based posterior covered the truth in 29% of validation
-  experiments (73% after adding the measured prediction error), because the
-  effect distribution is estimated from the same few units.
-* Stress tests: a negative-binomial count model moves the two most-used
-  floors by <0.02; donor clustering (ICC 0 to 0.8) raises the
-  no-longer-significant floor from 48% to 53%, lowers separation from 0.81 to
-  0.64, and nearly triples the FDR gene count.
-* Refractory gene lists overlapped beyond what effect size predicts only when
-  the same treatment was repeated, and after correcting across the six pairs
-  only CDKL5 base editing in two batches of the same lines survives
-  (p < 0.001). Where a tenth of genes are truly refractory, four in five genes
-  on such a list are in truth rescued at three units per group.
-* Series that deposited only normalised values: converting raw counts to
-  counts per million changed calibrated positions little (r = 0.97, median
-  absolute difference 0.016 over 26 experiments).
+* **The construction holds.** Two halves of one group, compared with the test
+  a study would use, give a gene at FDR < 0.05 in 10.7% of comparisons in the
+  26 neurodevelopmental datasets; chance-sized hits (1-9 genes) are 2.7%, and
+  the excess comes from 10 datasets with paired samples (line, batch,
+  individual), none of idiopathic autism. Median inflation factor 0.98. Every
+  result holds without the structured datasets. On the same splits in R,
+  DESeq2 reports such genes in 51% of human and 84% of mouse comparisons,
+  edgeR's quasi-likelihood test in 14% and 26%, voom in 9% and 30%,
+  limma-trend in 11% and 30%.
+* **Selection threshold and group size.** At FDR < 0.05 calls are almost
+  perfect (AUC 0.98) but only 5 of 26 datasets give 30 genes; at p < 0.05
+  (the most permissive rule in use) nearly all do, with median AUC 0.72,
+  reliable (>= 0.80) in 8, none idiopathic. More units help genetic models
+  (0.64 at two units, 0.79 at four, within the same datasets) but not
+  idiopathic autism (0.45-0.61 up to six).
+* **Why.** At three units per group, genes with true effects >= 1.75 residual
+  SD are classified almost perfectly (AUC 0.99), genes selected by chance not
+  at all (0.52); a weak signature fills the list with the latter. In
+  idiopathic autism at most 0.15% of genes have an effect of one SD; the two
+  largest open cohorts give no FDR gene at 2-9 units per group, and their
+  p < 0.05 genes rarely replicate (2-10%) and are not enriched for the
+  PsychENCODE autism genes. SFARI and constrained genes are no harder to
+  resolve than other genes of the same expression.
+* **Better statistics do not help.** Classifiers trained on about a million
+  labelled genes (159 datasets, grouped cross-validation) gain a median of
+  0.002-0.006 AUC; the likelihood ratio, the best any per-gene statistic can
+  do, matches the rescue fraction to within 0.005.
+* **Calibrated estimation helps, within limits.** An empirical-Bayes reading
+  (`ebrescue.py`) estimates the share of genes rescued from all genes and
+  gives refractory lists with a controlled error rate. In 2,720 experiments
+  built from real data with a known fraction rescued it errs less than the
+  calibrated position (mean absolute error 0.24 against 0.37), but its
+  validated 95% intervals are no narrower (median width 1.52 against 1.43).
+  In simulation, a study-style refractory list at three units per group is
+  79% genes that were in truth rescued when a tenth are refractory; the
+  empirical-Bayes list holds this at 6-8% but is short or empty. Pooled over
+  real-data experiments in which most genes were rescued, its lists are as
+  often wrong as the study's (45% against 42%), and it misreads controls whose
+  treated group is another clone or batch, which its estimate of extra
+  treated-group variance flags (8-20 times the variance of the group mean,
+  against at most 5 in the other 29 of 39 real controls).
+* **Treatment experiments.** 33 experiments in autism models (24 GEO series)
+  read against their own floors and ceilings and by the empirical-Bayes
+  share; gene restoration in Dravet and Rett mice gives the clearest
+  positive readings. Refractory lists overlap beyond effect size only when the
+  same treatment is repeated.
 
 ## Where each result comes from
 
@@ -76,7 +78,14 @@ samples (no rescue), with the same reference groups.
 |---|---|---|
 | NDD and general datasets | `build_ndd_corpus.py`, `ndd_curation.py`, `build_corpus.py` | `results/tables/ndd_corpus_curation.csv` |
 | Null experiments, separation, call rates, prediction | `run_corpus.py` (uses `sham2.py`, `calls.py`, `deconv.py`) | `corpus_results.csv`, `ndd_corpus_results.csv` |
-| Within-group structure check | `run_exchangeability.py` | `exchangeability.csv` |
+| Within-group check (tests, sex, structure, inflation) | `run_null_diagnosis.py` (uses `nullcheck.py`) | `null_diagnosis*.csv` |
+| Count models in R on the same splits | `export_count_splits.py`, `count_check.R`, `run_count_check.py` | `count_check_*.tsv` |
+| Treated-group variance | `run_variance_check.py` | `variance_check.csv` |
+| Thresholds (p, FDR, ashr lfsr) and group sizes 2-6 | `run_thresholds.py` | `thresholds_raw.csv` |
+| Empirical-Bayes reading: checks, validation, readings | `ebrescue.py`, `test_ebrescue.py`, `run_eb_validation.py`, `run_eb_readings.py` | `eb_validation_raw.csv`, `eb_readings.csv` |
+| Planning table (refractory lists, effect sizes) | `run_design_table.py` | `design_table.csv` |
+| Autism risk and constrained genes | `fetch_annotations.py`, `run_gene_sets.py` | `gene_sets*.csv*` |
+| The largest idiopathic autism cohorts | `run_asd_large.py` | `asd_large.csv` |
 | Separation among p<0.05 genes | `run_p05_auc.py` | `auc_p05.csv` |
 | Prediction on independent samples, across data sizes | `run_independent_prediction.py`, `run_transfer.py` | `independent_prediction.csv`, `transfer.csv` |
 | Design curves | `run_design_curve.py` | `design_curve*_raw.csv` |
@@ -85,19 +94,19 @@ samples (no rescue), with the same reference groups.
 | Treatment experiments | `run_cohort_predict.py`, `run_cohort_calls.py`, `run_cohort_pooled.py` | `cohort_*.csv` |
 | Replication of refractory lists | `run_replication.py` (SMA), `run_replication_asd.py` (autism models) | `replication.csv`, `replication_asd.csv` |
 | Counts against counts per million | `run_normalisation_check.py` | `normalisation_check.csv` |
-| Literature survey | `survey_mine.py`, `survey_geo.py` | `v3_survey.csv`, `survey_precision_check.csv` |
+| Literature survey | `survey_mine.py`, `survey_geo.py`, `survey_code.py` | `v3_survey.csv`, `survey_coding.csv` |
 | Controls with real treated groups | `run_real_controls.py` | `real_controls.csv`, `real_controls_auc.csv` |
-| Published studies re-read against their floors | `run_table1_rereads.py` | `table1_rereads.csv`, `table1_nexmif*.csv` |
+| Published studies set against their floors | `run_table1_rereads.py` | `table1_rereads.csv`, `table1_nexmif*.csv` |
 | Selection rules studies use | `run_selection_rules.py` | `selection_rules.csv` |
-| Coding of every surveyed paper | `survey_code.py` | `survey_coding.csv` |
 | Refractory lists: correction, power, false discovery | `run_refractory_tests.py` | `refractory_pairs.csv`, `refractory_fdp.csv` |
-| Constructed experiments in mouse brain; validation of the headline metric | `run_mouse_nulls.py` | `mouse_nulls.csv`, `p05_validation*.csv` |
+| Constructed experiments in mouse brain | `run_mouse_nulls.py` | `mouse_nulls.csv`, `p05_validation*.csv` |
 | Trained models for the gene-level call | `run_ml_calls.py` | `ml_calls*.csv` |
-| Learned and conformalised intervals | `run_ml_intervals.py` | `ml_intervals*.csv` |
-| Simulation-based posterior | `run_posterior.py` | `posterior_*.csv` |
+| Learned and conformalised intervals; simulation posterior | `run_ml_intervals.py`, `run_posterior.py` | `ml_intervals*.csv`, `posterior_*.csv` |
 | Count model and donor clustering | `run_stress.py` | `stress_*.csv` |
+| The analysis repeated with PyDESeq2 | `run_deseq2.py` | `deseq2_*.csv` |
 | Every quoted number | `analyse_v3.py` | `results/tables/v3_numbers.json` |
-| Molecular Autism figures, tables, supplement | `figures_ma.py`, `make_tables_v3.py --ma`, `make_supplementary_v3.py --ma`, `make_data_refs.py` | `paper/molecular_autism/` |
+| Molecular Autism figures, tables, supplement | `figures_ma.py`, `make_tables_v3.py --ma`, `make_supplementary_v3.py --ma`, `make_data_refs.py` | `paper/molecular_autism/` (Additional files 1-4) |
+| Quick reproduction; planning page | `quick_headlines.py`, `notebooks/quick_headlines.ipynb`; `make_planner.py` | printed; `tool/planner.html` |
 
 ## The tool
 
@@ -120,13 +129,14 @@ between its floor and ceiling. See `tool/README.md`.
 
 ```bash
 cd src
-PY=/path/to/python bash run_all_v3.sh
+PY=/path/to/python RSCRIPT=/path/to/Rscript bash run_all_v3.sh
 ```
 
 The script runs the validation suites, then every step above in order, then
 builds the manuscript (`paper/molecular_autism/assemble_ma.py` checks the
 journal's limits and that every citation and cross-reference resolves). Steps
-that download from GEO or Europe PMC cache what they fetch under `data/`.
+that download from GEO, NCBI Gene, SFARI Gene, gnomAD or Europe PMC cache what
+they fetch under `data/`.
 
 ## Notes on particular series
 
@@ -137,3 +147,5 @@ that download from GEO or Europe PMC cache what they fetch under `data/`.
 * In GSE271821 (BTBR, astragaloside IV) the untreated BTBR group has five- to
   tenfold fewer mitochondrial transcripts than every other group, so its
   apparent rescue cannot be separated from processing differences.
+* GSE260963's GEO record lists three contributors surname-first; the dataset
+  reference corrects this (`make_data_refs.py`).

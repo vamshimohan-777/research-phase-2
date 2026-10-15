@@ -8,4 +8,4 @@ position validation,68,datasets with at least three units per constructed group
 trained models,159,datasets contributing labelled genes
 headline-metric validation,160,datasets with at least four per group
 mouse brain,18,treatment series with at least four in the smaller group
-real-data controls,40,control experiments (not datasets of the corpus)
+real-data controls,39,control experiments (not datasets of the corpus)

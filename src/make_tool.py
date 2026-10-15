@@ -392,9 +392,11 @@ any treated group exists:
 * and, if a treated group is supplied, the **calibrated position** of the
   reported share between its floor and ceiling.
 
-It is the tool behind Puppala et al., *Transcriptomic rescue experiments in
-autism and related neurodevelopmental conditions rarely identify which genes
-resist treatment*. MIT licensed.
+It is the tool behind Puppala et al., *How many genes can a transcriptomic
+rescue experiment resolve? Experiments with known outcomes in autism and
+related neurodevelopmental conditions*. A static planning page for the 26
+neurodevelopmental signatures of the paper is in `planner.html`. MIT
+licensed.
 
 ## Install
 

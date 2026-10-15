@@ -43,7 +43,15 @@ def _arm_means(logx, cols):
 
 
 def _pooled_sigma(logx, groups):
-    """Within-arm residual SD pooled across groups, EB-shrunk across genes."""
+    """Within-arm residual SD pooled across groups, EB-shrunk across genes.
+
+    Returns the moderated SD and its degrees of freedom, which include the
+    prior's (df + d0): a moderated variance tested on the residual degrees
+    of freedom alone is far too conservative at three or four units per
+    group. (Until 14 Oct 2026 the residual df was returned here, which made
+    the observed FDR gate of the constructed experiments stricter than the
+    one in every other analysis and in the prediction.)
+    """
     ss, df = 0.0, 0
     for cols in groups:
         m = logx[cols].to_numpy(float)
@@ -53,9 +61,11 @@ def _pooled_sigma(logx, groups):
     d0, s02 = fit_prior(s2, df)
     if np.isfinite(d0):
         s2 = (d0 * s02 + df * s2) / (d0 + df)
+        df_total = df + d0
     else:
         s2 = np.full_like(s2, s02)
-    return np.sqrt(s2), df
+        df_total = 1e6
+    return np.sqrt(s2), df_total
 
 
 def split_units(st, rng):

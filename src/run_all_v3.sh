@@ -1,8 +1,9 @@
 #!/bin/bash
 # Reproduce every result, figure, table and quoted number of the manuscript
-#   "Transcriptomic rescue experiments in neurodevelopmental disorders cannot
-#    yet identify which genes resist therapy"
-# from public downloads. Run from src/. Steps marked (network) fetch from GEO
+#   "How many genes can a transcriptomic rescue experiment resolve? Experiments
+#    with known outcomes in autism and related neurodevelopmental conditions"
+# (Molecular Autism; the "manuscript" step builds the earlier NAR Genomics and
+# Bioinformatics version) from public downloads. Run from src/. Steps marked (network) fetch from GEO
 # or Europe PMC and cache what they download; later steps are offline.
 #
 #   PY=/path/to/python bash run_all_v3.sh
@@ -56,6 +57,30 @@ step "trained models";               "$PY" -W ignore -B run_ml_calls.py        >
 step "learned intervals";            "$PY" -W ignore -B run_ml_intervals.py    > $L/ml_intervals.log 2>&1
 step "posterior";                    "$PY" -W ignore -B run_posterior.py       > $L/posterior.log 2>&1
 step "count model, donor clustering"; "$PY" -W ignore -B run_stress.py         > $L/stress.log 2>&1
+step "DESeq2 reanalysis";            "$PY" -W ignore -B run_deseq2.py human 8 3 > $L/deseq2_human.log 2>&1
+                                     "$PY" -W ignore -B run_deseq2.py mouse 8 3 > $L/deseq2_mouse.log 2>&1
+                                     "$PY" -W ignore -B run_deseq2.py cohort 8  > $L/deseq2_cohort.log 2>&1
+
+# 4b. the within-group check, count models in R, thresholds and group sizes,
+#     the empirical-Bayes reading, the planning table and autism genes.
+#     R (with DESeq2, edgeR, limma, ashr) is needed for count_check.R:
+#     RSCRIPT=/path/to/Rscript
+RSCRIPT="${RSCRIPT:-Rscript}"
+step "gene annotation (network)";    "$PY" -B fetch_annotations.py > $L/fetch_annotations.log 2>&1
+step "within-group check";           "$PY" -W ignore -B run_null_diagnosis.py 12 40 > $L/null_diagnosis.log 2>&1
+step "count models, same splits";    "$PY" -W ignore -B export_count_splits.py 8 8 > $L/export_count_splits.log 2>&1
+                                     for w in 0 1 2 3; do
+                                       "$RSCRIPT" count_check.R ../data/processed/count_check ../results/tables/count_check_r_$w.tsv $w 4 > $L/count_check_r_$w.log 2>&1 &
+                                     done; wait
+                                     "$PY" -W ignore -B run_count_check.py 0 1 > $L/count_check_py_0.log 2>&1
+step "treated-group variance";       "$PY" -W ignore -B run_variance_check.py 4 > $L/variance_check.log 2>&1
+step "thresholds and group sizes";   "$PY" -W ignore -B run_thresholds.py 8 6 3 > $L/thresholds.log 2>&1
+step "empirical-Bayes checks";       "$PY" -B test_ebrescue.py > $L/test_ebrescue.log 2>&1
+                                     "$PY" -W ignore -B run_eb_validation.py 8 > $L/eb_validation.log 2>&1
+                                     "$PY" -W ignore -B run_eb_readings.py > $L/eb_readings.log 2>&1
+step "planning table";               "$PY" -W ignore -B run_design_table.py 4 > $L/design_table.log 2>&1
+step "autism genes, large cohorts";  "$PY" -W ignore -B run_gene_sets.py > $L/gene_sets.log 2>&1
+                                     "$PY" -W ignore -B run_asd_large.py > $L/asd_large.log 2>&1
 
 # 5. literature (network)
 step "survey (network)";             "$PY" -B survey_mine.py 7000 > $L/survey_mine.log 2>&1
@@ -73,6 +98,11 @@ step "manuscript";                   (cd ../paper/nargab && "$PY" -B assemble.py
                                       && pdflatex -interaction=nonstopmode manuscript.tex >/dev/null \
                                       && pdflatex -interaction=nonstopmode supplementary.tex >/dev/null \
                                       && pdflatex -interaction=nonstopmode supplementary.tex >/dev/null)
+# the tool comes before the Molecular Autism version, whose code bundle
+# (Additional file 4) includes the package and the planning page
+step "tool";                         "$PY" -B make_tool.py > /dev/null
+                                     "$PY" -W ignore -B test_tool.py
+                                     "$PY" -B make_planner.py > /dev/null
 step "Molecular Autism version";     FIG_OUT=molecular_autism FIG_W=6.69 "$PY" -W ignore -B figures_ma.py
                                      "$PY" -B make_tables_v3.py --ma > /dev/null
                                      "$PY" -B make_data_refs.py > /dev/null
@@ -81,6 +111,4 @@ step "Molecular Autism version";     FIG_OUT=molecular_autism FIG_W=6.69 "$PY" -
                                       && pdflatex -interaction=nonstopmode additional_file_1.tex >/dev/null \
                                       && pdflatex -interaction=nonstopmode additional_file_1.tex >/dev/null \
                                       && "$PY" -B assemble_ma.py && "$PY" -B make_code_bundle.py)
-step "tool";                         "$PY" -B make_tool.py > /dev/null
-                                     "$PY" -W ignore -B test_tool.py
 step "done"

@@ -4,7 +4,12 @@ Generated rather than typed, so every entry matches cohort_predicted.csv,
 v3_cohort_positions.csv and cohort_pooled.csv exactly.
 
     python make_tables_v3.py        ->  paper/nargab/_table_cohort.tex
-    python make_tables_v3.py --ma   ->  paper/molecular_autism/ma_table_cohort.tex
+    python make_tables_v3.py --ma   ->  paper/molecular_autism/supp_table_cohort.tex
+
+For Molecular Autism the two cohort tables are Additional file 1, Tables
+S17 and S18 (the main text shows the same experiments as Figure 5); they
+carry the share of genes passing FDR < 0.05 under both the moderated t test
+and DESeq2 where raw counts were deposited.
 """
 from __future__ import annotations
 
@@ -142,28 +147,28 @@ MA_GROUPS_HUMAN = [
     ]),
 ]
 
-MA_HEAD = r"""\begin{sidewaystable}
-\caption{CAPTION}\label{LABEL}
-\fontsize{7}{8}\selectfont
-\setlength{\tabcolsep}{2.5pt}
-\renewcommand{\arraystretch}{0.9}
-\begin{tabular*}{\textheight}{@{\extracolsep\fill}lllrrrrrl@{}}
+MA_HEAD = r"""\begin{longtable}{p{5.6cm}p{4.2cm}lrrrrll}
+\caption{CAPTION}\label{LABEL}\\
 \toprule
- & & & & FDR & AUC, disease & Floor, & Position & \\
-Model, tissue & Intervention & Series & $n_H/n_D/n_T$ & genes & (all) genes &
-ceiling & (95\% interval) & Reading \\
+ & & & & FDR genes & AUC, disease & Floor, & Position & \\
+Model, tissue & Intervention & Series & $n_H/n_D/n_T$ & t / DESeq2 &
+(all) genes & ceiling & (95\% interval) & Reading \\
 \midrule
+\endhead
 """
 
-MA_TAIL = r"""\botrule
-\end{tabular*}
-\footnotetext{FOOT}
-\end{sidewaystable}
+MA_TAIL = r"""\bottomrule
+\end{longtable}
+\vspace{-2mm}
+{\footnotesize FOOT}
+\vspace{4mm}
 """
 
 MA_FOOT_COMMON = (
-    r"FDR genes: share of genes differing between untreated and healthy at a "
-    r"false discovery rate below 0.05. AUC: predicted area under the receiver "
+    r"FDR genes: percentage of genes differing between untreated and "
+    r"healthy at a false discovery rate below 0.05, by the moderated $t$ test "
+    r"used throughout and by DESeq2 where raw counts were deposited (--, "
+    r"normalised values only). AUC: predicted area under the receiver "
     r"operating characteristic curve for separating rescued from unrescued "
     r"genes at the study's design, among disease genes at $p<0.05$ and over "
     r"all genes. Position: reported shares placed between floor (0) and "
@@ -177,17 +182,19 @@ MA_FOOT_COMMON = (
     r"processing of one group or by the use of single clonal lines.")
 
 MA_TABLES = [
-    ("Treatment experiments in mouse models of autism-associated conditions",
-     "tab:cohort", MA_GROUPS,
+    (r"\textbf{Table S17.} Treatment experiments in mouse models of "
+     r"autism-associated conditions, read against their own floors and "
+     r"ceilings (the rows of Figure 5).",
+     "tab:S17", MA_GROUPS,
      r"$n_H/n_D/n_T$: animals in the healthy, untreated and treated groups. "
      + MA_FOOT_COMMON +
-     r" SMA reference experiments: Additional file 1, Table S6. ASO, "
+     r" SMA reference experiments: Table S6. ASO, "
      r"antisense oligonucleotide; CSP-TTK21, p300/CBP activator; IL-17A, "
      r"interleukin 17A induced by poly(I:C); MIA, maternal immune activation; "
      r"NGF, nerve growth factor; PFC, prefrontal cortex; PLX5622, CSF1R "
      r"inhibitor; rimonabant, CB1 antagonist; UNC0642, EHMT1/2 inhibitor."),
-    ("Treatment experiments in human cell models of autism-associated "
-     "conditions", "tab:cohort-human", MA_GROUPS_HUMAN,
+    (r"\textbf{Table S18.} Treatment experiments in human cell models of "
+     r"autism-associated conditions.", "tab:S18", MA_GROUPS_HUMAN,
      r"$n_H/n_D/n_T$: replicate cultures of the isogenic control, the mutant "
      r"and the treated or corrected mutant line. " + MA_FOOT_COMMON +
      r" eFT-508, MNK1/2 inhibitor."),
@@ -248,6 +255,9 @@ def rows_ma(groups):
     cc = cc[cc["gate"] == "p05"]
     floors = cc.groupby("study")["floor"].mean()
     ceils = cc.groupby("study")["ceiling"].mean()
+    f_ds = TABDIR / "deseq2_cohort.csv"
+    ds = (pd.read_csv(f_ds).set_index("study") if f_ds.exists()
+          else pd.DataFrame())
     lines = []
     for g, (head, items) in enumerate(groups):
         if g:
@@ -256,7 +266,12 @@ def rows_ma(groups):
         for key, gse, model, iv in items:
             r = p.loc[key]
             n = f"{int(r['n_H'])}/{int(r['n_D'])}/{int(r['n_T'])}"
-            fdr = f"{100 * r['obs_frac_gated']:.1f}\\%"
+            fdr = f"{100 * r['obs_frac_gated']:.1f}"
+            if key in ds.index:
+                frac = ds.loc[key, "deseq2_n_fdr05"] / ds.loc[key, "n_genes"]
+                fdr += f" / {100 * frac:.1f}"
+            else:
+                fdr += " / --"
             auc = f"{r['auc_ratio_p05']:.2f} ({r['auc_ratio']:.2f})"
             q = pos.loc[key] if key in pos.index else None
             if q is not None and pd.notna(q["position"]):
@@ -279,7 +294,7 @@ def main_ma():
     for caption, label, groups, foot in MA_TABLES:
         out += (MA_HEAD.replace("CAPTION", caption).replace("LABEL", label)
                 + rows_ma(groups) + "\n" + MA_TAIL.replace("FOOT", foot) + "\n")
-    f = ROOT / "paper" / "molecular_autism" / "ma_table_cohort.tex"
+    f = ROOT / "paper" / "molecular_autism" / "supp_table_cohort.tex"
     f.write_text(out, encoding="utf-8")
     print(f"written -> {f}")
 

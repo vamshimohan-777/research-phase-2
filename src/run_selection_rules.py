@@ -13,9 +13,11 @@ are rescored with each rule:
   fdr05_fc15   FDR < 0.05 and at least 1.5-fold
   fdr10        FDR < 0.10
 
-For every rule: genes selected, the share each criterion calls rescued
-under no rescue (floor) and complete rescue (ceiling), and the AUC of the
-rescue fraction between the two (at least 30 genes).
+For every rule: genes selected (median over splits), the share each
+criterion calls rescued under no rescue (floor) and complete rescue
+(ceiling), and the AUC of the rescue fraction between the two (from splits
+selecting at least 30 genes). A dataset counts for a rule where the median
+split selects at least 30 genes.
 
     python run_selection_rules.py  ->  results/tables/selection_rules.csv
 """
@@ -86,13 +88,17 @@ def one(gse, n_splits=15):
                 for r in RULES:
                     row[f"{r}_floor"] = float(cn[r][mask].mean())
                     row[f"{r}_ceil"] = float(cc[r][mask].mean())
-            row["auc"] = auc(rc[mask], rn[mask])
+            row["auc"] = auc(rc[mask], rn[mask]) if k >= 30 else np.nan
             acc.append(row)
     t = pd.DataFrame(acc)
-    # a quantity is averaged over the splits where it exists
+    # a quantity is averaged over the splits where it exists; the number of
+    # genes selected is the median over all splits, so that one split in
+    # which an atypical sample yields thousands of genes does not make a
+    # rule look usable for the dataset
     if "direction_floor" not in t:
         t["direction_floor"] = np.nan
     out = t.groupby(["gse", "rule"]).mean(numeric_only=True)
+    out["n_selected"] = t.groupby(["gse", "rule"])["n_selected"].median()
     out["splits_with_genes"] = t.groupby(["gse", "rule"])[
         "direction_floor"].count()
     return out.reset_index()

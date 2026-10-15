@@ -154,7 +154,13 @@ def analyse(path, deconv_dir=None):
     cr_pred = simulate_rates(grid, w, m, m, m, d0, n_genes=30000,
                              seed=seed_of(gse))
     e_all = emp[emp["gene_set"] == "all"].groupby("stat")["auc"].mean()
-    e_gat = emp[emp["gene_set"] == "gated"].groupby("stat")["auc"].mean()
+    # separation among FDR genes is reported only where most splits give at
+    # least 30 of them: at two units per group a single atypical sample can
+    # produce thousands of spurious FDR genes in one split
+    gat = emp[emp["gene_set"] == "gated"]
+    e_gat = (gat.groupby("stat")["auc"].mean()
+             if gat["split"].nunique() > emp["split"].nunique() / 2
+             else pd.Series(dtype=float))
     pr = predict_sham(grid, w, m, n_genes=16000, n_rep=2,
                       seed=seed_of(gse), d0=d0)
 

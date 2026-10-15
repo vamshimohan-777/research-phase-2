@@ -19,7 +19,9 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-from config import DATA_RAW, LOGS, TABDIR
+from config import DATA_PROC, DATA_RAW, LOGS, TABDIR
+
+DATA_PROC_COUNT = DATA_PROC / "count_check"
 
 RULES = ("direction", "ratio", "venn", "reversal")
 RULE_LABEL = {"direction": "moved toward healthy (any amount)",
@@ -711,6 +713,13 @@ CONFOUNDED = {"btbr_asiv": "processing",
               "rtt_t158m_e2ko": "single line", "tsc1_rapa": "single line",
               "tsc2_eft508": "single line"}
 UNINFORMATIVE_BAND = 0.25
+# controls whose stated truth does not hold by design. Topotecan inhibits
+# topoisomerase 1, the product of the disease gene of its series (Top1
+# loss), so given to wild-type neurons it reproduces part of the condition:
+# its treated group is not "condition absent" and cannot be a complete-
+# rescue control. Its reading is reported, outside the control counts.
+EXCLUDED_CONTROLS = {"pc_top1": "treatment inhibits the disease gene's "
+                                "product, reproducing the condition"}
 
 
 def classify_positions(t, level=0.95, v=None):
@@ -961,6 +970,8 @@ def dataset_flow(cur, n, g, both):
         key = "gse" if "gse" in t.columns else t.columns[0]
         if stage not in ("mouse brain", "real-data controls"):
             t = t[t[key].isin(set(both["gse"]))]
+        if stage == "real-data controls":
+            t = t[~t[key].isin(EXCLUDED_CONTROLS)]
         add(stage, t[key].nunique(), note)
     t = pd.DataFrame(rows)
     t.to_csv(TABDIR / "v3_dataset_flow.csv", index=False)
@@ -1064,6 +1075,150 @@ def stress_tests():
                 dict(n_H=int(row["n_H"]), n_D=int(row["n_D"]),
                      n_p05=int(row["n_p05"]),
                      n_fdr05=int(row["n_fdr05"])), src)
+
+
+def deseq2_rerun():
+    """The constructed experiments and the treatment experiments rerun with
+    DESeq2, paired with the moderated t test on the same splits and genes
+    (run_deseq2.py)."""
+    src = "deseq2_human.csv; deseq2_mouse.csv; deseq2_cohort.csv"
+    groups = cohort_groups()
+    for tag in ("human", "mouse"):
+        f = TABDIR / f"deseq2_{tag}.csv"
+        if not f.exists():
+            continue
+        t = pd.read_csv(f)
+        if tag == "mouse":
+            t = t[t["dataset"].map(groups).isin(AUTISM_GROUPS)]
+        d = t.groupby("dataset").mean(numeric_only=True)
+        put(f"deseq2_{tag}_datasets", int(len(d)), src)
+        put(f"deseq2_{tag}_splits", int(len(t)), src)
+        for metric in ("auc_p05", "auc_fdr05", "n_p05", "n_fdr05"):
+            for pipe in ("t", "deseq2"):
+                v = d[f"{pipe}_{metric}"].dropna()
+                put(f"deseq2_{tag}_{pipe}_{metric}_median",
+                    float(v.median()) if len(v) else None, src)
+                put(f"deseq2_{tag}_{pipe}_{metric}_n", int(len(v)), src)
+            dd = (d[f"deseq2_{metric}"] - d[f"t_{metric}"]).dropna()
+            if len(dd):
+                put(f"deseq2_{tag}_{metric}_diff_median", float(dd.median()),
+                    src)
+                put(f"deseq2_{tag}_{metric}_diff_iqr",
+                    [float(dd.quantile(.25)), float(dd.quantile(.75))], src)
+        # an FDR list counts where the median split gives at least 30 genes,
+        # the rule used for the main analysis
+        med = t.groupby("dataset").median(numeric_only=True)
+        idio = set()
+        if tag == "human":
+            cur = pd.read_csv(TABDIR / "ndd_corpus_curation.csv")
+            idio = set(cur.loc[cur["category"] == "idiopathic autism", "gse"])
+        for pipe in ("t", "deseq2"):
+            has = med[f"{pipe}_n_fdr05"] >= 30
+            auc_ = d.loc[has, f"{pipe}_auc_fdr05"]
+            put(f"deseq2_{tag}_{pipe}_fdr30", int(has.sum()), src)
+            put(f"deseq2_{tag}_{pipe}_fdr30_reliable",
+                int((auc_ >= RELIABLE_AUC).sum()), src)
+            put(f"deseq2_{tag}_{pipe}_fdr30_auc_median",
+                float(auc_.median()) if len(auc_) else None, src)
+            if idio:
+                put(f"deseq2_{tag}_{pipe}_fdr30_idiopathic",
+                    int(has[has.index.isin(idio)].sum()), src)
+        for gate in ("p05", "fdr05"):
+            for rule in RULES:
+                for truth in ("n", "c"):
+                    a = d[f"t_{gate}_{rule}_{truth}"]
+                    b = d[f"deseq2_{gate}_{rule}_{truth}"]
+                    ok = a.notna() & b.notna()
+                    if not ok.any():
+                        continue
+                    put(f"deseq2_{tag}_{gate}_{rule}_{truth}",
+                        [float(a[ok].median()), float(b[ok].median()),
+                         float((b[ok] - a[ok]).median()), int(ok.sum())],
+                        src)
+        # calibration: comparisons of two halves of one group
+        for key in ("hh", "dd"):
+            put(f"deseq2_{tag}_null_{key}_p05",
+                [float(t[f"t_null_{key}_p05"].median()),
+                 float(t[f"deseq2_null_{key}_p05"].median())], src)
+            put(f"deseq2_{tag}_null_{key}_fdr05_any",
+                [float((t[f"t_null_{key}_fdr05"] > 0).mean()),
+                 float((t[f"deseq2_null_{key}_fdr05"] > 0).mean())], src)
+            put(f"deseq2_{tag}_null_{key}_fdr05_median",
+                [float(t[f"t_null_{key}_fdr05"].median()),
+                 float(t[f"deseq2_null_{key}_fdr05"].median())], src)
+        put(f"deseq2_{tag}_jaccard_p05_median",
+            float(t["jaccard_p05"].median()), src)
+        d.reset_index().to_csv(TABDIR / f"v3_deseq2_{tag}.csv", index=False)
+    f = TABDIR / "deseq2_cohort.csv"
+    if f.exists():
+        c = pd.read_csv(f)
+        c = c[c["study"].map(groups).isin(AUTISM_GROUPS)].copy()
+        c["t_frac_fdr"] = c["t_n_fdr05"] / c["n_genes"]
+        c["deseq2_frac_fdr"] = c["deseq2_n_fdr05"] / c["n_genes"]
+        mice = c[c["species"] == "mouse"]
+        put("deseq2_cohort_n", int(len(c)), src)
+        put("deseq2_cohort_mice_n", int(len(mice)), src)
+        for pipe in ("t", "deseq2"):
+            put(f"deseq2_cohort_mice_{pipe}_below1pct",
+                int((mice[f"{pipe}_frac_fdr"] < 0.01).sum()), src)
+            put(f"deseq2_cohort_mice_{pipe}_frac_median",
+                float(mice[f"{pipe}_frac_fdr"].median()), src)
+            put(f"deseq2_cohort_mice_{pipe}_below30",
+                int((mice[f"{pipe}_n_fdr05"] < 30).sum()), src)
+            put(f"deseq2_cohort_{pipe}_fdr30",
+                int((c[f"{pipe}_n_fdr05"] >= 30).sum()), src)
+        put("deseq2_cohort_mice_fdr_ratio_median",
+            float(((mice["deseq2_n_fdr05"] + 1) / (mice["t_n_fdr05"] + 1))
+                  .median()), src)
+        for rule in RULES:
+            a, b = c[f"t_p05_{rule}"], c[f"deseq2_p05_{rule}"]
+            ok = a.notna() & b.notna()
+            put(f"deseq2_cohort_p05_{rule}_absdiff_median",
+                float((b[ok] - a[ok]).abs().median()), src)
+            put(f"deseq2_cohort_p05_{rule}_diff_median",
+                float((b[ok] - a[ok]).median()), src)
+        c.to_csv(TABDIR / "v3_deseq2_cohort.csv", index=False)
+
+
+def cohort_fdr_rule():
+    """The treatment experiments read with disease genes selected at FDR <
+    0.05 rather than p < 0.05, wherever at least 30 genes pass. Positions
+    only: the validation intervals were built at p < 0.05."""
+    src = "v3_cohort_calls.csv"
+    c = pd.read_csv(TABDIR / "v3_cohort_calls.csv")
+    groups = cohort_groups()
+    series = pd.read_csv(TABDIR / "cohort_predicted.csv").set_index(
+        "study")["series"]
+    rows = []
+    for study, s in c.groupby("study"):
+        if groups.get(study) not in AUTISM_GROUPS:
+            continue
+        row = dict(study=study, series=series.get(study))
+        for gate in ("p05", "fdr05"):
+            g = s[s["gate"] == gate]
+            row[f"n_{gate}"] = float(g["n_gated"].iloc[0])
+            row[f"floor_{gate}"] = float(g["floor"].mean())
+            row[f"ceiling_{gate}"] = float(g["ceiling"].mean())
+            row[f"band_{gate}"] = float((g["ceiling"] - g["floor"]).mean())
+            row[f"position_{gate}"] = float(g["position"].mean())
+        rows.append(row)
+    t = pd.DataFrame(rows)
+    t.to_csv(TABDIR / "v3_cohort_fdr_rule.csv", index=False)
+    ok = t[(t["n_fdr05"] >= 30) & t["position_fdr05"].notna()
+           & t["position_p05"].notna()]
+    d = (ok["position_fdr05"] - ok["position_p05"])
+    put("fdrrule_n", int(len(ok)), src)
+    put("fdrrule_series", int(ok["series"].nunique()), src)
+    put("fdrrule_keys", list(ok["study"]), src)
+    put("fdrrule_absdiff_median", float(d.abs().median()), src)
+    put("fdrrule_absdiff_max", float(d.abs().max()), src)
+    put("fdrrule_diff_median", float(d.median()), src)
+    put("fdrrule_r", float(np.corrcoef(ok["position_fdr05"],
+                                       ok["position_p05"])[0, 1]), src)
+    put("fdrrule_band", [float(ok["band_p05"].median()),
+                         float(ok["band_fdr05"].median())], src)
+    put("fdrrule_floor", [float(ok["floor_p05"].median()),
+                          float(ok["floor_fdr05"].median())], src)
 
 
 def external_benchmark():
@@ -1184,6 +1339,25 @@ def real_controls():
         return
     src = "real_controls.csv; real_controls_auc.csv"
     t = pd.read_csv(f)
+    # controls whose stated truth does not hold by design (EXCLUDED_CONTROLS);
+    # their readings are reported, the counts are given with and without them
+    ex = t[t["key"].isin(EXCLUDED_CONTROLS)]
+    put("rc_excluded_n", int(len(ex)), src)
+    for _, r in ex.iterrows():
+        put(f"rc_excluded_{r['key']}", [float(r["position"]),
+                                        float(r["lo95"]), float(r["hi95"])],
+            src)
+    full = t.copy()
+    full["truth"] = (full["kind"] == "positive").astype(float)
+    inf_full = full[(full["kind"] == "positive") &
+                    (full["band"] >= UNINFORMATIVE_BAND)].dropna(
+        subset=["lo95"])
+    put("rc_positive_with_excluded_informative_95_cover",
+        [int(((inf_full["lo95"] <= 1) & (inf_full["hi95"] >= 1)).sum()),
+         int(len(inf_full))], src)
+    put("rc_positive_with_excluded_informative_95_excl_none",
+        [int((inf_full["lo95"] > 0).sum()), int(len(inf_full))], src)
+    t = t[~t["key"].isin(EXCLUDED_CONTROLS)].copy()
     t["truth"] = (t["kind"] == "positive").astype(float)
     t["informative"] = t["band"] >= UNINFORMATIVE_BAND
     t["paired"] = t["key"].str.contains("mds")
@@ -1228,6 +1402,7 @@ def real_controls():
                   "n_H", "n_D", "n_T"):
             put(f"rc_{k}_{c}", None if pd.isna(r[c]) else float(r[c]), src)
     a = pd.read_csv(TABDIR / "real_controls_auc.csv")
+    a = a[~a["positive"].isin(EXCLUDED_CONTROLS)]
     for r in a.itertuples():
         put(f"rcauc_{r.positive}", [float(r.auc_p05), float(r.pred_auc_p05),
                                     int(r.n_p05)], src)
@@ -1559,6 +1734,501 @@ def partial_rescue():
         put(f"partial_{model}_rho{rho:g}_mean", float(mean_pos.median()), src)
 
 
+def null_calibration(n, g, both):
+    """Two halves of one group compared as a study would compare two groups
+    (run_null_diagnosis.py): how often a gene passes FDR < 0.05 where nothing
+    differs, why, and which datasets carry structure within a group."""
+    src = "null_diagnosis.csv"
+    d = pd.read_csv(TABDIR / "null_diagnosis.csv")
+    ndd, gen = set(n["gse"]), set(g["gse"])
+    d = d[d["gse"].isin(ndd | gen)].copy()
+    d["set"] = np.where(d["gse"].isin(ndd), "ndd", "general")
+    put("nullcal_n_ndd", int(d.loc[d["set"] == "ndd", "gse"].nunique()), src)
+    put("nullcal_n_general",
+        int(d.loc[d["set"] == "general", "gse"].nunique()), src)
+    for (s, sp, te), sub in d.groupby(["set", "split", "test"]):
+        k = f"nullcal_{s}_{sp}_{te}"
+        put(f"{k}_n", int(len(sub)), src)
+        put(f"{k}_any_fdr", float(sub["any_fdr"].mean()), src)
+        put(f"{k}_ge10", float((sub["n_fdr"] >= 10).mean()), src)
+        put(f"{k}_small", float(((sub["n_fdr"] > 0) &
+                                 (sub["n_fdr"] < 10)).mean()), src)
+        put(f"{k}_p05_median", float(sub["p05"].median()), src)
+        put(f"{k}_lambda_median", float(sub["lam"].median()), src)
+        hit = sub[sub["n_fdr"] > 0]
+        if len(hit):
+            put(f"{k}_hits_all_sex", float((hit["n_sex"] == hit["n_fdr"])
+                                           .mean()), src)
+            put(f"{k}_hit_genes_sex", float(hit["n_sex"].sum() /
+                                            hit["n_fdr"].sum()), src)
+    # a dataset carries structure within a group when more than 5% of its
+    # within-group comparisons (two-sample test, random halves) give ten or
+    # more FDR genes, which a valid test essentially never does
+    x = d[(d["test"] == "two") & (d["split"] == "random")]
+    per = (x.groupby(["gse", "arm"])
+            .agg(ge10=("n_fdr", lambda v: float((v >= 10).mean())),
+                 any_fdr=("any_fdr", "mean"), lam=("lam", "median"),
+                 max_fdr=("n_fdr", "max"), k=("k", "first"))
+            .reset_index())
+    ds = (per.groupby("gse")
+             .agg(ge10=("ge10", "max"), any_fdr=("any_fdr", "max"),
+                  lam=("lam", "median"), max_fdr=("max_fdr", "max"),
+                  k=("k", "min")).reset_index())
+    ds["structured"] = ds["ge10"] > 0.05
+    ds["set"] = np.where(ds["gse"].isin(ndd), "ndd", "general")
+    cat = n.set_index("gse")["category"]
+    ds["category"] = ds["gse"].map(cat)
+    ds.to_csv(TABDIR / "v3_null_calibration.csv", index=False)
+    for s, sub in ds.groupby("set"):
+        put(f"nullcal_{s}_structured", int(sub["structured"].sum()), src)
+        put(f"nullcal_{s}_lambda_median", float(sub["lam"].median()), src)
+        put(f"nullcal_{s}_lambda_iqr", [float(sub["lam"].quantile(.25)),
+                                        float(sub["lam"].quantile(.75))], src)
+        put(f"nullcal_{s}_lambda_range", [float(sub["lam"].min()),
+                                          float(sub["lam"].max())], src)
+    idio = ds[ds["category"] == "idiopathic autism"]
+    put("nullcal_idiopathic_structured", int(idio["structured"].sum()), src)
+    put("nullcal_idiopathic_n", int(len(idio)), src)
+    # random halves: hits by how unevenly the halves split the sexes
+    r = x.copy()
+    r["imb"] = np.clip(r["sex_imbalance"], 0, 2)
+    for k_, sub in r.groupby("imb"):
+        put(f"nullcal_sex_imbalance{k_}_any_fdr", float(sub["any_fdr"].mean()),
+            src)
+    # the headline results with and without the structured datasets
+    b = both.merge(ds[["gse", "structured"]].rename(
+        columns={"structured": "struct_fdr"}), on="gse", how="left")
+    for s, lab in (("NDD", "ndd"), ("general", "general")):
+        bb = b[b["set"] == s]
+        for flag, sub in bb.groupby("struct_fdr"):
+            tag = "structured" if flag else "exchangeable"
+            put(f"nullcal_{lab}_{tag}_n", int(len(sub)), src)
+            put(f"nullcal_{lab}_{tag}_auc_p05",
+                float(sub["auc_p05"].median()), src)
+            put(f"nullcal_{lab}_{tag}_reliable",
+                int((sub["auc_p05"] >= 0.8).sum()), src)
+            put(f"nullcal_{lab}_{tag}_signature",
+                float(sub["G_median_abs_mu"].median()), src)
+            for rule in RULES:
+                put(f"nullcal_{lab}_{tag}_floor_{rule}",
+                    float(sub[f"emp_cr_p05_{rule}_n"].median()), src)
+                put(f"nullcal_{lab}_{tag}_ceil_{rule}",
+                    float(sub[f"emp_cr_p05_{rule}_c"].median()), src)
+    ex = b[(b["set"] == "NDD") & ~b["struct_fdr"].astype(bool)]
+    r_, lo, hi = spearman_ci(ex["G_median_abs_mu"], ex["auc_p05"])
+    put("nullcal_ndd_exchangeable_spearman_strength", [r_, lo, hi], src)
+
+
+def count_checks():
+    """Within-group comparisons and disease contrasts tested by R DESeq2,
+    edgeR quasi-likelihood, voom and limma-trend (count_check.R) and by the
+    moderated t of the main analysis (run_count_check.py), on the same
+    splits."""
+    import glob
+    src = "count_check_r_*.tsv; count_check_py_*.tsv"
+    fr = sorted(glob.glob(str(TABDIR / "count_check_r_*.tsv")))
+    fp = sorted(glob.glob(str(TABDIR / "count_check_py_[0-9]*.tsv")))
+    if not fr or not fp:
+        return
+    r = pd.concat([pd.read_csv(f, sep="\t") for f in fr])
+    # a dataset run by two workers appears twice, with identical results
+    r = r.drop_duplicates(["name", "kind", "split", "method"])
+    p = pd.concat([pd.read_csv(f, sep="\t") for f in fp])
+    ds = pd.read_csv(DATA_PROC_COUNT / "datasets.tsv", sep="\t")
+    done = set(r["name"])
+    t = pd.concat([r, p[p["name"].isin(done)]], ignore_index=True)
+    t["species"] = t["name"].map(ds.set_index("name")["species"])
+    for sp, sub in t.groupby("species"):
+        put(f"countcheck_{sp}_datasets", int(sub["name"].nunique()), src)
+    rows = []
+    nul = t[t["kind"].isin(["HH", "DD"])]
+    for (sp, meth), sub in nul.groupby(["species", "method"]):
+        row = dict(species=sp, method=meth, comparisons=len(sub),
+                   any_fdr=float((sub["n_fdr"] > 0).mean()),
+                   ge10=float((sub["n_fdr"] >= 10).mean()),
+                   small=float(((sub["n_fdr"] > 0) &
+                                (sub["n_fdr"] < 10)).mean()),
+                   p05=float(sub["p05"].median()),
+                   lam=float(sub["lam"].median()),
+                   median_fdr=float(sub["n_fdr"].median()))
+        rows.append(row)
+        for k in ("any_fdr", "ge10", "small", "p05", "lam", "median_fdr",
+                  "comparisons"):
+            put(f"countcheck_{sp}_{meth}_null_{k}", row[k], src)
+    hd = t[t["kind"] == "HD"]
+    for (sp, meth), sub in hd.groupby(["species", "method"]):
+        per = sub.groupby("name")["n_fdr"]
+        most30 = per.apply(lambda v: float((v >= 30).mean()) > 0.5)
+        put(f"countcheck_{sp}_{meth}_hd_fdr_median",
+            float(per.median().median()), src)
+        put(f"countcheck_{sp}_{meth}_hd_datasets_30", int(most30.sum()), src)
+    pd.DataFrame(rows).to_csv(TABDIR / "v3_count_checks.csv", index=False)
+
+
+def gene_sets():
+    """Resolvability of autism risk genes and constrained genes
+    (run_gene_sets.py)."""
+    f = TABDIR / "gene_sets.csv"
+    if not f.exists():
+        return
+    src = "gene_sets.csv"
+    d = pd.read_csv(f)
+    put("genesets_datasets", int(len(d)), src)
+    put("genesets_n_sfari1_median", float(d["n_sfari1"].median()), src)
+    put("genesets_n_sfari_any_median", float(d["n_sfari_any"].median()), src)
+    put("genesets_n_constrained_median", float(d["n_constrained"].median()),
+        src)
+    for c in [c for c in d.columns if c.endswith("_diff")]:
+        v = d[c].dropna()
+        neg = int((v < 0).sum())
+        pos = int((v > 0).sum())
+        put(f"genesets_{c}_median", float(v.median()), src)
+        put(f"genesets_{c}_higher", pos, src)
+        put(f"genesets_{c}_n", int(len(v)), src)
+        put(f"genesets_{c}_p", float(stats.binomtest(neg, len(v)).pvalue),
+            src)
+    for c in ("all_p_big", "sfari1_p_big", "sfari_any_p_big",
+              "constrained_p_big", "p_big_low_expr", "p_big_high_expr"):
+        put(f"genesets_{c}_median", float(d[c].median()), src)
+    idio = d[d["category"] == "idiopathic autism"]
+    put("genesets_idiopathic_p_big_max", float(idio["all_p_big"].max()), src)
+    gen = d[d["category"] != "idiopathic autism"]
+    put("genesets_genetic_p_big_median", float(gen["all_p_big"].median()),
+        src)
+    put("genesets_genetic_p_big_range", [float(gen["all_p_big"].min()),
+                                         float(gen["all_p_big"].max())], src)
+
+
+def thresholds(n):
+    """Separation, gene counts, floors and ceilings by selection threshold
+    and by units per group (run_thresholds.py)."""
+    f = TABDIR / "thresholds_raw.csv"
+    if not f.exists():
+        return
+    src = "thresholds_raw.csv"
+    d = pd.read_csv(f)
+    rows = []
+    # per dataset: the median gene count over splits, and the MEAN of
+    # separation, floors and ceilings over splits, as in run_corpus.py
+    for (s, gse, m, gate), sub in d.groupby(["set", "gse", "m", "gate"]):
+        row = dict(set=s, gse=gse, m=m, gate=gate,
+                   n_genes=float(sub["n_genes"].median()),
+                   ok30=float((sub["n_genes"] >= 30).mean()) > 0.5,
+                   auc=float(sub["auc_ratio"].mean()),
+                   auc_llr=float(sub["auc_llr"].mean()))
+        for r in RULES:
+            row[f"floor_{r}"] = float(sub[f"floor_{r}"].mean())
+            row[f"ceil_{r}"] = float(sub[f"ceil_{r}"].mean())
+        rows.append(row)
+    per = pd.DataFrame(rows)
+    per["category"] = per["gse"].map(n.set_index("gse")["category"])
+    per["mmax"] = per.groupby("gse")["m"].transform("max")
+    per.to_csv(TABDIR / "v3_thresholds.csv", index=False)
+    for s, ps in per.groupby("set"):
+        views = [("max", ps[ps["m"] == ps["mmax"]])]
+        views += [(f"m{m}", ps[ps["m"] == m]) for m in sorted(ps["m"].unique())]
+        for label, sub in views:
+            for gate, g_ in sub.groupby("gate"):
+                k = f"thr_{s}_{label}_{gate}"
+                ok = g_[g_["ok30"]]
+                put(f"{k}_datasets", int(g_["gse"].nunique()), src)
+                put(f"{k}_with30", int(len(ok)), src)
+                put(f"{k}_with30_idiopathic",
+                    int((ok["category"] == "idiopathic autism").sum()), src)
+                put(f"{k}_n_genes_median", float(g_["n_genes"].median()), src)
+                if not len(ok):
+                    continue
+                put(f"{k}_auc_median", float(ok["auc"].median()), src)
+                put(f"{k}_reliable", int((ok["auc"] >= 0.8).sum()), src)
+                put(f"{k}_reliable_idiopathic",
+                    int(((ok["auc"] >= 0.8) &
+                         (ok["category"] == "idiopathic autism")).sum()), src)
+                put(f"{k}_llr_minus_ratio",
+                    float((ok["auc_llr"] - ok["auc"]).median()), src)
+                for r in RULES:
+                    put(f"{k}_floor_{r}", float(ok[f"floor_{r}"].median()),
+                        src)
+                    put(f"{k}_ceil_{r}", float(ok[f"ceil_{r}"].median()),
+                        src)
+
+
+def _eb_validation_frame():
+    d = pd.read_csv(TABDIR / "eb_validation_raw.csv")
+    for c, k in (("position", "pos"), ("pi_eb", "eb"), ("pi_ebk", "ebk"),
+                 ("pi_or", "or")):
+        d[f"err_{k}"] = d[c] - d["pi"]
+    return d
+
+
+def eb_interval(est, band, level, v, col="err_eb", exclude=None):
+    """Interval for an empirical-Bayes share, from the validation errors of
+    experiments with a band within 0.1 of this one (as position_interval),
+    optionally leaving one dataset out."""
+    near = v[(v["band"] - band).abs() <= 0.1]
+    if exclude is not None:
+        near = near[near["gse"] != exclude]
+    e = near[col].dropna()
+    a = (1 - level) / 2
+    if len(e) < 20:
+        return np.nan, np.nan, len(e)
+    return (est - float(e.quantile(1 - a)), est - float(e.quantile(a)),
+            len(e))
+
+
+def eb_validation():
+    """The empirical-Bayes share against the calibrated position, where the
+    rescued fraction is known (run_eb_validation.py)."""
+    f = TABDIR / "eb_validation_raw.csv"
+    if not f.exists():
+        return
+    src = "eb_validation_raw.csv"
+    d = _eb_validation_frame()
+    put("ebval_experiments", int(len(d)), src)
+    put("ebval_datasets", int(d["gse"].nunique()), src)
+    both_ok = d["position"].notna() & d["pi_eb"].notna()
+    put("ebval_both", int(both_ok.sum()), src)
+    for k in ("pos", "eb", "ebk", "or"):
+        e = d.loc[both_ok, f"err_{k}"]
+        put(f"ebval_{k}_sd", float(e.std()), src)
+        put(f"ebval_{k}_mae", float(e.abs().mean()), src)
+        put(f"ebval_{k}_median_err", float(e.median()), src)
+        for pi, sub in d[both_ok].groupby("pi"):
+            put(f"ebval_{k}_pi{pi:g}_median",
+                float(sub[f"err_{k}"].median() + pi), src)
+            put(f"ebval_{k}_pi{pi:g}_sd", float(sub[f"err_{k}"].std()), src)
+    d["bin"] = pd.cut(d["band"], BAND_BINS)
+    rows = []
+    for b, sub in d[both_ok].groupby("bin", observed=True):
+        rows.append(dict(band=str(b), lo=b.left, hi=b.right, n=len(sub),
+                         sd_pos=sub["err_pos"].std(),
+                         sd_eb=sub["err_eb"].std(),
+                         sd_ebk=sub["err_ebk"].std(),
+                         mae_pos=sub["err_pos"].abs().mean(),
+                         mae_eb=sub["err_eb"].abs().mean(),
+                         mae_ebk=sub["err_ebk"].abs().mean()))
+    t = pd.DataFrame(rows)
+    t.to_csv(TABDIR / "v3_eb_precision.csv", index=False)
+    for _, r in t.iterrows():
+        k = f"ebval_band_{r['lo']:g}_{r['hi']:g}"
+        put(f"{k}_sd_pos", float(r["sd_pos"]), src)
+        put(f"{k}_sd_eb", float(r["sd_eb"]), src)
+        put(f"{k}_n", int(r["n"]), src)
+    # leave-one-dataset-out intervals, both readings, same construction
+    v = d[d["m"] <= 4]
+    cov = []
+    for _, r in d[both_ok].iterrows():
+        row = dict(gse=r["gse"], pi=r["pi"], band=r["band"])
+        for est, col in (("pi_eb", "err_eb"), ("pi_ebk", "err_ebk"),
+                         ("position", "err_pos")):
+            lo, hi, nn = eb_interval(r[est], r["band"], 0.95, v, col,
+                                     exclude=r["gse"])
+            row[f"{col}_cover"] = (lo <= r["pi"] <= hi) if np.isfinite(lo) \
+                else np.nan
+            row[f"{col}_width"] = hi - lo if np.isfinite(lo) else np.nan
+        cov.append(row)
+    cv = pd.DataFrame(cov)
+    cv.to_csv(TABDIR / "v3_eb_coverage.csv", index=False)
+    for col in ("err_eb", "err_ebk", "err_pos"):
+        ok = cv[f"{col}_cover"].notna()
+        put(f"ebval_{col}_coverage95", float(cv.loc[ok, f"{col}_cover"]
+                                             .astype(float).mean()), src)
+        put(f"ebval_{col}_width95_median",
+            float(cv.loc[ok, f"{col}_width"].median()), src)
+        for pi, sub in cv[ok].groupby("pi"):
+            put(f"ebval_{col}_coverage95_pi{pi:g}",
+                float(sub[f"{col}_cover"].astype(float).mean()), src)
+    # per-gene separation within experiments, disease genes at p < 0.05
+    a = d.dropna(subset=["auc_ratio_p05", "auc_llr_eb_p05"])
+    put("ebval_auc_n", int(len(a)), src)
+    for c in ("auc_ratio_p05", "auc_llr_eb_p05", "auc_llr_or_p05"):
+        put(f"ebval_{c}_median", float(a[c].median()), src)
+    put("ebval_auc_llr_minus_ratio",
+        float((a["auc_llr_eb_p05"] - a["auc_ratio_p05"]).median()), src)
+    put("ebval_auc_llr_or_minus_ratio",
+        float((a["auc_llr_or_p05"] - a["auc_ratio_p05"]).median()), src)
+    # refractory lists: share of the list that was in truth rescued, per
+    # experiment (median) and pooled over experiments (all listed genes)
+    for pi, sub in d.groupby("pi"):
+        for tag in ("naive", "eb", "ebk"):
+            n_, f_ = sub[f"{tag}_list_n"], sub[f"{tag}_list_fdp"]
+            put(f"ebval_{tag}_list_any_pi{pi:g}", float((n_ > 0).mean()), src)
+            put(f"ebval_{tag}_list_n_pi{pi:g}", float(n_.median()), src)
+            if pi in (0.0, 1.0):
+                continue
+            w = sub.dropna(subset=[f"{tag}_list_fdp"])
+            put(f"ebval_{tag}_list_fdp_pi{pi:g}_median",
+                float(f_.median()), src)
+            put(f"ebval_{tag}_list_fdp_pi{pi:g}_pooled",
+                float((w[f"{tag}_list_fdp"] * w[f"{tag}_list_n"]).sum() /
+                      max(w[f"{tag}_list_n"].sum(), 1)), src)
+    s1 = d[d["pi"] == 1.0]
+    for tag in ("naive", "eb", "ebk"):
+        put(f"ebval_{tag}_list_genes_pi1_median",
+            float(s1[f"{tag}_list_n"].median()), src)
+    put("ebval_ebk_tau_at_old_limit_rescored",
+        int((d.get("tau_ebk_tau2", d["tau_ebk"]) >= 1.99).sum()), src)
+
+
+def design_table(n):
+    """Planning table: where the error comes from, and how much of a
+    refractory list is real, by units per group (run_design_table.py)."""
+    f = TABDIR / "design_table.csv"
+    if not f.exists():
+        return
+    src = "design_table.csv"
+    d = pd.read_csv(f)
+    rows = []
+    for (nn, prev), sub in d.groupby(["n", "prevalence"]):
+        for cat, s in (("all", sub),
+                       ("idiopathic", sub[sub["category"] ==
+                                          "idiopathic autism"]),
+                       ("genetic", sub[sub["category"] !=
+                                       "idiopathic autism"])):
+            row = dict(n=nn, prevalence=prev, category=cat,
+                       p05_rescued=s["p05_list_rescued"].median(),
+                       fdr_rescued=s["fdr05_list_rescued"].median(),
+                       fdr_lists=int(s["fdr05_list_rescued"].notna().sum()),
+                       eb_rescued=s["eb_list_rescued"].median(),
+                       eb_lists=int(s["eb_list_rescued"].notna().sum()),
+                       eb_list_n=s["eb_list_n"].median(),
+                       p05_list_n=s["p05_list_n"].median(),
+                       eb_pi_err=(s["eb_pi"] - (1 - prev)).median())
+            rows.append(row)
+            k = f"design_{cat}_n{nn}_prev{prev:g}"
+            for c in ("p05_rescued", "fdr_rescued", "eb_rescued",
+                      "eb_list_n", "p05_list_n", "eb_pi_err"):
+                put(f"{k}_{c}", float(row[c]) if pd.notna(row[c]) else None,
+                    src)
+            put(f"{k}_fdr_lists", row["fdr_lists"], src)
+            put(f"{k}_eb_lists", row["eb_lists"], src)
+            put(f"{k}_signatures", int(len(s)), src)
+    pd.DataFrame(rows).to_csv(TABDIR / "v3_design_table.csv", index=False)
+    b = d[d["prevalence"] == d["prevalence"].min()]
+    for nn, sub in b.groupby("n"):
+        put(f"design_auc_p05_n{nn}", float(sub["auc_p05"].median()), src)
+        for c in [c for c in sub.columns if c.startswith(("auc_bin_",
+                                                          "share_bin_"))]:
+            put(f"design_{c}_n{nn}", float(sub[c].median()), src)
+
+
+def asd_large():
+    """Idiopathic autism at the largest open sizes (run_asd_large.py)."""
+    f = TABDIR / "asd_large.csv"
+    if not f.exists():
+        return
+    src = "asd_large.csv"
+    d = pd.read_csv(f)
+    for (gse, m), sub in d.groupby(["gse", "m"]):
+        k = f"asdlarge_{gse}_m{m}"
+        for c in [c for c in sub.columns if c not in ("gse", "m", "split")]:
+            v = sub[c].dropna()
+            if len(v):
+                put(f"{k}_{c}", float(v.median()), src)
+        put(f"{k}_n_held", [int(sub["n_held_H"].iloc[0]),
+                            int(sub["n_held_D"].iloc[0])], src)
+
+
+def eb_readings():
+    """Empirical-Bayes readings of the controls and treatment experiments,
+    with intervals from the validation errors at the same band
+    (run_eb_readings.py, run_eb_validation.py)."""
+    f = TABDIR / "eb_readings.csv"
+    if not f.exists() or not (TABDIR / "eb_validation_raw.csv").exists():
+        return
+    src = "eb_readings.csv; eb_validation_raw.csv; real_controls.csv"
+    r = pd.read_csv(f)
+    v = _eb_validation_frame()
+    v = v[v["m"] <= 4]
+    rc = pd.read_csv(TABDIR / "real_controls.csv").set_index("key")
+    cp = pd.read_csv(TABDIR / "v3_cohort_positions.csv").set_index("study")
+    band = {**rc["band"].to_dict(), **cp["band"].to_dict()}
+    pos = {**rc["position"].to_dict(), **cp["position"].to_dict()}
+    rows = []
+    # the reading with extra treated-group variance profiled (pi_ebk) is the
+    # primary one for real treated groups, which are handled apart from the
+    # reference groups; its interval comes from the same estimator's errors
+    for _, x in r.iterrows():
+        b = band.get(x["key"], np.nan)
+        row = x.to_dict()
+        row["band"], row["position"] = b, pos.get(x["key"], np.nan)
+        for lev in (0.90, 0.95, 0.99):
+            lo, hi, nn = (eb_interval(x["pi_ebk"], b, lev, v, col="err_ebk")
+                          if np.isfinite(b) else (np.nan, np.nan, 0))
+            row[f"eb_lo{int(lev * 100)}"] = lo
+            row[f"eb_hi{int(lev * 100)}"] = hi
+        rows.append(row)
+    t = pd.DataFrame(rows)
+    t["excluded"] = t["key"].isin(EXCLUDED_CONTROLS)
+    t["clone"] = t["key"].str.contains("g118e|cdkl5")
+    t["paired"] = t["key"].str.contains("mds")
+    for c in ("lo95", "hi95"):
+        t[f"pos_{c}"] = t["key"].map(rc[c]) if c in rc.columns else np.nan
+    t.to_csv(TABDIR / "v3_eb_readings.csv", index=False)
+    ctrl = t[t["kind"].isin(["positive", "negative"]) & ~t["excluded"]]
+    for kind, sub in ctrl.groupby("kind"):
+        truth = 1.0 if kind == "positive" else 0.0
+        put(f"ebread_{kind}_n", int(len(sub)), src)
+        put(f"ebread_{kind}_pi_median", float(sub["pi_ebk"].median()), src)
+        put(f"ebread_{kind}_tau_high", int((sub["tau_ebk"] >= 2).sum()), src)
+        for scope, s in (("informative", sub[sub["band"] >= 0.25]),
+                         ("informative_no_clone",
+                          sub[(sub["band"] >= 0.25) & ~sub["clone"] &
+                              ~sub["paired"]])):
+            s = s.dropna(subset=["eb_lo95"])
+            k = f"ebread_{kind}_{scope}"
+            put(f"{k}_n", int(len(s)), src)
+            put(f"{k}_pi_median", float(s["pi_ebk"].median()), src)
+            put(f"{k}_excl_none95", int((s["eb_lo95"] > 0).sum()), src)
+            put(f"{k}_excl_complete95", int((s["eb_hi95"] < 1).sum()), src)
+            put(f"{k}_cover95", int(((s["eb_lo95"] <= truth) &
+                                     (s["eb_hi95"] >= truth)).sum()), src)
+            put(f"{k}_width95_median",
+                float((s["eb_hi95"] - s["eb_lo95"]).median()), src)
+            # the calibrated position on the same controls
+            sp = s.dropna(subset=["pos_lo95"])
+            put(f"{k}_pos_n", int(len(sp)), src)
+            put(f"{k}_pos_excl_none95", int((sp["pos_lo95"] > 0).sum()), src)
+            put(f"{k}_pos_cover95", int(((sp["pos_lo95"] <= truth) &
+                                         (sp["pos_hi95"] >= truth)).sum()),
+                src)
+            put(f"{k}_pos_width95_median",
+                float((sp["pos_hi95"] - sp["pos_lo95"]).median()), src)
+        cl = sub[sub["clone"]]
+        put(f"ebread_{kind}_clone_n", int(len(cl)), src)
+        put(f"ebread_{kind}_clone_tau_high", int((cl["tau_ebk"] >= 2).sum()),
+            src)
+        put(f"ebread_{kind}_clone_list_range",
+            [int(cl["ebk_list_n"].min()), int(cl["ebk_list_n"].max())]
+            if len(cl) else None, src)
+        nc = sub[~sub["clone"] & ~sub["paired"]]
+        put(f"ebread_{kind}_noclone_tau_high",
+            int((nc["tau_ebk"] >= 2).sum()), src)
+        put(f"ebread_{kind}_noclone_list_max",
+            int(nc["ebk_list_n"].max()) if len(nc) else None, src)
+    tr = t[t["kind"] == "treatment"]
+    put("ebread_treatment_n", int(len(tr)), src)
+
+
+def variance_check():
+    """Treated-group tests with the variance of the reference groups only
+    (main analysis) or pooled over all three groups (run_variance_check.py)."""
+    f = TABDIR / "variance_check.csv"
+    if not f.exists():
+        return
+    src = "variance_check.csv"
+    d = pd.read_csv(f)
+    per = (d.groupby(["gse", "truth", "variance"])[["venn", "reversal"]]
+             .median().unstack("variance"))
+    put("varcheck_datasets", int(d["gse"].nunique()), src)
+    for crit in ("venn", "reversal"):
+        diff = per[(crit, "all")] - per[(crit, "ref")]
+        for truth, lab in (("n", "floor"), ("c", "ceiling")):
+            dd = diff.xs(truth, level="truth")
+            put(f"varcheck_{crit}_{lab}_median", float(dd.median()), src)
+            put(f"varcheck_{crit}_{lab}_iqr", [float(dd.quantile(.25)),
+                                               float(dd.quantile(.75))], src)
+
+
 def null_gene_shares(n):
     """Shares called rescued among genes WITHOUT a disease effect, at three
     units per arm and the median prior degrees of freedom of the NDD sets:
@@ -1602,6 +2272,8 @@ def main():
     mouse_nulls()
     learned_models()
     stress_tests()
+    deseq2_rerun()
+    cohort_fdr_rule()
     external_benchmark()
     thesis_variance()
     selection_rules()
@@ -1613,6 +2285,17 @@ def main():
     pooled()
     transfer()
     survey()
+    # revision: the within-group check, count models in R, thresholds and
+    # group sizes, the empirical-Bayes reading, design, autism genes
+    null_calibration(n, g, both)
+    count_checks()
+    variance_check()
+    thresholds(n)
+    design_table(n)
+    eb_validation()
+    eb_readings()
+    gene_sets()
+    asd_large()
     (TABDIR / "v3_numbers.json").write_text(json.dumps(NUM, indent=1))
     print(f"{len(NUM)} numbers -> {TABDIR / 'v3_numbers.json'}")
 

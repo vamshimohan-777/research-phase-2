@@ -27,6 +27,9 @@ COHORT = ["GSE201672", "GSE171191", "GSE206400", "GSE207181", "GSE150510",
           # human cell models
           "GSE268177", "GSE325168", "GSE277844", "GSE239412", "GSE211063"]
 CACHE = DATA_PROC / "corpus_matrix"
+# contributors that a submitter entered surname first ("Last,,First"),
+# against GEO's "First,Middle,Last"; checked against the linked publication
+SURNAME_FIRST = {"GSE260963": {0, 1, 2}}   # Pozzer D, Breccia M, Florio E
 
 
 def matrix_text(gse):
@@ -95,9 +98,11 @@ def entry(gse):
     contrib = (field(txt, "!Series_contributor")
                or field(txt, "!Series_contact_name"))
     names = []
-    for c in contrib:
+    for i, c in enumerate(contrib):
         parts = [p.strip() for p in c.split(",")]
         first, last = parts[0], parts[-1]
+        if i in SURNAME_FIRST.get(gse, ()):
+            first, last = last, first
         middle = parts[1] if len(parts) == 3 else ""
         names.append(f"{tex(last)}, {initials(first, middle)}")
     status = (field(txt, "!Series_status") or [""])[0]

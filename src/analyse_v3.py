@@ -1744,6 +1744,25 @@ def partial_rescue():
                 float(s["tau_ebk"].max()), src)
             put(f"partial_{model}_rho{rho:g}_flagged",
                 int((s["tau_ebk"] >= TAU_FLAG).sum()), src)
+        # the graded model of the same simulated experiments
+        if "rho_bar" in s.columns:
+            for c in ("rho_bar", "share_half"):
+                put(f"partial_{model}_rho{rho:g}_{c}",
+                    float(s[c].median()), src)
+                put(f"partial_{model}_rho{rho:g}_{c}_iqr",
+                    [float(s[c].quantile(.25)), float(s[c].quantile(.75))],
+                    src)
+            put(f"partial_{model}_rho{rho:g}_tau_g_max",
+                float(s["tau_g"].max()), src)
+    if "rho_bar" in d.columns:
+        for model, s in d.groupby("model"):
+            put(f"partial_{model}_rho_bar_mae",
+                float((s["rho_bar"] - s["rho"]).abs().mean()), src)
+            put(f"partial_{model}_pi_ebk_mae",
+                float((s["pi_ebk"] - s["rho"]).abs().mean()), src)
+            mp = s[[f"{r}_pos" for r in RULES]].mean(axis=1)
+            put(f"partial_{model}_position_mae",
+                float((mp - s["rho"]).abs().mean()), src)
 
 
 def null_calibration(n, g, both):
@@ -2103,16 +2122,24 @@ def design_table(n):
                        eb_rescued=s["eb_list_rescued"].median(),
                        eb_lists=int(s["eb_list_rescued"].notna().sum()),
                        eb_list_n=s["eb_list_n"].median(),
+                       g_rescued=(s["g_list_rescued"].median()
+                                  if "g_list_rescued" in s else np.nan),
+                       g_lists=(int(s["g_list_rescued"].notna().sum())
+                                if "g_list_rescued" in s else 0),
+                       g_list_n=(s["g_list_n"].median()
+                                 if "g_list_n" in s else np.nan),
                        p05_list_n=s["p05_list_n"].median(),
                        eb_pi_err=(s["eb_pi"] - (1 - prev)).median())
             rows.append(row)
             k = f"design_{cat}_n{nn}_prev{prev:g}"
             for c in ("p05_rescued", "fdr_rescued", "eb_rescued",
-                      "eb_list_n", "p05_list_n", "eb_pi_err"):
+                      "eb_list_n", "p05_list_n", "eb_pi_err", "g_rescued",
+                      "g_list_n"):
                 put(f"{k}_{c}", float(row[c]) if pd.notna(row[c]) else None,
                     src)
             put(f"{k}_fdr_lists", row["fdr_lists"], src)
             put(f"{k}_eb_lists", row["eb_lists"], src)
+            put(f"{k}_g_lists", row["g_lists"], src)
             put(f"{k}_signatures", int(len(s)), src)
     pd.DataFrame(rows).to_csv(TABDIR / "v3_design_table.csv", index=False)
     b = d[d["prevalence"] == d["prevalence"].min()]
@@ -2362,6 +2389,31 @@ def seqc_mixtures():
             put(f"{k}_n{n}_pos_median", float(sn["position"].median()), src)
             put(f"{k}_n{n}_ebk_median", float(sn["pi_ebk"].median()), src)
             put(f"{k}_n{n}_experiments", int(len(sn)), src)
+    # the graded model on the same experiments: its mean rescue fraction,
+    # its extra variance, and each gene's posterior against the fraction
+    # that gene truly recovered
+    if "rho_bar" in d.columns:
+        for mix, s in d.groupby("mixture"):
+            k = f"seqc_{mix}"
+            put(f"{k}_g_median", float(s["rho_bar"].median()), src)
+            put(f"{k}_g_iqr", [float(s["rho_bar"].quantile(.25)),
+                               float(s["rho_bar"].quantile(.75))], src)
+            put(f"{k}_g_mae", float((s["rho_bar"] - s["truth_mean"]).abs()
+                                    .mean()), src)
+            put(f"{k}_g_tau_median", float(s["tau_g"].median()), src)
+            put(f"{k}_g_tau_ge8", float((s["tau_g"] >= TAU_FLAG).mean()), src)
+            put(f"{k}_share_half_median", float(s["share_half"].median()),
+                src)
+            for c in ("gene_r_post", "gene_r_raw", "gene_mae_post",
+                      "gene_mae_raw", "gene_cov90", "gene_width90"):
+                if c in s.columns:
+                    put(f"{k}_{c}", float(s[c].median()), src)
+            w = s.dropna(subset=["g_list_fdp"])
+            put(f"{k}_g_list_any", float((s["g_list_n"] > 0).mean()), src)
+            put(f"{k}_g_list_n_median", float(s["g_list_n"].median()), src)
+            put(f"{k}_g_list_fdp_pooled",
+                float((w["g_list_fdp"] * w["g_list_n"]).sum() /
+                      max(w["g_list_n"].sum(), 1)), src)
     put("seqc_effect_ge1_share", float((d["truth_n"] / d["n_genes"])
                                        .median()), src)
     put("seqc_flag_share", float(d["flag"].mean()), src)
@@ -2404,6 +2456,388 @@ def null_gene_shares(n):
                                           r[f"p05_{rule}_c"]) / 2),
             "simulation (calls.simulate_rates), G = point mass at zero")
     put("nulls_d0", d0, "ndd_corpus_results.csv")
+
+
+# ------------------------------------------------ machine-learning revision
+def bayes_limit():
+    """Trained classifiers against the Bayes limit that power sets
+    (run_bayes_limit.py; theory.bayes_auc)."""
+    f = TABDIR / "bayes_limit.csv"
+    if not f.exists():
+        return
+    src = "bayes_limit.csv; bayes_limit_bins.csv"
+    t = pd.read_csv(f)
+    put("bayes_datasets", int(len(t)), src)
+    for c in ("rho", "ratio_sim", "boosted trees", "neural network",
+              "logistic", "bayes_g", "oracle", "bound_mean", "resolvable"):
+        put(f"bayes_{c.replace(' ', '_')}_median", float(t[c].median()), src)
+    put("bayes_obs_vs_sim_r", float(np.corrcoef(t["rho"], t["ratio_sim"])
+                                    [0, 1]), src)
+    put("bayes_obs_vs_sim_mae", float((t["rho"] - t["ratio_sim"]).abs()
+                                      .mean()), src)
+    put("bayes_gbt_vs_sim_r", float(np.corrcoef(t["boosted trees"],
+                                                t["ratio_sim"])[0, 1]), src)
+    for c in ("boosted trees", "neural network", "logistic", "rho"):
+        k = c.replace(" ", "_")
+        put(f"bayes_gap_oracle_{k}_median", float((t["oracle"] - t[c])
+                                                  .median()), src)
+        put(f"bayes_above_oracle_{k}", int((t[c] > t["oracle"] + 0.01)
+                                           .sum()), src)
+    for nd, s in t.groupby("ndd"):
+        k = "ndd" if nd else "general"
+        put(f"bayes_{k}_oracle_median", float(s["oracle"].median()), src)
+        put(f"bayes_{k}_resolvable_median", float(s["resolvable"].median()),
+            src)
+    b = pd.read_csv(TABDIR / "bayes_limit_bins.csv")
+    s = b.groupby(["n", "bin_lo"])[["mean_abs_delta", "ratio", "oracle",
+                                    "bound"]].median().reset_index()
+    s.to_csv(TABDIR / "v3_bayes_bins.csv", index=False)
+    s["bound_vs_oracle"] = (s["bound"] - s["oracle"]).abs()
+    s["oracle_minus_ratio"] = s["oracle"] - s["ratio"]
+    put("bayes_bins_bound_vs_oracle_max", float(s["bound_vs_oracle"].max()),
+        src)
+    put("bayes_bins_gap_ratio_range", [float(s["oracle_minus_ratio"].min()),
+                                       float(s["oracle_minus_ratio"].max())],
+        src)
+    big = s[s["bin_lo"] >= 0.75]
+    put("bayes_bins_gap_ratio_big_max", float(big["oracle_minus_ratio"]
+                                              .max()), src)
+    for _, r in s.iterrows():
+        k = f"bayes_bin_n{int(r['n'])}_{r['bin_lo']:g}"
+        for c in ("ratio", "oracle", "bound", "mean_abs_delta"):
+            put(f"{k}_{c}", float(r[c]), src)
+
+
+def resolvable(n):
+    """Share of genes whose rescue any rule could call at AUC >= 0.80, from
+    each neurodevelopmental dataset's deconvolved effect distribution
+    (theory.resolvable_fraction), by units per group."""
+    from theory import (bayes_auc_selected, resolvable_effect,
+                        resolvable_fraction, units_needed)
+    src = "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+    rows = []
+    for _, r in n.iterrows():
+        z = np.load(DATA_PROC / "ndd_corpus_deconv" / f"{r['gse']}.npz")
+        grid, w = z["grid"], z["w"]
+        for m in (2, 3, 4, 6, 8, 12, 16, 24, 32, 48):
+            _, sel = bayes_auc_selected(grid, w, m)
+            rows.append(dict(gse=r["gse"], category=r["category"], n=m,
+                             resolvable=resolvable_fraction(grid, w, m),
+                             resolvable_selected=sel))
+    t = pd.DataFrame(rows)
+    t["idiopathic"] = t["category"] == "idiopathic autism"
+    t.to_csv(TABDIR / "v3_resolvable.csv", index=False)
+    for m in (2, 3, 4, 6, 8, 12, 16, 24, 32, 48):
+        put(f"resolvable_effect_n{m}", resolvable_effect(m), "theory.py")
+    put("units_needed_delta0.5", units_needed(0.5), "theory.py")
+    put("units_needed_delta0.25", units_needed(0.25), "theory.py")
+    put("units_needed_delta1", units_needed(1.0), "theory.py")
+    for (idio, m), s in t.groupby(["idiopathic", "n"]):
+        k = f"resolvable_{'idio' if idio else 'genetic'}_n{m}"
+        put(f"{k}_median", float(s["resolvable"].median()), src)
+        put(f"{k}_range", [float(s["resolvable"].min()),
+                           float(s["resolvable"].max())], src)
+        put(f"{k}_selected_median", float(s["resolvable_selected"].median()),
+            src)
+        put(f"{k}_ge10pct", int((s["resolvable"] >= 0.10).sum()), src)
+    # the smallest size at which half of each dataset's selected genes are
+    # resolvable (never within 48 units counted as larger than any size)
+    first = (t[t["resolvable_selected"] >= 0.5].groupby("gse")["n"].min()
+             .reindex(t["gse"].unique()))
+    cat = t.drop_duplicates("gse").set_index("gse")["idiopathic"]
+    for idio in (False, True):
+        v = first[cat[first.index] == idio].fillna(np.inf)
+        put(f"resolvable_half_selected_n_{'idio' if idio else 'genetic'}",
+            [None if np.isinf(x) else float(x)
+             for x in (v.min(), v.median(), v.max())], src)
+        put(f"resolvable_half_selected_never_"
+            f"{'idio' if idio else 'genetic'}", int(np.isinf(v).sum()), src)
+
+
+def shrinkage():
+    """Does deconvolution hide large effects in idiopathic autism?
+    (run_shrinkage_check.py)"""
+    f = TABDIR / "shrinkage_check.csv"
+    if not f.exists():
+        return
+    src = "shrinkage_check.csv"
+    t = pd.read_csv(f)
+    s = t.groupby(["gse", "spike_size", "spike"])[
+        ["true_ge1", "est_ge1", "true_r12", "est_r12"]].mean().reset_index()
+    s.to_csv(TABDIR / "v3_shrinkage.csv", index=False)
+    sp = s[s["spike"] > 0].copy()
+    sp["recovered"] = sp["est_ge1"] / sp["true_ge1"]
+    put("shrink_datasets", int(s["gse"].nunique()), src)
+    # the smallest dataset (fewer than seven units in a group) is reported
+    # apart: there the deconvolution cannot resolve effects at all
+    sizes = t.drop_duplicates("gse").set_index("gse")[["n_H", "n_D"]]
+    small = set(sizes.index[sizes.min(axis=1) < 7])
+    put("shrink_small_datasets", sorted(small), src)
+    big = sp[~sp["gse"].isin(small)]
+    for size, x in big.groupby("spike_size"):
+        r = x.groupby("gse")["recovered"].median()
+        put(f"shrink_recovered_{size:g}sd_range", [float(r.min()),
+                                                   float(r.max())], src)
+    for g, x in sp.groupby("gse"):
+        put(f"shrink_{g}_recovered_median", float(x["recovered"].median()),
+            src)
+    z = s[s["spike"] == 0]
+    zb = (z[~z["gse"].isin(small)].groupby("gse")
+          [["true_ge1", "est_ge1", "true_r12", "est_r12"]].mean())
+    put("shrink_r12_overestimated", int((zb["est_r12"] > zb["true_r12"])
+                                        .sum()), src)
+    put("shrink_r12_larger_datasets", int(len(zb)), src)
+    put("shrink_r12_ratio_range", [float((zb["est_r12"] / zb["true_r12"])
+                                         .min()),
+                                   float((zb["est_r12"] / zb["true_r12"])
+                                         .max())], src)
+    put("shrink_nospike_est_ge1_max", float(zb["est_ge1"].max()), src)
+    zs = z[z["gse"].isin(small)]
+    if len(zs):
+        put("shrink_small_est_over_true_ge1",
+            float((sp[sp["gse"].isin(small)]["recovered"]).median()), src)
+
+
+def graded_validation():
+    """The graded latent-variable model against the two-state model and the
+    calibrated position, in mosaic and graded labelled experiments
+    (run_graded_validation.py; mosaic positions and two-state shares from
+    eb_validation_raw.csv)."""
+    f = TABDIR / "graded_validation_raw.csv"
+    if not f.exists():
+        return
+    src = "graded_validation_raw.csv; eb_validation_raw.csv"
+    from run_selective import tau_threshold, validation_frame
+    d = validation_frame()
+    tau_star, _ = tau_threshold(d)
+    put("gval_experiments", int(len(d)), src)
+    put("gval_datasets", int(d["gse"].nunique()), src)
+    for kind, s in d.groupby("kind"):
+        put(f"gval_{kind}_experiments", int(len(s)), src)
+    rows = []
+    for (kind, truth), s in d.groupby(["kind", "truth"]):
+        row = dict(kind=kind, truth=truth, n=len(s),
+                   tau_flag=float((s["tau_g"] > tau_star).mean()))
+        for est, tag in (("rho_bar", "graded"), ("pi_ebk", "twostate"),
+                         ("position", "position")):
+            e = (s[est] - s["truth"]).dropna()
+            row[f"{tag}_median"] = float(s[est].median())
+            row[f"{tag}_mae"] = float(e.abs().mean())
+            put(f"gval_{kind}_t{truth:g}_{tag}_median", row[f"{tag}_median"],
+                src)
+            put(f"gval_{kind}_t{truth:g}_{tag}_mae", row[f"{tag}_mae"], src)
+        rows.append(row)
+    pd.DataFrame(rows).to_csv(TABDIR / "v3_graded_validation.csv",
+                              index=False)
+    for scope, s in (("all", d), ("mosaic", d[d["kind"] == "mosaic"]),
+                     ("graded", d[d["kind"] == "graded"])):
+        ok = s[["rho_bar", "pi_ebk", "position"]].notna().all(axis=1)
+        s = s[ok]
+        for est, tag in (("rho_bar", "graded"), ("pi_ebk", "twostate"),
+                         ("position", "position")):
+            e = s[est] - s["truth"]
+            put(f"gval_{scope}_{tag}_mae", float(e.abs().mean()), src)
+            put(f"gval_{scope}_{tag}_sd", float(e.std()), src)
+            put(f"gval_{scope}_{tag}_bias", float(e.mean()), src)
+        put(f"gval_{scope}_n_both", int(len(s)), src)
+    # gene by gene: the posterior mean rescue fraction against the truth,
+    # and the raw rescue fraction clipped to 0-1, disease genes at p < 0.05
+    for kind, s in d.groupby("kind"):
+        put(f"gval_{kind}_gene_mae_post", float(s["gene_mae_post"].median()),
+            src)
+        put(f"gval_{kind}_gene_mae_raw", float(s["gene_mae_raw"].median()),
+            src)
+        put(f"gval_{kind}_gene_cov90", float(s["gene_cov90"].median()), src)
+    # refractory lists of the graded model, pooled over experiments (share
+    # of all listed genes in truth rescued), overall and among experiments
+    # answered by the abstention rules (selective_validation.csv)
+    def pooled(s):
+        w_ = s.dropna(subset=["g_list_fdp"])
+        return float((w_["g_list_fdp"] * w_["g_list_n"]).sum() /
+                     max(w_["g_list_n"].sum(), 1))
+    m = d[(d["kind"] == "mosaic") & d["truth"].between(0.01, 0.99)]
+    w = m.dropna(subset=["g_list_fdp"])
+    put("gval_mosaic_glist_fdp_pooled", pooled(m), src)
+    put("gval_mosaic_glist_fdp_median", float(w["g_list_fdp"].median()),
+        src)
+    sv = TABDIR / "selective_validation.csv"
+    if sv.exists():
+        s_ = pd.read_csv(sv)
+        s_ = s_[s_["kind"] == "mosaic"]
+        for truth, x in s_.groupby("truth"):
+            if not 0 < truth < 1:
+                continue
+            put(f"gval_mosaic_t{truth:g}_glist_fdp_pooled", pooled(x), src)
+            put(f"gval_mosaic_t{truth:g}_glist_fdp_pooled_answered",
+                pooled(x[x["answered"]]), src)
+            put(f"gval_mosaic_t{truth:g}_glist_fdp_median",
+                float(x["g_list_fdp"].dropna().median()), src)
+        e_ = pd.read_csv(TABDIR / "eb_validation_raw.csv")
+        for truth, x in e_.groupby("pi"):
+            if not 0 < truth < 1:
+                continue
+            for tag in ("ebk", "naive"):
+                w_ = x.dropna(subset=[f"{tag}_list_fdp"])
+                put(f"gval_mosaic_t{truth:g}_{tag}_list_fdp_pooled",
+                    float((w_[f"{tag}_list_fdp"] * w_[f"{tag}_list_n"]).sum()
+                          / max(w_[f"{tag}_list_n"].sum(), 1)), src)
+    for truth, s in d[d["kind"] == "mosaic"].groupby("truth"):
+        put(f"gval_mosaic_t{truth:g}_glist_any", float((s["g_list_n"] > 0)
+                                                       .mean()), src)
+        put(f"gval_mosaic_t{truth:g}_glist_n", float(s["g_list_n"].median()),
+            src)
+    gr = d[(d["kind"] == "graded") & (d["truth"] >= 0.5)]
+    put("gval_graded_ge05_glist_any", float((gr["g_list_n"] > 0).mean()),
+        src)
+    put("gval_graded_ge05_glist_n_median", float(gr["g_list_n"].median()),
+        src)
+    # the extra-variance flag where rescue is graded, both models
+    for kind, s in d.groupby("kind"):
+        put(f"gval_{kind}_tau_g_flag", float((s["tau_g"] > tau_star).mean()),
+            src)
+        if "tau_ebk" in s.columns:
+            put(f"gval_{kind}_tau_ebk_ge8", float((s["tau_ebk"] >= 8).mean()),
+                src)
+
+
+def selective():
+    """Selective reading: abstention rules fixed on the labelled
+    experiments, then applied once to real controls, the SEQC mixtures and
+    the treatment experiments (run_selective.py)."""
+    f = TABDIR / "selective_summary.csv"
+    if not f.exists():
+        return
+    src = ("selective_summary.csv; selective_meta.csv; selective_real.csv; "
+           "selective_riskcov.csv")
+    meta = pd.read_csv(TABDIR / "selective_meta.csv",
+                       index_col=0)["value"].to_dict()
+    for k, v in meta.items():
+        put(f"sel_{k.replace(' ', '_').replace('(', '').replace(')', '')}",
+            float(v), src)
+    s = pd.read_csv(f)
+    for r in s.itertuples():
+        k = (f"sel_{r.set.replace(' ', '_')}_{r.estimator.replace('-', '')}"
+             f"_{r.scope.replace(' ', '_')}")
+        for c in ("n", "share", "coverage", "mae", "width"):
+            v = getattr(r, c)
+            put(f"{k}_{c}", float(v) if pd.notna(v) else None, src)
+    rr = pd.read_csv(TABDIR / "selective_real.csv")
+    ctrl = rr[rr["kind"].isin(["positive", "negative"]) & ~rr["excluded"]]
+    put("sel_controls_n", int(len(ctrl)), src)
+    put("sel_controls_answered", int(ctrl["answered"].sum()), src)
+    put("sel_controls_power_fail", int((~ctrl["power_ok"]).sum()), src)
+    put("sel_controls_fit_fail", int((ctrl["power_ok"] & ~ctrl["fit_ok"])
+                                     .sum()), src)
+    # clone or differentiation-batch controls (another line or batch of the
+    # same genotype as treated group); the paired MECP2 duplication
+    # controls are counted with the others
+    cl = ctrl[ctrl["clone"]]
+    put("sel_controls_clone_n", int(len(cl)), src)
+    put("sel_controls_clone_fit_fail", int((~cl["fit_ok"]).sum()), src)
+    put("sel_controls_clone_answered", int(cl["answered"].sum()), src)
+    nc = ctrl[~ctrl["clone"]]
+    put("sel_controls_noclone_n", int(len(nc)), src)
+    put("sel_controls_noclone_fit_fail", int((~nc["fit_ok"]).sum()), src)
+    put("sel_controls_tau_clone_range", [float(cl["tau_g"].min()),
+                                         float(cl["tau_g"].max())], src)
+    put("sel_controls_tau_noclone_max", float(nc["tau_g"].max()), src)
+    allc = ctrl.dropna(subset=["rho_bar_lo"])
+    cov_all = ((allc["rho_bar_lo"] <= allc["truth"]) &
+               (allc["truth"] <= allc["rho_bar_hi"]))
+    put("sel_controls_with_interval", int(len(allc)), src)
+    put("sel_controls_covered_all", int(cov_all.sum()), src)
+    miss = allc[~cov_all]
+    put("sel_controls_missed_keys", sorted(miss["key"].tolist()), src)
+    put("sel_controls_missed_abstained", int((~miss["answered"]).sum()), src)
+    ans = ctrl[ctrl["answered"]]
+    cov = ((ans["rho_bar_lo_fit"] <= ans["truth"]) &
+           (ans["truth"] <= ans["rho_bar_hi_fit"]))
+    put("sel_controls_answered_covered", int(cov.sum()), src)
+    for kind, x in ans.groupby("kind"):
+        put(f"sel_controls_answered_{kind}_n", int(len(x)), src)
+        put(f"sel_controls_answered_{kind}_rho_bar_median",
+            float(x["rho_bar"].median()), src)
+    tr = rr[rr["in_cohort"]].copy()
+    put("sel_treat_n", int(len(tr)), src)
+    put("sel_treat_answered", int(tr["answered"].sum()), src)
+    put("sel_treat_power_fail", int((~tr["power_ok"]).sum()), src)
+    put("sel_treat_fit_fail", int((tr["power_ok"] & ~tr["fit_ok"]).sum()),
+        src)
+    put("sel_treat_fit_fail_keys", sorted(tr.loc[tr["power_ok"] &
+                                                 ~tr["fit_ok"], "key"]
+                                          .tolist()), src)
+    a = tr[tr["answered"]]
+    conf = set(CONFOUNDED)
+    for lev, lo_c, hi_c in ((95, "rho_bar_lo_fit", "rho_bar_hi_fit"),
+                            (99, "rho_bar_lo99_fit", "rho_bar_hi99_fit")):
+        en = a[a[lo_c] > 0]
+        ec = a[a[hi_c] < 1]
+        put(f"sel_treat_excl_none{lev}", int(len(en)), src)
+        put(f"sel_treat_excl_complete{lev}", int(len(ec)), src)
+        put(f"sel_treat_excl_none{lev}_keys", sorted(en["key"].tolist()), src)
+        put(f"sel_treat_excl_complete{lev}_keys", sorted(ec["key"].tolist()),
+            src)
+        put(f"sel_treat_excl_none{lev}_unconfounded",
+            sorted(k for k in en["key"] if k not in conf), src)
+        put(f"sel_treat_excl_complete{lev}_unconfounded",
+            sorted(k for k in ec["key"] if k not in conf), src)
+        put(f"sel_treat_neither{lev}", int(len(a) - len(en) - len(ec)), src)
+    put("sel_treat_answered_keys", sorted(a["key"].tolist()), src)
+    # by series (GEO accession)
+    put("sel_treat_answered_series", int(a["series"].nunique()), src)
+    en = a[a["rho_bar_lo_fit"] > 0]
+    put("sel_treat_excl_none95_series", int(en["series"].nunique()), src)
+    put("sel_treat_excl_none95_unconf_series",
+        int(en.loc[~en["key"].isin(conf), "series"].nunique()), src)
+    ec = a[a["rho_bar_hi_fit"] < 1]
+    put("sel_treat_excl_complete95_series", int(ec["series"].nunique()), src)
+    rc = pd.read_csv(TABDIR / "selective_riskcov.csv")
+    for (score, cov_), x in rc.groupby(["score", "coverage"]):
+        if abs(cov_ - 0.5) < 1e-9 or abs(cov_ - 1.0) < 1e-9:
+            put(f"sel_risk_{score.split(' ')[0]}_at{int(round(cov_ * 100))}",
+                float(x["risk"].iloc[0]), src)
+    q = TABDIR / "selective_seqc.csv"
+    if q.exists():
+        sq = pd.read_csv(q)
+        mx = sq[sq["mixture"].isin(["C", "D"])]
+        put("sel_seqc_answered", float(mx["answered"].mean()), src)
+        put("sel_seqc_fit_fail", float((~mx["fit_ok"]).mean()), src)
+        put("sel_seqc_tau_g_median", float(mx["tau_g"].median()), src)
+        for mix, x in mx.groupby("mixture"):
+            put(f"sel_seqc_{mix}_rho_bar_median", float(x["rho_bar"].median()),
+                src)
+            put(f"sel_seqc_{mix}_truth_median", float(x["truth"].median()),
+                src)
+            c = ((x["rho_bar_lo"] <= x["truth"]) &
+                 (x["truth"] <= x["rho_bar_hi"]))
+            put(f"sel_seqc_{mix}_cover", float(c[x["rho_bar_lo"].notna()]
+                                               .mean()), src)
+            put(f"sel_seqc_{mix}_tau_g_flag", float((~x["fit_ok"]).mean()),
+                src)
+
+
+def ml_transfer():
+    """Transfer across biology and the learning curve (run_ml_transfer.py)."""
+    f1, f2 = TABDIR / "ml_transfer.csv", TABDIR / "ml_learning_curve.csv"
+    if not (f1.exists() and f2.exists()):
+        return
+    src = "ml_transfer.csv; ml_learning_curve.csv"
+    t = pd.read_csv(f1)
+    put("mltransfer_datasets", int(len(t)), src)
+    put("mltransfer_other_median", float(t["trained_other"].median()), src)
+    put("mltransfer_ndd_median", float(t["trained_ndd"].median()), src)
+    put("mltransfer_rho_median", float(t["rho"].median()), src)
+    put("mltransfer_diff_median", float((t["trained_other"] -
+                                         t["trained_ndd"]).median()), src)
+    lc = pd.read_csv(f2)
+    s = lc.groupby("n_train")[["auc_median", "rho_median", "gain_median"]]\
+        .median()
+    for nn, r in s.iterrows():
+        put(f"mllc_n{nn}_auc", float(r["auc_median"]), src)
+        put(f"mllc_n{nn}_gain", float(r["gain_median"]), src)
+    put("mllc_rho", float(s["rho_median"].median()), src)
+    put("mllc_range", [float(s["auc_median"].min()),
+                       float(s["auc_median"].max())], src)
 
 
 def main():
@@ -2459,6 +2893,14 @@ def main():
     seqc_mixtures()
     gene_sets()
     asd_large()
+    # machine-learning revision: the Bayes limit, the resolvable fraction,
+    # the deconvolution check, the graded model and selective reading
+    bayes_limit()
+    resolvable(n)
+    shrinkage()
+    graded_validation()
+    selective()
+    ml_transfer()
     (TABDIR / "v3_numbers.json").write_text(json.dumps(NUM, indent=1))
     print(f"{len(NUM)} numbers -> {TABDIR / 'v3_numbers.json'}")
 

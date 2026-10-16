@@ -221,6 +221,188 @@ def fdp_list(p_ref, alpha=0.10, min_p=0.5):
     return mask
 
 
+# ------------------------------------------------ graded (continuous) rescue
+#
+# The model above lets a gene be rescued or not. A treatment may instead move
+# a gene part of the way: with rescue fraction rho its treated group sits a
+# fraction (1 - rho) of the disease effect from healthy tissue, so
+#
+#     y ~ N((1 - rho) * delta, 1/m_T + 1/m_H)      with Cov(x, y) = 1/m_H.
+#
+# rho = 1 and rho = 0 are the two states of the model above. Here rho has its
+# own distribution F on a grid over [0, 1], estimated, like G, by
+# nonparametric maximum likelihood (EM) from all genes at once; genes without
+# a disease effect have the same likelihood for every rho and carry no weight.
+# The mean of F is the mean rescue fraction, which equals the rescued share
+# when each gene is rescued or not and the common fraction when every gene
+# moves part of the way, so it is the one experiment-level quantity whose
+# truth does not depend on which of the two happened. Each gene gets a
+# posterior over rho: a continuous rescue fraction with a credible interval.
+
+RHO_GRID = np.linspace(0.0, 1.0, 21)
+TAU_GRID = (0.0, 0.1, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 5.0, 8.0, 12.0,
+            20.0)
+
+
+def _prune(grid, w, eps=1e-5):
+    """Support of an NPMLE: grid points carrying non-negligible weight (EM
+    leaves tiny weights everywhere; dropping mass below eps changes no
+    likelihood by more than that share)."""
+    grid, w = np.asarray(grid, float), np.asarray(w, float)
+    keep = w > eps
+    if not keep.any():
+        keep = w >= w.max()
+    return grid[keep], w[keep] / w[keep].sum()
+
+
+def graded_likelihood(x, y, grid, w, m_h, m_d, m_t, rho_grid=RHO_GRID,
+                      df=None, tau2=0.0, c_eff=0.0):
+    """Per-gene likelihood of (x, y) at each rescue fraction rho_k, with the
+    disease effect integrated over G. Returns (L, L_eff), genes x K, the
+    second counting only effects |delta| >= c_eff."""
+    gr, ww = _prune(grid, w)
+    x = np.asarray(x, float)[:, None]
+    y = np.asarray(y, float)[:, None]
+    g = gr[None, :]
+    a, b, c = _cov(m_h, m_d, m_t, tau2)
+    det = a * b - c * c
+    u = x - g
+    eff = (np.abs(gr) >= c_eff)[None, :]
+    n, K = x.shape[0], len(rho_grid)
+    L, Le = np.empty((n, K)), np.empty((n, K))
+    norm = 1.0 / (2 * np.pi * np.sqrt(det))
+    for k, r in enumerate(rho_grid):
+        v = y - (1.0 - r) * g
+        q = (b * u * u - 2 * c * u * v + a * v * v) / det
+        if df is None or df > 1e5:
+            dens = norm * np.exp(-0.5 * q)
+        else:
+            dens = norm * (1 + q / df) ** (-(df + 2) / 2)
+        Kk = dens * ww[None, :]
+        L[:, k] = Kk.sum(1)
+        Le[:, k] = (Kk * eff).sum(1)
+    return L, Le
+
+
+def fit_rho(L, f0=None, iters=400, tol=1e-9):
+    """NPMLE of the distribution F of rescue fractions on the grid, by EM
+    accelerated with SQUAREM (Varadhan and Roland 2008), which keeps EM's
+    monotone ascent but needs far fewer steps when many genes carry little
+    information. Returns (weights, log-likelihood)."""
+    L = np.maximum(np.asarray(L, float), 1e-300)
+    # genes whose likelihood is the same at every rho say nothing about F
+    spread = L.max(1) / L.min(1)
+    L = L[spread > 1.0 + 1e-6]
+    K = L.shape[1]
+    if L.shape[0] == 0:
+        return np.full(K, 1.0 / K), 0.0
+    L = L / L.max(1, keepdims=True)         # rescale rows: same maximiser
+
+    def em(f):
+        mix = L @ f
+        g = f * (L / mix[:, None]).mean(0)
+        return g / g.sum()
+
+    def ll_of(f):
+        return float(np.log(np.maximum(L @ f, 1e-300)).sum())
+
+    f = np.full(K, 1.0 / K) if f0 is None else np.asarray(f0, float).copy()
+    f = np.maximum(f, 1e-10)
+    f /= f.sum()
+    ll = ll_of(f)
+    for _ in range(iters):
+        f1 = em(f)
+        f2 = em(f1)
+        r, v = f1 - f, (f2 - f1) - (f1 - f)
+        nv = np.sqrt((v * v).sum())
+        if nv < 1e-14:
+            f_new = f2
+        else:
+            alpha = min(-np.sqrt((r * r).sum()) / nv, -1.0)
+            fp = f - 2 * alpha * r + alpha * alpha * v
+            fp = np.maximum(fp, 1e-12)
+            f_new = em(fp / fp.sum())
+            if ll_of(f_new) < ll_of(f2):
+                f_new = f2
+        ll_new = ll_of(f_new)
+        f = f_new
+        if ll_new - ll < tol * max(abs(ll_new), 1.0):
+            ll = ll_new
+            break
+        ll = ll_new
+    return f, ll
+
+
+def fit_graded(x, y, grid, w, m_h, m_d, m_t, rho_grid=RHO_GRID, df=None,
+               c_eff=0.5, taus=TAU_GRID, n_sub=4000, seed=0):
+    """Distribution of rescue fractions with extra treated-group variance
+    profiled out (tau2 in multiples of 1/m_t, as in fit_pi_tau).
+
+    Genes without a disease effect pin tau2 down (their treated contrast is
+    centred on zero whatever rho is), and genes with one pin F down, so a
+    treated group that sits apart from its source group and a treatment that
+    moves every gene part of the way are told apart. The profile over tau2 is
+    first run on a random subset of n_sub genes and then refined on all genes
+    at the best value and its two neighbours. Returns a dict with F, the mean
+    rescue fraction, the share of genes rescued at least halfway, tau (times
+    m_t), the log-likelihood, and the per-gene likelihoods."""
+    x, y = np.asarray(x, float), np.asarray(y, float)
+    ok = np.isfinite(x) & np.isfinite(y)
+    xo, yo = x[ok], y[ok]
+
+    def profile(xs, ys, cand, f0=None):
+        best = None
+        for tf in cand:
+            tau2 = tf / m_t
+            L, Le = graded_likelihood(xs, ys, grid, w, m_h, m_d, m_t,
+                                      rho_grid, df, tau2, c_eff)
+            f, _ = fit_rho(L, f0)
+            f0 = f
+            # tau2 is compared on the likelihood of every gene, including
+            # those that say nothing about rho
+            ll = float(np.log(np.maximum(L @ f, 1e-300)).sum())
+            if best is None or ll > best["ll"]:
+                best = dict(ll=ll, f=f, tau2=tau2, tf=tf, L=L, Le=Le)
+        return best
+
+    taus = list(taus)
+    if len(xo) > n_sub and len(taus) > 3:
+        sub = np.random.default_rng(seed).choice(len(xo), n_sub,
+                                                 replace=False)
+        j = taus.index(profile(xo[sub], yo[sub], taus)["tf"])
+        cand = taus[max(j - 1, 0): j + 2]
+    else:
+        cand = taus
+    best = profile(xo, yo, cand)
+    f = best["f"]
+    rg = np.asarray(rho_grid)
+    return dict(f=f, rho_bar=float(f @ rg),
+                share_half=float(f[rg >= 0.5].sum()),
+                share_full=float(f[rg >= 0.95].sum()),
+                tau=best["tau2"] * m_t, ll=best["ll"], L=best["L"],
+                Le=best["Le"], ok=ok, rho_grid=rg)
+
+
+def posterior_graded(fit, level=0.90):
+    """Per-gene posterior over rho: mean rescue fraction, a central credible
+    interval, the probability of recovering at least half the disease
+    effect, and of being refractory (less than half, with a disease effect
+    of at least c_eff). Arrays are over the genes used in the fit."""
+    L, Le, f, rg = fit["L"], fit["Le"], fit["f"], fit["rho_grid"]
+    post = np.maximum(L, 1e-300) * f[None, :]
+    tot = post.sum(1)
+    post = post / tot[:, None]
+    cdf = np.cumsum(post, 1)
+    a = (1 - level) / 2
+    lo = rg[np.minimum((cdf < a).sum(1), len(rg) - 1)]
+    hi = rg[np.minimum((cdf < 1 - a).sum(1), len(rg) - 1)]
+    low = rg < 0.5
+    p_ref = (Le[:, low] * f[low][None, :]).sum(1) / np.maximum(
+        (np.maximum(L, 1e-300) * f[None, :]).sum(1), 1e-300)
+    return dict(rho_mean=post @ rg, rho_lo=lo, rho_hi=hi,
+                p_half=post[:, ~low].sum(1), p_refractory=p_ref)
+
+
 def read(h, d, t, sig, m_h, m_d, m_t, grid=None, w=None, c_eff=0.5,
          genes=None):
     """Everything for one experiment from group means and residual SDs.

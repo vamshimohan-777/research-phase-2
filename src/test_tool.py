@@ -18,7 +18,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tool"))
 sys.path.insert(0, str(ROOT / "src"))
 
-from rescuefloor import plan, read_experiment, required_n   # noqa: E402
+from rescuefloor import (bayes_limit, plan, read_experiment,  # noqa: E402
+                         read_graded, required_n, resolvable)
 
 RULES = ("direction", "ratio", "venn", "reversal")
 TOL = 0.03          # simulation noise between runs with different seeds
@@ -74,7 +75,33 @@ def test_plan_and_required_n():
           f"n for 0.9 = {n}")
 
 
+def test_graded_reader():
+    """The graded reader recovers a known mean rescue fraction and abstains
+    when the treated group sits apart from both reference groups."""
+    rng = np.random.default_rng(1)
+    g, n = 12000, 6
+    mu = rng.normal(0, 1.5, g) * (rng.random(g) < 0.3)
+    H = rng.normal(0, 1, (g, n))
+    D = mu[:, None] + rng.normal(0, 1, (g, n))
+    rescued = rng.random(g) < 0.5
+    T = np.where(rescued, 0.0, mu)[:, None] + rng.normal(0, 1, (g, n))
+    r = read_graded(H, D, T)
+    assert r.power_ok and r.fit_ok, r
+    assert abs(r.mean_rescue - 0.5) < 0.1, r.mean_rescue
+    shift = rng.normal(0, 2.0, g)[:, None]           # another clone or batch
+    r2 = read_graded(H, D, T + shift)
+    assert not r2.fit_ok, r2.extra_variance
+    assert abs(bayes_limit(1.0, 3) - 0.8413) < 1e-3
+    share = resolvable(H, D, 6)
+    assert 0.0 <= share <= 1.0
+    print(f"graded reader: {r.mean_rescue:.2f} (truth 0.5), interval "
+          f"{r.interval[0]:.2f}-{r.interval[1]:.2f}; shifted treated group: "
+          f"extra variance {r2.extra_variance:g}, abstained; resolvable at 6 "
+          f"per group {share:.2f}")
+
+
 if __name__ == "__main__":
     test_plan_and_required_n()
+    test_graded_reader()
     test_matches_paper()
     print("ok")

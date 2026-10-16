@@ -26,8 +26,9 @@ C_EFF = 0.5
 def read(lx, st):
     from deconv import npmle
     from ebayes import fit_prior
-    from ebrescue import (components, fdp_list, fit_pi, fit_pi_tau,
-                          information, posterior)
+    from ebrescue import (components, fdp_list, fit_graded, fit_pi,
+                          fit_pi_tau, information, posterior,
+                          posterior_graded)
     X = lx.to_numpy(float)
     A = {a: X[:, (st["arm"] == a).to_numpy()] for a in ("H", "D", "T")}
     nH, nD, nT = (A[a].shape[1] for a in ("H", "D", "T"))
@@ -50,10 +51,16 @@ def read(lx, st):
     lst = fdp_list(post["p_refractory"], 0.10)
     pk, tau2, ck = fit_pi_tau(x, y, grid, w, nH, nD, nT, C_EFF, df=dfe)
     lk = fdp_list(posterior(ck, pk)["p_refractory"], 0.10)
+    # the graded reading: a distribution of rescue fractions, extra
+    # treated-group variance profiled, and a refractory list from it
+    fg = fit_graded(x, y, grid, w, nH, nD, nT, df=dfe, c_eff=C_EFF)
+    lg = fdp_list(posterior_graded(fg)["p_refractory"], 0.10)
     return dict(n_H=nH, n_D=nD, n_T=nT, pi_eb=pi,
                 info_eb=information(comp["L_c"], comp["L_n"], pi),
                 eb_list_n=int(lst.sum()), pi_ebk=pk, tau_ebk=tau2 * nT,
-                ebk_list_n=int(lk.sum()))
+                ebk_list_n=int(lk.sum()), rho_bar=fg["rho_bar"],
+                share_half=fg["share_half"], tau_g=fg["tau"],
+                g_list_n=int(lg.sum()))
 
 
 if __name__ == "__main__":
@@ -73,7 +80,8 @@ if __name__ == "__main__":
         rows.append(dict(key=key, series=series, kind=kind, source=source,
                          **r))
         print(f"  {key:<22} {kind:<9} pi {r['pi_eb']:.2f} "
-              f"(tau-profiled {r['pi_ebk']:.2f}) list {r['eb_list_n']}",
+              f"(tau-profiled {r['pi_ebk']:.2f}) list {r['eb_list_n']}; "
+              f"graded {r['rho_bar']:.2f} tau {r['tau_g']:g}",
               flush=True)
     for study in STUDIES:
         try:
@@ -87,7 +95,8 @@ if __name__ == "__main__":
         rows.append(dict(key=study.key, series=study.accession,
                          kind="treatment", source=study.group, **r))
         print(f"  {study.key:<22} treatment pi {r['pi_eb']:.2f} "
-              f"(tau-profiled {r['pi_ebk']:.2f}) list {r['eb_list_n']}",
+              f"(tau-profiled {r['pi_ebk']:.2f}) list {r['eb_list_n']}; "
+              f"graded {r['rho_bar']:.2f} tau {r['tau_g']:g}",
               flush=True)
     out = pd.DataFrame(rows)
     out.to_csv(TABDIR / "eb_readings.csv", index=False)

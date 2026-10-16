@@ -1,17 +1,22 @@
 """Build the installable package `rescuefloor` from the analysis modules.
 
-The package answers, for a planned or published rescue experiment, the four
+The package answers, for a planned or published rescue experiment, the
 questions the paper says should accompany any reported share of rescued genes:
 
     floor    what an untreated group would be credited with
     ceiling  what a completely effective treatment would be credited with
     AUC      whether gene-level calls can be made at all at this design
+    limit    the Bayes limit of a gene-level call, and the resolvable fraction
     n        how many units per group a target resolution would need
+    reading  the graded latent-variable model's mean rescue fraction, with a
+             validated interval, or an abstention (power rule or fit rule)
 
 It must not drift from the code that produced the paper, so its numerical
 core is copied here from the analysis modules rather than rewritten, and
 `test_tool.py` checks that the package reproduces the floors in
-results/tables/v3_numbers.json.
+results/tables/v3_numbers.json. The abstention rules and the interval table
+of the graded reading are read from the paper's result tables
+(selective_meta.csv, selective_validation.csv) when the package is built.
 
     python make_tool.py   ->  tool/
 """
@@ -26,7 +31,7 @@ OUT = ROOT / "tool"
 PKG = OUT / "rescuefloor"
 
 # the numerical core, copied verbatim
-CORE = ["ebayes.py", "deconv.py", "calls.py"]
+CORE = ["ebayes.py", "deconv.py", "calls.py", "ebrescue.py", "theory.py"]
 
 PYPROJECT = '''\
 [build-system]
@@ -35,8 +40,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "rescuefloor"
-version = "1.0.0"
-description = "Floors, ceilings and resolution for transcriptomic rescue experiments"
+version = "2.0.0"
+description = "Floors, ceilings, Bayes limits and a selective graded reader for transcriptomic rescue experiments"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -63,16 +68,21 @@ computes the floor, the ceiling, the separation attainable between completely
 rescued and unrescued genes, and the group size a target separation needs,
 from the healthy and disease groups alone --- before any treated group exists.
 
-    >>> from rescuefloor import plan
+    >>> from rescuefloor import plan, read_graded, resolvable
     >>> r = plan(healthy, disease, n_treated=4)      # genes x samples
     >>> r.floor["venn"], r.ceiling["venn"], r.auc_p05
+    >>> resolvable(healthy, disease, n=4)            # share of genes
+    >>> g = read_graded(healthy, disease, treated)
+    >>> g.answered, g.mean_rescue, g.interval
 
 See `rescuefloor --help` for the command line.
 """
-from .api import Design, Reading, plan, read_experiment, required_n
+from .api import (Design, GradedReading, Reading, bayes_limit, plan,
+                  read_experiment, read_graded, required_n, resolvable)
 
-__all__ = ["Design", "Reading", "plan", "read_experiment", "required_n"]
-__version__ = "1.0.0"
+__all__ = ["Design", "GradedReading", "Reading", "bayes_limit", "plan",
+           "read_experiment", "read_graded", "required_n", "resolvable"]
+__version__ = "2.0.0"
 '''
 
 API = '''\
@@ -86,8 +96,17 @@ import numpy as np
 from .calls import RULES, calls, rates, simulate_rates
 from .deconv import npmle, predicted_error_rates
 from .ebayes import fit_prior
+from .ebrescue import fdp_list, fit_graded, posterior_graded
+from .theory import bayes_auc, resolvable_fraction
 
 GATES = ("p05", "fdr05")
+
+# The abstention rules and the interval table of the graded reading, fixed
+# on the paper's labelled experiments (written by make_tool.py from
+# results/tables/selective_meta.csv and selective_validation.csv).
+POWER_BAND = @POWER_BAND@
+TAU_STAR = @TAU_STAR@
+INTERVALS = @INTERVALS@
 
 
 def _moderated(H, D):
@@ -232,6 +251,101 @@ def read_experiment(healthy, disease, treated, gate="p05", **kw):
                    design.informative)
 
 
+def bayes_limit(delta, n):
+    """The highest AUC any rule can reach in telling a rescued from an
+    unrescued gene of true standardised effect delta at n units per group:
+    Phi(|delta| sqrt(n / 3))."""
+    return bayes_auc(delta, n)
+
+
+def resolvable(healthy, disease, n, auc=0.80):
+    """Share of genes whose effect, under the distribution deconvolved from
+    these healthy and disease groups, lets the Bayes limit reach `auc` at n
+    units per group."""
+    grid, w, _ = _effects(healthy, disease)
+    return resolvable_fraction(grid, w, n, auc)
+
+
+def _interval(estimate, band):
+    """95% interval of the mean rescue fraction from the errors of answered
+    labelled experiments of similar band."""
+    for lo_b, hi_b, q_lo, q_hi in INTERVALS:
+        if lo_b <= band < hi_b:
+            return estimate - q_hi, estimate - q_lo
+    return float("nan"), float("nan")
+
+
+@dataclass
+class GradedReading:
+    """The graded latent-variable model's reading of an experiment."""
+    design: Design
+    mean_rescue: float
+    share_half: float
+    extra_variance: float
+    interval: tuple
+    power_ok: bool
+    fit_ok: bool
+    gene_rescue: np.ndarray = field(repr=False, default=None)
+    gene_lower: np.ndarray = field(repr=False, default=None)
+    gene_upper: np.ndarray = field(repr=False, default=None)
+    refractory: np.ndarray = field(repr=False, default=None)
+
+    @property
+    def answered(self):
+        return bool(self.power_ok and self.fit_ok)
+
+    def __str__(self):
+        out = [str(self.design)]
+        if not self.power_ok:
+            out.append("  abstained (power rule): the band is below "
+                       f"{POWER_BAND}; this design cannot tell no rescue "
+                       "from complete rescue")
+        elif not self.fit_ok:
+            out.append("  abstained (fit rule): the treated group's extra "
+                       f"variance is {self.extra_variance:g} times that of its "
+                       f"mean (threshold {TAU_STAR:g}); it fits neither "
+                       "reference group, as a separate clone or batch would")
+        else:
+            lo, hi = self.interval
+            out.append(f"  mean rescue fraction {self.mean_rescue:.2f} "
+                       f"(95% interval {lo:.2f} to {hi:.2f}; 0 = none, "
+                       "1 = complete)")
+            out.append(f"  genes recovering at least half: "
+                       f"{self.share_half:.2f}; refractory list "
+                       f"(expected false discovery 10%): "
+                       f"{int(np.sum(self.refractory))} genes")
+        return "\\n".join(out)
+
+
+def read_graded(healthy, disease, treated, **kw):
+    """Read an experiment with the graded latent-variable model: the mean
+    rescue fraction with its validated interval, each gene's posterior rescue
+    fraction and a refractory list, or an abstention. Arrays are genes x
+    samples on a log2 scale."""
+    H, D, T = (np.asarray(a, float) for a in (healthy, disease, treated))
+    nH, nD, nT = H.shape[1], D.shape[1], T.shape[1]
+    design = plan(H, D, nT, **kw)
+    s2, dft, _ = _moderated(H, D)
+    sig = np.sqrt(s2)
+    x = (D.mean(1) - H.mean(1)) / sig
+    y = (T.mean(1) - H.mean(1)) / sig
+    dfe = dft if dft < 1e5 else None
+    grid, w = npmle(x, 1 / nH + 1 / nD, n_grid=121, df=dfe)
+    fg = fit_graded(x, y, grid, w, nH, nD, nT, df=dfe, c_eff=0.5)
+    po = posterior_graded(fg)
+    n = len(x)
+    full = {k: np.full(n, np.nan) for k in ("m", "lo", "hi")}
+    full["m"][fg["ok"]] = po["rho_mean"]
+    full["lo"][fg["ok"]] = po["rho_lo"]
+    full["hi"][fg["ok"]] = po["rho_hi"]
+    refr = np.zeros(n, bool)
+    refr[fg["ok"]] = fdp_list(po["p_refractory"], 0.10)
+    return GradedReading(design, fg["rho_bar"], fg["share_half"], fg["tau"],
+                         _interval(fg["rho_bar"], design.band),
+                         design.band >= POWER_BAND, fg["tau"] <= TAU_STAR,
+                         full["m"], full["lo"], full["hi"], refr)
+
+
 def required_n(healthy, disease, target=0.8, gate="p05", among="p05",
                candidates=(3, 4, 5, 6, 8, 10, 12, 16, 20, 24, 32, 40),
                seed=7):
@@ -261,7 +375,7 @@ import sys
 
 import numpy as np
 
-from .api import plan, read_experiment, required_n
+from .api import plan, read_experiment, read_graded, required_n
 
 
 def _read_matrix(path, sep=None):
@@ -352,6 +466,10 @@ def main(argv=None):
     if t:
         T = Y[:, len(h) + len(d):]
         print(read_experiment(H, D, T, gate=a.gate))
+        g = read_graded(H, D, T, gate=a.gate)
+        print("  graded reading:")
+        print("\\n".join(str(g).split("\\n")[-2:] if g.answered
+                        else str(g).split("\\n")[-1:]))
     else:
         print(plan(H, D, a.n_treated, gate=a.gate))
     n, auc = required_n(H, D, target=a.target, gate=a.gate)
@@ -389,12 +507,19 @@ any treated group exists:
 * the **separation** (AUC) attainable between completely rescued and
   unrescued genes, among the genes a study would classify;
 * the **group size** a target separation would need;
+* the **Bayes limit** of a gene-level call and the **resolvable fraction**
+  of genes at a planned group size;
 * and, if a treated group is supplied, the **calibrated position** of the
-  reported share between its floor and ceiling.
+  reported share between its floor and ceiling, and the graded
+  latent-variable model's **mean rescue fraction** with a validated 95%
+  interval, each gene's posterior rescue fraction and a refractory list
+  with a controlled false discovery proportion --- or an **abstention**,
+  when the design cannot tell no rescue from complete rescue (power rule) or
+  the treated group fits neither reference group (fit rule).
 
-It is the tool behind Puppala et al., *How many genes can a transcriptomic
-rescue experiment resolve? Experiments with known outcomes in autism and
-related neurodevelopmental conditions*. A static planning page for the 26
+It is the tool behind Puppala et al., *Machine learning from experiments
+with known outcomes for reading transcriptomic rescue in autism and related
+neurodevelopmental conditions*. A static planning page for the 26
 neurodevelopmental signatures of the paper is in `planner.html`. MIT
 licensed.
 
@@ -425,6 +550,10 @@ the same way as in the paper unless `--already-log` is given.
 
     required_n(healthy, disease, target=0.8)     # (n per group, predicted AUC)
 
+    resolvable(healthy, disease, n=4)            # share of resolvable genes
+    g = read_graded(healthy, disease, treated)
+    g.answered, g.mean_rescue, g.interval, g.gene_rescue
+
 ## Reporting checklist
 
 Report, for every share of rescued genes:
@@ -432,8 +561,8 @@ Report, for every share of rescued genes:
 1. the criterion, and how disease genes were selected;
 2. units per group in each of the three groups;
 3. the **floor** and **ceiling** at that design and signature;
-4. the **calibrated position** with an interval, or a statement that the band
-   is too narrow to place the share;
+4. the **mean rescue fraction** or **calibrated position** with a validated
+   interval, or the abstention and its reason;
 5. whether gene-level claims rest on genes passing a false discovery rate
    filter --- and if not, that they are not gene-level claims.
 '''
@@ -459,7 +588,8 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tool"))
 sys.path.insert(0, str(ROOT / "src"))
 
-from rescuefloor import plan, read_experiment, required_n   # noqa: E402
+from rescuefloor import (bayes_limit, plan, read_experiment,  # noqa: E402
+                         read_graded, required_n, resolvable)
 
 RULES = ("direction", "ratio", "venn", "reversal")
 TOL = 0.03          # simulation noise between runs with different seeds
@@ -515,11 +645,63 @@ def test_plan_and_required_n():
           f"n for 0.9 = {n}")
 
 
+def test_graded_reader():
+    """The graded reader recovers a known mean rescue fraction and abstains
+    when the treated group sits apart from both reference groups."""
+    rng = np.random.default_rng(1)
+    g, n = 12000, 6
+    mu = rng.normal(0, 1.5, g) * (rng.random(g) < 0.3)
+    H = rng.normal(0, 1, (g, n))
+    D = mu[:, None] + rng.normal(0, 1, (g, n))
+    rescued = rng.random(g) < 0.5
+    T = np.where(rescued, 0.0, mu)[:, None] + rng.normal(0, 1, (g, n))
+    r = read_graded(H, D, T)
+    assert r.power_ok and r.fit_ok, r
+    assert abs(r.mean_rescue - 0.5) < 0.1, r.mean_rescue
+    shift = rng.normal(0, 2.0, g)[:, None]           # another clone or batch
+    r2 = read_graded(H, D, T + shift)
+    assert not r2.fit_ok, r2.extra_variance
+    assert abs(bayes_limit(1.0, 3) - 0.8413) < 1e-3
+    share = resolvable(H, D, 6)
+    assert 0.0 <= share <= 1.0
+    print(f"graded reader: {r.mean_rescue:.2f} (truth 0.5), interval "
+          f"{r.interval[0]:.2f}-{r.interval[1]:.2f}; shifted treated group: "
+          f"extra variance {r2.extra_variance:g}, abstained; resolvable at 6 "
+          f"per group {share:.2f}")
+
+
 if __name__ == "__main__":
     test_plan_and_required_n()
+    test_graded_reader()
     test_matches_paper()
     print("ok")
 '''
+
+
+def _api_with_rules():
+    """The API with the abstention rules and the interval table of the
+    graded reading filled in from the paper's result tables."""
+    import numpy as np
+    import pandas as pd
+    tab = ROOT / "results" / "tables"
+    meta = pd.read_csv(tab / "selective_meta.csv",
+                       index_col=0)["value"].to_dict()
+    v = pd.read_csv(tab / "selective_validation.csv")
+    v = v[(v["m"] <= 4) & (v["tau_g"] <= meta["tau_star"])]
+    err = v["rho_bar"] - v["truth"]
+    rows = []
+    for lo in np.round(np.arange(0.25, 0.95, 0.05), 2):
+        near = err[(v["band"] - (lo + 0.025)).abs() <= 0.1].dropna()
+        if len(near) < 20:
+            continue
+        rows.append((float(lo), float(round(lo + 0.05, 2)),
+                     round(float(near.quantile(0.025)), 4),
+                     round(float(near.quantile(0.975)), 4)))
+    rows[-1] = (rows[-1][0], 1.01, rows[-1][2], rows[-1][3])
+    return (API.replace("@POWER_BAND@", repr(float(meta["band_star"])))
+               .replace("@TAU_STAR@", repr(float(meta["tau_star"])))
+               .replace("@INTERVALS@", "[\n    " + ",\n    ".join(
+                   repr(r) for r in rows) + "]"))
 
 
 def main():
@@ -538,7 +720,7 @@ def main():
                   f"# Do not edit here: edit src/{name} and rebuild.\n")
         (PKG / name).write_text(header + src, encoding="utf-8")
     (PKG / "__init__.py").write_text(INIT, encoding="utf-8")
-    (PKG / "api.py").write_text(API, encoding="utf-8")
+    (PKG / "api.py").write_text(_api_with_rules(), encoding="utf-8")
     (PKG / "cli.py").write_text(CLI, encoding="utf-8")
     (OUT / "pyproject.toml").write_text(PYPROJECT, encoding="utf-8")
     (OUT / "README.md").write_text(README, encoding="utf-8")

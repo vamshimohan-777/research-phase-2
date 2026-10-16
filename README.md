@@ -1,9 +1,9 @@
 # Gene-level rescue in autism and related neurodevelopmental conditions
 
-Code for *How many genes can a transcriptomic rescue experiment resolve?
-Experiments with known outcomes in autism and related neurodevelopmental
-conditions* (Puppala, Kasi, Tanuku, Kota, Annabathula; research article
-prepared for Molecular Autism).
+Code for *Machine learning from experiments with known outcomes for reading
+transcriptomic rescue in autism and related neurodevelopmental conditions*
+(Puppala, Kasi, Tanuku, Kota, Annabathula; research article prepared for
+Molecular Autism).
 
 Licensed under the [MIT License](LICENSE). Everything runs on one machine with
 Python (numpy / scipy / pandas / scikit-learn / statsmodels / PyDESeq2 /
@@ -18,62 +18,48 @@ page that predicts what a planned experiment can resolve.
 
 ## The findings
 
-Rescue experiments sequence healthy, untreated and treated tissue and report
-which disease genes a treatment returned toward normal. We built rescue
-experiments whose answer is known, from real data: the treated group is drawn
-from held-out healthy samples (complete rescue) or held-out untreated disease
-samples (no rescue), with the same reference groups, so every gene is
-labelled.
+Machine learning could read transcriptomic rescue experiments gene by gene,
+but it needs labelled examples. We built them from real data: the healthy and
+disease groups of 26 neurodevelopmental datasets (and 134 of other
+conditions) are split into halves, and the treated group is drawn from the
+held-out halves so that its outcome is known --- complete rescue, none, a
+known share of genes (mosaic) or every gene a known part of the way
+(graded). Power analysis, from the healthy and disease groups alone, explains
+every result.
 
-* **The construction holds.** Two halves of one group, compared with the test
-  a study would use, give a gene at FDR < 0.05 in 10.7% of comparisons in the
-  26 neurodevelopmental datasets; chance-sized hits (1-9 genes) are 2.7%, and
-  the excess comes from 10 datasets with paired samples (line, batch,
-  individual), none of idiopathic autism. Median inflation factor 0.98. Every
-  result holds without the structured datasets. On the same splits in R,
-  DESeq2 reports such genes in 51% of human and 84% of mouse comparisons,
-  edgeR's quasi-likelihood test in 14% and 26%, voom in 9% and 30%,
-  limma-trend in 11% and 30%.
-* **Selection threshold and group size.** At FDR < 0.05 calls are almost
-  perfect (AUC 0.98) but only 5 of 26 datasets give 30 genes; at p < 0.05
-  (the most permissive rule in use) nearly all do, with median AUC 0.72,
-  reliable (>= 0.80) in 8, none idiopathic. More units help genetic models
-  (0.64 at two units, 0.79 at four, within the same datasets) but not
-  idiopathic autism (0.45-0.61 up to six).
-* **Why.** At three units per group, genes with true effects >= 1.75 residual
-  SD are classified almost perfectly (AUC 0.99), genes selected by chance not
-  at all (0.52); a weak signature fills the list with the latter. In
-  idiopathic autism at most 0.15% of genes have an effect of one SD; the two
-  largest open cohorts give no FDR gene at 2-9 units per group, and their
-  p < 0.05 genes rarely replicate (2-10%) and are not enriched for the
-  PsychENCODE autism genes. SFARI and constrained genes are no harder to
-  resolve than other genes of the same expression.
-* **Better statistics do not help.** Classifiers trained on about a million
-  labelled genes (159 datasets, grouped cross-validation) gain a median of
-  0.002-0.006 AUC; the likelihood ratio, the best any per-gene statistic can
-  do, matches the rescue fraction to within 0.005.
-* **Calibrated estimation helps, within limits.** An empirical-Bayes reading
-  (`ebrescue.py`) estimates the share of genes rescued from all genes and
-  gives refractory lists with a controlled error rate. In 2,720 experiments
-  built from real data with a known fraction rescued, each gene either
-  rescued or not, it errs less than the calibrated position (mean absolute
-  error 0.24 against 0.37), but its validated 95% intervals are no narrower
-  (median width 1.52 against 1.43). Where every gene is partly rescued (SEQC
-  titration mixtures, true mean 0.78 and 0.35) it reports which state genes
-  are nearer, not how far they moved (0.99 and 0.07), while the position
-  tracks the truth (0.82 and 0.50). In simulation, a study-style refractory list at three units per group is
-  79% genes that were in truth rescued when a tenth are refractory; the
-  empirical-Bayes list holds this at 6-8% but is short or empty. Pooled over
-  real-data experiments in which most genes were rescued, its lists are as
-  often wrong as the study's (45% against 42%), and it misreads controls whose
-  treated group is another clone or batch, which its estimate of extra
-  treated-group variance flags (8-20 times the variance of the group mean,
-  against at most 5 in the other 29 of 39 real controls).
-* **Treatment experiments.** 33 experiments in autism models (24 GEO series)
-  read against their own floors and ceilings and by the empirical-Bayes
-  share; gene restoration in Dravet and Rett mice gives the clearest
-  positive readings. Refractory lists overlap beyond effect size only when the
-  same treatment is repeated.
+* **Trained classifiers reach a Bayes limit, and the rescue fraction is
+  already at it.** Boosted trees, a neural network and logistic regression
+  trained on about a million labelled genes (159 datasets, grouped
+  cross-validation) score a median AUC of 0.80, 0.78 and 0.78 against 0.78
+  for the rescue fraction. No rule can exceed Phi(|delta| sqrt(n/3)) for a
+  gene of true effect delta at n units per group (`theory.bayes_auc`;
+  checked to within 0.008 of the most powerful test in every effect class).
+  More training data (5 to 120 datasets) and training on other conditions do
+  not help.
+* **Idiopathic autism is beyond reach at feasible sizes.** At three to six
+  units per group 24-48% of genes are resolvable in genetic conditions and
+  0.1-0.2% in idiopathic autism; half of the genes a study would select
+  become resolvable at about 3 units (median genetic) against 32 (median
+  idiopathic). Deconvolution recovers 96-99% of spiked large effects, so
+  this is not shrinkage.
+* **A latent-variable model estimates how much was rescued.** The graded
+  model (`ebrescue.fit_graded`) has a mean absolute error of 0.22 against
+  0.27 for a two-state model and 0.37 for the published shares' calibrated
+  position (3,992 labelled experiments); it reads graded rescue correctly
+  (0.27 and 0.71 at truth 0.25 and 0.75, where the two-state model reads
+  0.04 and 0.93) and the SEQC titration mixtures (0.80 and 0.35 at 0.78 and
+  0.35). Honest negatives: per-gene probabilities are overconfident near 0
+  and 1, recalibration does not help, and refractory lists still fail when a
+  held-out healthy half sits partway toward disease.
+* **It knows when not to answer.** Abstaining below a band of 0.25 (power
+  rule) or when the treated group's extra variance exceeds 5 (fit rule, the
+  99th percentile in exchangeable labelled experiments) answers 68% of
+  labelled experiments with 95.5% interval coverage; on real controls every
+  coverage failure was abstained and all ten single-clone controls were set
+  aside. A learned selector does no better than the band alone.
+* **Treatment experiments.** 20 of 33 experiments in autism models are
+  answered; six unconfounded ones from four series exclude no rescue, five
+  of them restoring the causal gene (Dravet, Rett, MECP2 duplication).
 
 ## Where each result comes from
 
@@ -106,10 +92,15 @@ labelled.
 | Constructed experiments in mouse brain | `run_mouse_nulls.py` | `mouse_nulls.csv`, `p05_validation*.csv` |
 | Trained models for the gene-level call | `run_ml_calls.py` | `ml_calls*.csv` |
 | Learned and conformalised intervals; simulation posterior | `run_ml_intervals.py`, `run_posterior.py` | `ml_intervals*.csv`, `posterior_*.csv` |
+| Bayes limit of a gene-level call; resolvable fraction | `theory.py`, `test_theory.py`, `run_bayes_limit.py`, `analyse_v3.resolvable` | `bayes_limit*.csv`, `v3_resolvable.csv` |
+| Learning curve and transfer across conditions | `run_ml_transfer.py` | `ml_learning_curve.csv`, `ml_transfer.csv` |
+| Deconvolution check in idiopathic autism | `run_shrinkage_check.py` | `shrinkage_check.csv` |
+| Graded latent-variable model on labelled experiments | `ebrescue.fit_graded`, `test_ebrescue.py`, `run_graded_validation.py` | `graded_validation_raw.csv`, `graded_validation_calib.csv` |
+| Selective reading (abstention rules, conformal intervals, risk-coverage) | `run_selective.py` | `selective_*.csv` |
 | Count model and donor clustering | `run_stress.py` | `stress_*.csv` |
 | The analysis repeated with PyDESeq2 | `run_deseq2.py` | `deseq2_*.csv` |
 | Every quoted number | `analyse_v3.py` | `results/tables/v3_numbers.json` |
-| Molecular Autism figures, tables, supplement | `figures_ma.py`, `make_tables_v3.py --ma`, `make_supplementary_v3.py --ma`, `make_data_refs.py` | `paper/molecular_autism/` (Additional files 1-4) |
+| Molecular Autism figures, tables, supplement | `figures_ml.py` (main figures), `figures_ma.py` (supplementary figures), `make_tables_v3.py --ma`, `make_supplementary_v3.py --ma`, `make_data_refs.py` | `paper/molecular_autism/` (Additional files 1-4) |
 | Quick reproduction; planning page | `quick_headlines.py`, `notebooks/quick_headlines.ipynb`; `make_planner.py` | printed; `tool/planner.html` |
 
 ## The tool

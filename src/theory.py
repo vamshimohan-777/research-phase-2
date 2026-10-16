@@ -181,6 +181,90 @@ def rho_hat_quantiles(q, delta, sigma, n_H, n_D, n_T, tau=0.0):
     return out if out.size > 1 else float(out[0])
 
 
+# ------------------------------------------------- the Bayes limit of a call
+#
+# Telling a rescued gene (treated mean = healthy) from an unrescued one
+# (treated mean = disease) is a test between two bivariate normals for the
+# standardised contrasts x = (D - H)/sigma and y = (T - H)/sigma:
+#
+#     rescued      (x, y) ~ N((delta, 0),     S)
+#     not rescued  (x, y) ~ N((delta, delta), S),
+#     S = [[a, c], [c, b]],  a = 1/n_D + 1/n_H,  b = 1/n_T + 1/n_H,  c = 1/n_H.
+#
+# Even when the gene's true effect delta is known, the most powerful test
+# (Neyman-Pearson) is linear in (x, y) and its separation is
+#
+#     d' = |delta| / sqrt(b - c^2/a),   AUC* = Phi(d' / sqrt(2)).
+#
+# A rule that does not know delta, trained or not, can only do worse, so AUC*
+# bounds the AUC of every classifier of these data for genes of that effect.
+# The test statistic is c x - a y; given x it has the same distribution
+# whatever x is, so selecting genes on their disease contrast leaves the bound
+# unchanged. In a balanced design (n per group) d'^2 = 2 n delta^2 / 3 and
+#
+#     AUC* = Phi(|delta| sqrt(n / 3)),
+#
+# and the statistic is T compared with the midpoint of H and D, which is the
+# rescue fraction compared with one half: gene by gene, the statistic studies
+# already compute is the optimal one.
+
+def bayes_separation(delta, n_H, n_D, n_T):
+    """d' of the most powerful test of rescue against no rescue for a gene
+    of standardised effect delta (known), with group sizes n_H, n_D, n_T."""
+    a = 1.0 / n_D + 1.0 / n_H
+    b = 1.0 / n_T + 1.0 / n_H
+    c = 1.0 / n_H
+    return np.abs(np.asarray(delta, float)) / np.sqrt(b - c * c / a)
+
+
+def bayes_auc(delta, n_H, n_D=None, n_T=None):
+    """AUC* = Phi(d'/sqrt 2): the AUC no rule can exceed for genes of effect
+    delta. Balanced when only n_H is given."""
+    n_D = n_H if n_D is None else n_D
+    n_T = n_H if n_T is None else n_T
+    return stats.norm.cdf(bayes_separation(delta, n_H, n_D, n_T)
+                          / np.sqrt(2.0))
+
+
+def resolvable_effect(n, auc=0.80):
+    """Smallest |delta| (residual SDs) whose rescue any rule can call with
+    the given AUC at n units per group: z_auc * sqrt(3 / n)."""
+    return float(stats.norm.ppf(auc) * np.sqrt(3.0 / n))
+
+
+def units_needed(delta, auc=0.80):
+    """Units per group at which a gene of effect delta reaches the given
+    Bayes AUC: 3 z_auc^2 / delta^2."""
+    return float(3.0 * stats.norm.ppf(auc) ** 2 / np.asarray(delta) ** 2)
+
+
+def resolvable_fraction(grid, w, n, auc=0.80):
+    """Share of genes, under the effect distribution (grid, w), whose rescue
+    any rule could call with the given AUC at n units per group."""
+    grid, w = np.asarray(grid, float), np.asarray(w, float)
+    return float(w[np.abs(grid) >= resolvable_effect(n, auc)].sum())
+
+
+def bayes_auc_selected(grid, w, n, alpha=0.05, df=None):
+    """Expected Bayes AUC* over the genes a study would select (disease
+    contrast significant at alpha, two-sided), and the share of them that
+    are resolvable (AUC* >= 0.80), under the effect distribution (grid, w)
+    at n units per group, balanced. Selection probability per effect uses
+    the normal (or t with df) reference for x ~ N(delta, 2/n)."""
+    grid, w = np.asarray(grid, float), np.asarray(w, float)
+    se = np.sqrt(2.0 / n)
+    crit = (stats.norm.isf(alpha / 2) if df is None
+            else stats.t.isf(alpha / 2, df))
+    z = grid / se
+    p_sel = stats.norm.sf(crit - z) + stats.norm.cdf(-crit - z)
+    ws = w * p_sel
+    if ws.sum() <= 0:
+        return np.nan, np.nan
+    ws = ws / ws.sum()
+    a = bayes_auc(grid, n)
+    return float((ws * a).sum()), float(ws[a >= 0.80].sum())
+
+
 # ------------------------------------------------- envelope / df inflation
 def envelope_df(n_donor: int) -> int:
     """Degrees of freedom actually available for a between-donor envelope."""

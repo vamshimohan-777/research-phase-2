@@ -1208,10 +1208,63 @@ def figS7():
     save(fig, "FigS7")
 
 
+def figS8():
+    """Separation and floors by selection threshold (Figures 2a and 3b of
+    the previous version), now in the supplement."""
+    n, g, both = load_sets()
+    asd_ids = set(_cats(n)[1]["gse"])
+    thr_all = pd.read_csv(TABDIR / "v3_thresholds.csv")
+    thr_all = thr_all[thr_all["set"] == "ndd"]
+    gates = [("p05", "p\n< 0.05"), ("lfsr10", "lfsr\n< 0.1"),
+             ("q20", "FDR\n< 0.2"), ("q10", "FDR\n< 0.1"),
+             ("q05", "FDR\n< 0.05")]
+    fig = plt.figure(figsize=(FIG_W, 2.6))
+    gs = fig.add_gridspec(1, 2, wspace=0.35)
+    ax = fig.add_subplot(gs[0, 0])
+    tidy(ax)
+    top = thr_all[thr_all["m"] == thr_all["mmax"]]
+    rng = np.random.default_rng(4)
+    counts = []
+    for i, (gate, _) in enumerate(gates):
+        s = top[(top["gate"] == gate) & top["ok30"]]
+        asd = s["gse"].isin(asd_ids).to_numpy()
+        x = i + rng.uniform(-0.14, 0.14, len(s))
+        ax.scatter(x[~asd], s["auc"][~asd], s=7, color=NDD_C, lw=0,
+                   alpha=0.85, zorder=3)
+        ax.scatter(x[asd], s["auc"][asd], s=12, color=ASD_C, marker="^",
+                   lw=0, zorder=4)
+        if len(s):
+            ax.plot([i - 0.24, i + 0.24], [s["auc"].median()] * 2, color=INK,
+                    lw=1.4, zorder=5)
+        counts.append(len(s))
+    ax.axhline(0.8, color=INK3, lw=0.7, ls="--")
+    ax.set_xticks(range(len(gates)), [f"{lab}\n({k})" for (_, lab), k in
+                                      zip(gates, counts)], fontsize=5.3)
+    ax.set_xlim(-0.6, len(gates) - 0.4)
+    ax.set_ylim(0.3, 1.02)
+    ax.set_ylabel("separation of complete\nfrom no rescue (AUC)")
+    title(ax, "a", "Selection threshold")
+    thr = thr_all[(thr_all["m"] == thr_all["mmax"]) & thr_all["ok30"]]
+    ax = fig.add_subplot(gs[0, 1])
+    tidy(ax)
+    for rule in RULES:
+        med = [thr.loc[thr["gate"] == gt, f"floor_{rule}"].median() * 100
+               for gt, _ in gates]
+        ax.plot(range(len(gates)), med, color=RULE_C[rule], marker="o",
+                ms=2.6, lw=1.2, label=RULE_SHORT[rule])
+    ax.set_xticks(range(len(gates)), [lab for _, lab in gates], fontsize=5.6)
+    ax.set_ylabel("floor (%, median)")
+    ax.set_ylim(0, 100)
+    ax.legend(loc="upper right", fontsize=4.8, handlelength=1.2,
+              borderaxespad=0.1)
+    title(ax, "b", "Floor by threshold")
+    save(fig, "FigS8")
+
+
 FIGS = {"2": fig2, "3": fig3, "4": fig_controls, "5": fig4,
         "6": fig_flowchart, "S7": figS7,
         "S1": figS1, "S2": figS2, "S3": figS3, "S4": figS4,
-        "S5": figS5, "S6": figS6}
+        "S5": figS5, "S6": figS6, "S8": figS8}
 
 if __name__ == "__main__":
     which = sys.argv[1:] or ["1", *FIGS]

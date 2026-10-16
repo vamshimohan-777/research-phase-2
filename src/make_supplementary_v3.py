@@ -154,6 +154,15 @@ FIGS_S = {
           r"DESeq2, edgeR's quasi-likelihood test, voom and limma-trend in R "
           r"and the moderated $t$ test, on the same eight splits per group, "
           r"in the 26 neurodevelopmental datasets and ten mouse series.",
+    "S8": r"\textbf{Selection threshold.} \textbf{a} Separation of "
+          r"completely rescued from unrescued genes (AUC) by the rescue "
+          r"fraction, among genes selected at each threshold, in the 26 "
+          r"neurodevelopmental datasets at their largest size; shown where "
+          r"most splits gave at least 30 genes (number of datasets in "
+          r"brackets); bars, medians; triangles, idiopathic autism; dashed "
+          r"line, the pre-specified 0.80. \textbf{b} Median floor of each "
+          r"published criterion by selection threshold, among datasets with "
+          r"at least 30 selected genes. lfsr, local false sign rate (ashr).",
 }
 
 
@@ -325,20 +334,23 @@ def revision_tables(N):
         rows = [[f"{int(r.n)}", _pct(r.prevalence), _pct(r.p05_rescued),
                  _pct(r.fdr_rescued), f"{int(r.fdr_lists)}",
                  _pct(r.eb_rescued), f"{int(r.eb_lists)}",
-                 fmt(float(r.eb_list_n), 0)] for r in t.itertuples()]
+                 _pct(r.g_rescued), f"{int(r.g_lists)}",
+                 fmt(float(r.g_list_n), 0)] for r in t.itertuples()]
         parts.append(longtable(
             r"\textbf{Table S33.} Refractory lists in experiments simulated "
             r"from the 26 neurodevelopmental effect distributions, with a known "
             r"share of truly refractory genes: the share of each list that was "
             r"in truth rescued (\%, median over signatures) for the list a "
             r"study would report (rescue fraction below 0.5 among disease "
-            r"genes at $p<0.05$, or at FDR $<0.05$) and for the "
-            r"empirical-Bayes list with an expected false discovery "
-            r"proportion of 10\%; signatures giving a list of at least ten "
-            r"genes, and the median size of the empirical-Bayes list.",
+            r"genes at $p<0.05$, or at FDR $<0.05$) and for the lists of the "
+            r"two-state and the graded latent-variable model, each with an "
+            r"expected false discovery proportion of 10\%; the number of "
+            r"signatures giving a list of at least ten genes; and the median "
+            r"size of the graded model's list.",
             ["Units", "Refractory (\\%)", "$p<0.05$ list", "FDR list",
-             "Signatures", "EB list", "Signatures", "EB list size"],
-            "rrrrrrrr", rows, "tab:S33", size=r"\small"))
+             "Signatures", "Two-state", "Signatures", "Graded",
+             "Signatures", "Graded size"],
+            "rrrrrrrrrr", rows, "tab:S33", size=r"\small"))
     # S34 autism risk genes and constrained genes
     f = TABDIR / "gene_sets.csv"
     if f.exists():
@@ -466,6 +478,174 @@ def revision_tables(N):
     return parts
 
 
+# ------------------------------------------------------- S38 to S44
+def ml_tables(N):
+    """Tables S38-S44 of the machine-learning revision: the Bayes limit, the
+    learning diagnostics, the resolvable fraction, the deconvolution check,
+    the graded model's validation, selective reading and per-gene
+    calibration. Each is skipped if its result table is missing."""
+    parts = []
+    # S38 the Bayes limit by effect class
+    f = TABDIR / "v3_bayes_bins.csv"
+    if f.exists():
+        t = pd.read_csv(f)
+        lab = {0.0: "below 0.25", 0.25: "0.25 to 0.75", 0.75: "0.75 to 1.25",
+               1.25: "1.25 to 1.75", 1.75: "1.75 or more"}
+        rows = [[f"{int(r.n)}", lab.get(r.bin_lo, f"{r.bin_lo:g}"),
+                 f"{r.mean_abs_delta:.2f}", f"{r.bound:.3f}",
+                 f"{r.oracle:.3f}", f"{r.ratio:.3f}"]
+                for r in t.itertuples()]
+        extra = (f" Across the {N.get('bayes_datasets', 159)} datasets "
+                 "(medians over datasets, disease genes at $p<0.05$, at the "
+                 "design of the classifier comparison): rescue fraction "
+                 f"{fmt(N.get('bayes_rho_median'), 3)} observed and "
+                 f"{fmt(N.get('bayes_ratio_sim_median'), 3)} simulated; "
+                 "boosted trees "
+                 f"{fmt(N.get('bayes_boosted_trees_median'), 3)}; the most "
+                 "powerful test with each gene's effect known "
+                 f"{fmt(N.get('bayes_oracle_median'), 3)}; observed against "
+                 "simulated rescue fraction $r="
+                 f"{fmt(N.get('bayes_obs_vs_sim_r'), 2)}$.")
+        parts.append(longtable(
+            r"\textbf{Table S38.} The Bayes limit of a gene-level call by true "
+            r"effect, in experiments simulated from the effect distributions "
+            r"of the 159 datasets of the classifier comparison, among disease "
+            r"genes at $p<0.05$ (medians over datasets): units per group; "
+            r"class of true absolute effect (residual standard deviations) "
+            r"and its mean; the closed form $\Phi(|\delta|\sqrt{n/3})$ "
+            r"averaged over the genes of the class; the AUC of the most "
+            r"powerful test with each gene's effect known; and the AUC of the "
+            r"rescue fraction (Section S12)." + extra,
+            ["Units", "True effect", "Mean", "Closed form", "Best test",
+             "Rescue fraction"], "rlrrrr", rows, "tab:S38",
+            size=r"\small"))
+    # S39 learning diagnostics: transfer and learning curve
+    f1, f2 = TABDIR / "ml_transfer.csv", TABDIR / "ml_learning_curve.csv"
+    if f1.exists() and f2.exists():
+        t = pd.read_csv(f2)
+        s = t.groupby("n_train")[["auc_median", "rho_median",
+                                  "gain_median"]].median().reset_index()
+        rows = [[f"{int(r.n_train)}", f"{r.auc_median:.3f}",
+                 f"{r.rho_median:.3f}", f"{r.gain_median:+.3f}"]
+                for r in s.itertuples()]
+        extra = (" Transfer: boosted trees trained only on the 134 datasets "
+                 "of other conditions scored the neurodevelopmental datasets "
+                 f"at a median AUC of {fmt(N.get('mltransfer_other_median'), 3)}"
+                 ", and trained on the other neurodevelopmental datasets at "
+                 f"{fmt(N.get('mltransfer_ndd_median'), 3)} (rescue fraction "
+                 f"{fmt(N.get('mltransfer_rho_median'), 3)}).")
+        parts.append(longtable(
+            r"\textbf{Table S39.} Learning curve of the gene-level classifier: "
+            r"boosted trees trained on a given number of datasets and scored "
+            r"on 30 held-out datasets, five repeats with different held-out "
+            r"and training sets (medians over repeats of the median over "
+            r"held-out datasets): AUC of the model, of the rescue fraction on "
+            r"the same genes, and the gain." + extra,
+            ["Training datasets", "Boosted trees", "Rescue fraction", "Gain"],
+            "rrrr", rows, "tab:S39", size=r"\small"))
+    # S40 the resolvable fraction by dataset and units per group
+    f = TABDIR / "v3_resolvable.csv"
+    if f.exists():
+        t = pd.read_csv(f)
+        w = t.pivot_table(index=["category", "gse"], columns="n",
+                          values="resolvable").reset_index()
+        sizes = [3, 4, 6, 8, 12, 24, 48]
+        rows = [[esc(r["gse"]), esc(r["category"])] +
+                [_pct(r[m], 1) for m in sizes] for _, r in w.iterrows()]
+        parts.append(longtable(
+            r"\textbf{Table S40.} The resolvable fraction of each "
+            r"neurodevelopmental dataset: the share of genes (\%) whose true "
+            r"effect, under the distribution deconvolved from all of the "
+            r"dataset's samples, is large enough for the most powerful test "
+            r"to call their rescue with an AUC of at least 0.80, by units per "
+            r"group ($|\delta|\ge0.84\sqrt{3/n}$; Section S12).",
+            ["Dataset", "Category"] + [f"{m}" for m in sizes],
+            "ll" + "r" * len(sizes), rows, "tab:S40", size=r"\small"))
+    # S41 the deconvolution check in idiopathic autism
+    f = TABDIR / "v3_shrinkage.csv"
+    if f.exists():
+        t = pd.read_csv(f)
+        rows = [[esc(r.gse), f"{r.spike_size:g}", _pct(r.spike, 1),
+                 _pct(r.true_ge1, 2), _pct(r.est_ge1, 2), _pct(r.true_r12, 1),
+                 _pct(r.est_r12, 1)] for r in t.itertuples()]
+        parts.append(longtable(
+            r"\textbf{Table S41.} Would deconvolution have found large effects "
+            r"in idiopathic autism? Data simulated with each idiopathic "
+            r"dataset's group sizes, variance prior and estimated effect "
+            r"distribution, with a known share of genes given an effect of 1 "
+            r"or 1.5 residual standard deviations (half up, half down); the "
+            r"distribution re-estimated from the simulated effects exactly as "
+            r"from the real ones (means of three simulations): true and "
+            r"estimated share of genes with an effect of at least one "
+            r"residual standard deviation, and true and estimated resolvable "
+            r"fraction at twelve units per group (\%).",
+            ["Dataset", "Spike (SD)", "Spiked (\\%)", "True $\\ge$1",
+             "Estimated $\\ge$1", "True, 12", "Estimated, 12"], "lrrrrrr",
+            rows, "tab:S41", size=r"\small"))
+    # S42 the graded model against the two-state model and the position
+    f = TABDIR / "v3_graded_validation.csv"
+    if f.exists():
+        t = pd.read_csv(f)
+        rows = [[esc(r.kind), f"{r.truth:g}", f"{int(r.n)}",
+                 fmt(r.graded_median, 2), fmt(r.graded_mae, 2),
+                 fmt(r.twostate_median, 2), fmt(r.twostate_mae, 2),
+                 fmt(r.position_median, 2), fmt(r.position_mae, 2),
+                 fmt(r.tau_flag, 3)] for r in t.itertuples()]
+        parts.append(longtable(
+            r"\textbf{Table S42.} The graded latent-variable model in labelled "
+            r"experiments from the held-out halves of 68 datasets: mosaic "
+            r"rescue (each gene rescued or not, a share $\pi$ rescued) and "
+            r"graded rescue (every gene recovering the fraction $\rho$). "
+            r"Experiments; median estimate and mean absolute error of the "
+            r"mean rescue fraction (graded model), of the rescued share "
+            r"(two-state model) and of the calibrated position of the "
+            r"published shares, each against the truth; and the share of "
+            r"experiments whose extra treated-group variance exceeded the fit "
+            r"rule's threshold.",
+            ["Rescue", "Truth", "Experiments", "Graded", "MAE", "Two-state",
+             "MAE", "Position", "MAE", "Flagged"], "lrrrrrrrrr", rows,
+            "tab:S42", size=r"\small"))
+    # S43 selective reading
+    f = TABDIR / "selective_summary.csv"
+    if f.exists():
+        t = pd.read_csv(f)
+        t = t[t["scope"].isin(["all", "answered", "abstained"])]
+        rows = [[esc(r.set), esc(r.estimator), esc(r.scope), f"{int(r.n)}",
+                 _pct(r.share), _pct(r.coverage), fmt(r.mae, 3),
+                 fmt(r.width, 2)] for r in t.itertuples()]
+        parts.append(longtable(
+            r"\textbf{Table S43.} Selective reading. For each set of "
+            r"experiments with a known truth and each estimator: experiments "
+            r"with an interval; their share; coverage of the 95\% "
+            r"band-conditional conformal interval (\%); mean absolute error; "
+            r"and median interval width, for all experiments, those answered "
+            r"(both the power and the fit rule passed; intervals calibrated on "
+            r"answered validation experiments) and those abstained. Validation "
+            r"experiments leave one dataset out.",
+            ["Set", "Estimator", "Scope", "n", "Share (\\%)",
+             "Coverage (\\%)", "MAE", "Width"], "lllrrrrr", rows, "tab:S43",
+            size=r"\scriptsize"))
+    # S44 per-gene calibration
+    f = TABDIR / "selective_calibration.csv"
+    if f.exists():
+        t = pd.read_csv(f)
+        rows = [[esc(r.model), f"{r.bin / 10:.1f} to {(r.bin + 1) / 10:.1f}",
+                 f"{int(r.n)}", f"{r.mean_p:.3f}", f"{r.obs:.3f}"]
+                for r in t.itertuples()]
+        parts.append(longtable(
+            r"\textbf{Table S44.} Calibration of the per-gene probability of "
+            r"recovering at least half of the disease effect, pooled over the "
+            r"mosaic labelled experiments with a share between 0 and 1 "
+            r"(disease genes at $p<0.05$): model; bin of the predicted "
+            r"probability; genes; mean predicted probability; observed share "
+            r"rescued. Expected calibration error: graded model "
+            f"{fmt(N.get('calib_ece_graded'), 3)}, two-state model "
+            f"{fmt(N.get('calib_ece_two_state'), 3)}.",
+            ["Model", "Predicted", "Genes", "Mean predicted", "Observed"],
+            "llrrr", rows, "tab:S44", size=r"\small"))
+    return parts
+
+
 # ------------------------------------------------------------------ S2
 def synthetic_check():
     """The null construction on data with known effects (as test_sham2)."""
@@ -495,8 +675,8 @@ def synthetic_check():
     return pd.DataFrame(rows)
 
 
-MA_TITLE = (r"How many genes can a transcriptomic rescue experiment resolve? "
-            r"Experiments with known outcomes in autism and related "
+MA_TITLE = (r"Machine learning from experiments with known outcomes for "
+            r"reading transcriptomic rescue in autism and related "
             r"neurodevelopmental conditions")
 NARGAB_TITLE = (r"Transcriptomic rescue experiments in neurodevelopmental "
                 r"disorders cannot yet identify which genes resist therapy")
@@ -705,10 +885,12 @@ its source table, are in the software repository.
     pr = pd.read_csv(TABDIR / "partial_rescue.csv")
     rules = ("direction", "ratio", "venn", "reversal")
     eb = "pi_ebk" in pr.columns
+    gr = "rho_bar" in pr.columns
     rows = [[esc(r.model), fmt(float(r.rho), 2)] +
             [fmt(float(getattr(r, f"{x}_pos")), 3) for x in rules] +
             [fmt(float(N[f"partial_{r.model}_rho{float(r.rho):g}_mean"]), 3)]
             + ([fmt(float(r.pi_ebk), 3)] if eb else [])
+            + ([fmt(float(r.rho_bar), 3)] if gr else [])
             for r in pr.itertuples()]
     parts.append(longtable(
         r"\textbf{Table S9.} Median calibrated position over the 26 "
@@ -720,13 +902,16 @@ its source table, are in the software repository.
         r"used for the treatment experiments; it differs slightly from the "
         r"mean of the four medians."
         + (r" EB share: the median empirical-Bayes share of genes rescued in "
-           r"the same simulated experiments (extra treated-group variance "
-           r"profiled; Section S11)." if eb else ""),
+           r"the same simulated experiments (two-state model, extra "
+           r"treated-group variance profiled; Section S11)." if eb else "")
+        + (r" Graded: the median mean rescue fraction of the graded "
+           r"latent-variable model (Section S13)." if gr else ""),
         ["Model", "True fraction", "Moved toward healthy",
          "Half or more recovered", "No longer significant",
-         "Significant reversal", "Average"] + (["EB share"] if eb else []),
-        "lrrrrrr" + ("r" if eb else ""), rows, "tab:S9",
-        size=r"\small"))
+         "Significant reversal", "Average"] + (["EB share"] if eb else [])
+        + (["Graded"] if gr else []),
+        "lrrrrrr" + ("r" if eb else "") + ("r" if gr else ""), rows,
+        "tab:S9", size=r"\small"))
 
     # S10 prediction on disjoint samples
     ip = pd.read_csv(TABDIR / "independent_prediction.csv")
@@ -1123,6 +1308,7 @@ its source table, are in the software repository.
             "tab:S28", size=r"\small"))
 
         parts.extend(revision_tables(N))
+        parts.extend(ml_tables(N))
 
         # supplementary figures
         for k, cap in FIGS_S.items():
@@ -1197,8 +1383,21 @@ its source table, are in the software repository.
                 ("S35 largest ASD cohorts", "asd_large.csv"),
                 ("S36 EB readings", "v3_eb_readings.csv"),
                 ("S37 SEQC mixtures", "v3_seqc_mixtures.csv"),
+                ("S38 Bayes limit", "v3_bayes_bins.csv"),
+                ("S39 learning curve", "ml_learning_curve.csv"),
+                ("S39 transfer", "ml_transfer.csv"),
+                ("S40 resolvable fraction", "v3_resolvable.csv"),
+                ("S41 deconvolution check", "v3_shrinkage.csv"),
+                ("S42 graded model", "v3_graded_validation.csv"),
+                ("S43 selective reading", "selective_summary.csv"),
+                ("S44 per-gene calibration", "selective_calibration.csv"),
                 ("Data SEQC experiments", "v3_seqc_experiments.csv"),
-                ("Data SEQC mixing", "seqc_mixing.csv"))
+                ("Data SEQC mixing", "seqc_mixing.csv"),
+                ("Data Bayes limit", "bayes_limit.csv"),
+                ("Data graded labelled", "graded_validation_raw.csv"),
+                ("Data selective labelled", "selective_validation.csv"),
+                ("Data selective real", "selective_real.csv"),
+                ("Data selective SEQC", "selective_seqc.csv"))
                if (TABDIR / fn).exists()},
             # per-experiment records behind the tables and Additional file 2
             "Data cohort readings": pd.read_csv(

@@ -6,7 +6,7 @@ import sys
 
 import numpy as np
 
-from .api import plan, read_experiment, required_n
+from .api import plan, read_experiment, read_graded, required_n
 
 
 def _read_matrix(path, sep=None):
@@ -97,6 +97,10 @@ def main(argv=None):
     if t:
         T = Y[:, len(h) + len(d):]
         print(read_experiment(H, D, T, gate=a.gate))
+        g = read_graded(H, D, T, gate=a.gate)
+        print("  graded reading:")
+        print("\n".join(str(g).split("\n")[-2:] if g.answered
+                        else str(g).split("\n")[-1:]))
     else:
         print(plan(H, D, a.n_treated, gate=a.gate))
     n, auc = required_n(H, D, target=a.target, gate=a.gate)

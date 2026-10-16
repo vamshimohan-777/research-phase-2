@@ -57,7 +57,8 @@ def simulate(grid, w, d0, n, prev, rng):
 
 def one(gse):
     from ebayes import bh_fdr
-    from ebrescue import components, fdp_list, fit_pi, posterior
+    from ebrescue import (components, fdp_list, fit_graded, fit_pi,
+                          posterior, posterior_graded)
     from deconv import npmle
     from sham2 import auc
     z = np.load(DATA_PROC / "ndd_corpus_deconv" / f"{gse}.npz")
@@ -95,6 +96,16 @@ def one(gse):
             row["eb_list_n"] = int(lst.sum())
             row["eb_list_rescued"] = (float((~refr[lst]).mean())
                                       if lst.sum() >= 10 else np.nan)
+            # the graded model's list, same simulated experiment
+            fg = fit_graded(x, (t - h) / sig, gr, ww, n, n, n, df=dfe,
+                            c_eff=C_EFF, seed=int(gse[3:]) + n)
+            pg = posterior_graded(fg)
+            lg = np.zeros(len(x), bool)
+            lg[fg["ok"]] = fdp_list(pg["p_refractory"], 0.10)
+            row["g_rho_bar"] = fg["rho_bar"]
+            row["g_list_n"] = int(lg.sum())
+            row["g_list_rescued"] = (float((~refr[lg]).mean())
+                                     if lg.sum() >= 10 else np.nan)
             # separation by true effect, complete against no rescue, among
             # disease genes at p < 0.05 (prevalence does not enter)
             if prev == PREVALENCE[0]:
@@ -126,7 +137,8 @@ if __name__ == "__main__":
     pd.set_option("display.width", 220)
     print(df.groupby(["n", "prevalence"])[
         ["p05_list_rescued", "fdr05_list_rescued", "eb_list_rescued",
-         "eb_list_n", "fdr05_list_n"]].median().round(3).to_string())
+         "g_list_rescued", "eb_list_n", "g_list_n", "fdr05_list_n"]]
+          .median().round(3).to_string())
     b = df[df["prevalence"] == PREVALENCE[0]]
     print(b.groupby("n")[[c for c in df.columns if c.startswith("auc_")]]
           .median().round(3).to_string())

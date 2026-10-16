@@ -1,7 +1,7 @@
 #!/bin/bash
 # Reproduce every result, figure, table and quoted number of the manuscript
-#   "How many genes can a transcriptomic rescue experiment resolve? Experiments
-#    with known outcomes in autism and related neurodevelopmental conditions"
+#   "Machine learning from experiments with known outcomes for reading
+#    transcriptomic rescue in autism and related neurodevelopmental conditions"
 # (Molecular Autism; the "manuscript" step builds the earlier NAR Genomics and
 # Bioinformatics version) from public downloads. Run from src/. Steps marked (network) fetch from GEO
 # or Europe PMC and cache what they download; later steps are offline.
@@ -86,6 +86,20 @@ step "planning table";               "$PY" -W ignore -B run_design_table.py 4 > 
 step "autism genes, large cohorts";  "$PY" -W ignore -B run_gene_sets.py > $L/gene_sets.log 2>&1
                                      "$PY" -W ignore -B run_asd_large.py > $L/asd_large.log 2>&1
 
+# 4c. the machine-learning revision: the Bayes limit of a gene-level call,
+#     learning curve and transfer, the deconvolution check in idiopathic
+#     autism, the graded latent-variable model on labelled, simulated and
+#     SEQC experiments and on every real treated group, and selective
+#     reading (abstention rules fixed on the labelled experiments). The
+#     graded model is also read by run_partial_rescue.py, run_eb_readings.py
+#     and run_seqc_mixtures.py above, which must be rerun after ebrescue.py
+#     changes.
+step "Bayes limit";                  "$PY" -W ignore -B run_bayes_limit.py 8 > $L/bayes_limit.log 2>&1
+step "learning curve, transfer";     "$PY" -W ignore -B run_ml_transfer.py > $L/ml_transfer.log 2>&1
+step "deconvolution check";          "$PY" -W ignore -B run_shrinkage_check.py > $L/shrinkage_check.log 2>&1
+step "graded model, labelled";       "$PY" -W ignore -B run_graded_validation.py 14 > $L/graded_validation.log 2>&1
+step "selective reading";            "$PY" -W ignore -B run_selective.py > $L/selective.log 2>&1
+
 # 5. literature (network)
 step "survey (network)";             "$PY" -B survey_mine.py 7000 > $L/survey_mine.log 2>&1
                                      "$PY" -B survey_geo.py       > $L/survey_geo.log 2>&1
@@ -108,6 +122,7 @@ step "tool";                         "$PY" -B make_tool.py > /dev/null
                                      "$PY" -W ignore -B test_tool.py
                                      "$PY" -B make_planner.py > /dev/null
 step "Molecular Autism version";     FIG_OUT=molecular_autism FIG_W=6.69 "$PY" -W ignore -B figures_ma.py
+                                     FIG_OUT=molecular_autism FIG_W=6.69 "$PY" -W ignore -B figures_ml.py
                                      "$PY" -B make_tables_v3.py --ma > /dev/null
                                      "$PY" -B make_data_refs.py > /dev/null
                                      "$PY" -W ignore -B make_supplementary_v3.py --ma > /dev/null

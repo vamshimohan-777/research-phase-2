@@ -168,8 +168,9 @@ def read_experiment(cnt, lib_site, arm, models, mixture, n, seed):
     from calls import calls, rates, simulate_rates
     from deconv import npmle
     from ebayes import fit_prior
-    from ebrescue import (components, fdp_list, fit_pi, fit_pi_tau,
-                          information, posterior)
+    from ebrescue import (components, fdp_list, fit_graded, fit_pi,
+                          fit_pi_tau, information, posterior,
+                          posterior_graded)
     from scipy.stats import spearmanr
     from sham2 import auc
 
@@ -262,6 +263,34 @@ def read_experiment(cnt, lib_site, arm, models, mixture, n, seed):
     row["auc_llr_p05"] = auc(post_k["llr"][a_], post_k["llr"][b_])
     ok = sel & np.isfinite(rho) & np.isfinite(rho_true)
     row["spearman_ratio_p05"] = float(spearmanr(rho[ok], rho_true[ok])[0])
+
+    # graded reading (ebrescue.fit_graded): a distribution of rescue
+    # fractions for the experiment and a posterior one for each gene, scored
+    # gene by gene against the fraction each gene truly recovered
+    fg = fit_graded(xs, ys, grid_t, w_t, n, n, n, df=dfe, c_eff=C_EFF,
+                    seed=seed)
+    pg = posterior_graded(fg)
+    okg = fg["ok"]
+    row.update(rho_bar=fg["rho_bar"], share_half=fg["share_half"],
+               share_full=fg["share_full"], tau_g=fg["tau"])
+    lst = np.zeros(len(xs), bool)
+    lst[okg] = fdp_list(pg["p_refractory"], 0.10)
+    row["g_list_n"] = int(lst.sum())
+    row["g_list_fdp"] = float(rec[lst].mean()) if lst.any() else np.nan
+    dd = dis[okg] & sel[okg]
+    rt = np.clip(rho_true[okg][dd], 0.0, 1.0)
+    raw = np.clip(rho[okg][dd], 0.0, 1.0)
+    pm = pg["rho_mean"][dd]
+    if dd.sum() >= 30:
+        row["gene_n"] = int(dd.sum())
+        row["gene_r_post"] = float(np.corrcoef(pm, rt)[0, 1])
+        row["gene_r_raw"] = float(np.corrcoef(raw, rt)[0, 1])
+        row["gene_mae_post"] = float(np.abs(pm - rt).mean())
+        row["gene_mae_raw"] = float(np.abs(raw - rt).mean())
+        row["gene_cov90"] = float(((pg["rho_lo"][dd] <= rt + 1e-9) &
+                                   (rt <= pg["rho_hi"][dd] + 1e-9)).mean())
+        row["gene_width90"] = float(np.median(pg["rho_hi"][dd] -
+                                              pg["rho_lo"][dd]))
     return row
 
 

@@ -8,8 +8,29 @@ import numpy as np
 from .calls import RULES, calls, rates, simulate_rates
 from .deconv import npmle, predicted_error_rates
 from .ebayes import fit_prior
+from .ebrescue import fdp_list, fit_graded, posterior_graded
+from .theory import bayes_auc, resolvable_fraction
 
 GATES = ("p05", "fdr05")
+
+# The abstention rules and the interval table of the graded reading, fixed
+# on the paper's labelled experiments (written by make_tool.py from
+# results/tables/selective_meta.csv and selective_validation.csv).
+POWER_BAND = 0.25
+TAU_STAR = 5.0
+INTERVALS = [
+    (0.25, 0.3, -0.75, 0.75),
+    (0.3, 0.35, -0.75, 0.75),
+    (0.35, 0.4, -0.75, 0.75),
+    (0.4, 0.45, -0.75, 0.6777),
+    (0.45, 0.5, -0.5373, 0.6781),
+    (0.5, 0.55, -0.5272, 0.4517),
+    (0.55, 0.6, -0.519, 0.4049),
+    (0.6, 0.65, -0.4875, 0.4052),
+    (0.65, 0.7, -0.491, 0.3903),
+    (0.7, 0.75, -0.491, 0.2794),
+    (0.75, 0.8, -0.4999, 0.198),
+    (0.8, 1.01, -0.4066, 0.1286)]
 
 
 def _moderated(H, D):
@@ -152,6 +173,101 @@ def read_experiment(healthy, disease, treated, gate="p05", **kw):
     return Reading(design, observed,
                    float(np.mean(pos)) if pos else float("nan"),
                    design.informative)
+
+
+def bayes_limit(delta, n):
+    """The highest AUC any rule can reach in telling a rescued from an
+    unrescued gene of true standardised effect delta at n units per group:
+    Phi(|delta| sqrt(n / 3))."""
+    return bayes_auc(delta, n)
+
+
+def resolvable(healthy, disease, n, auc=0.80):
+    """Share of genes whose effect, under the distribution deconvolved from
+    these healthy and disease groups, lets the Bayes limit reach `auc` at n
+    units per group."""
+    grid, w, _ = _effects(healthy, disease)
+    return resolvable_fraction(grid, w, n, auc)
+
+
+def _interval(estimate, band):
+    """95% interval of the mean rescue fraction from the errors of answered
+    labelled experiments of similar band."""
+    for lo_b, hi_b, q_lo, q_hi in INTERVALS:
+        if lo_b <= band < hi_b:
+            return estimate - q_hi, estimate - q_lo
+    return float("nan"), float("nan")
+
+
+@dataclass
+class GradedReading:
+    """The graded latent-variable model's reading of an experiment."""
+    design: Design
+    mean_rescue: float
+    share_half: float
+    extra_variance: float
+    interval: tuple
+    power_ok: bool
+    fit_ok: bool
+    gene_rescue: np.ndarray = field(repr=False, default=None)
+    gene_lower: np.ndarray = field(repr=False, default=None)
+    gene_upper: np.ndarray = field(repr=False, default=None)
+    refractory: np.ndarray = field(repr=False, default=None)
+
+    @property
+    def answered(self):
+        return bool(self.power_ok and self.fit_ok)
+
+    def __str__(self):
+        out = [str(self.design)]
+        if not self.power_ok:
+            out.append("  abstained (power rule): the band is below "
+                       f"{POWER_BAND}; this design cannot tell no rescue "
+                       "from complete rescue")
+        elif not self.fit_ok:
+            out.append("  abstained (fit rule): the treated group's extra "
+                       f"variance is {self.extra_variance:g} times that of its "
+                       f"mean (threshold {TAU_STAR:g}); it fits neither "
+                       "reference group, as a separate clone or batch would")
+        else:
+            lo, hi = self.interval
+            out.append(f"  mean rescue fraction {self.mean_rescue:.2f} "
+                       f"(95% interval {lo:.2f} to {hi:.2f}; 0 = none, "
+                       "1 = complete)")
+            out.append(f"  genes recovering at least half: "
+                       f"{self.share_half:.2f}; refractory list "
+                       f"(expected false discovery 10%): "
+                       f"{int(np.sum(self.refractory))} genes")
+        return "\n".join(out)
+
+
+def read_graded(healthy, disease, treated, **kw):
+    """Read an experiment with the graded latent-variable model: the mean
+    rescue fraction with its validated interval, each gene's posterior rescue
+    fraction and a refractory list, or an abstention. Arrays are genes x
+    samples on a log2 scale."""
+    H, D, T = (np.asarray(a, float) for a in (healthy, disease, treated))
+    nH, nD, nT = H.shape[1], D.shape[1], T.shape[1]
+    design = plan(H, D, nT, **kw)
+    s2, dft, _ = _moderated(H, D)
+    sig = np.sqrt(s2)
+    x = (D.mean(1) - H.mean(1)) / sig
+    y = (T.mean(1) - H.mean(1)) / sig
+    dfe = dft if dft < 1e5 else None
+    grid, w = npmle(x, 1 / nH + 1 / nD, n_grid=121, df=dfe)
+    fg = fit_graded(x, y, grid, w, nH, nD, nT, df=dfe, c_eff=0.5)
+    po = posterior_graded(fg)
+    n = len(x)
+    full = {k: np.full(n, np.nan) for k in ("m", "lo", "hi")}
+    full["m"][fg["ok"]] = po["rho_mean"]
+    full["lo"][fg["ok"]] = po["rho_lo"]
+    full["hi"][fg["ok"]] = po["rho_hi"]
+    refr = np.zeros(n, bool)
+    refr[fg["ok"]] = fdp_list(po["p_refractory"], 0.10)
+    return GradedReading(design, fg["rho_bar"], fg["share_half"], fg["tau"],
+                         _interval(fg["rho_bar"], design.band),
+                         design.band >= POWER_BAND, fg["tau"] <= TAU_STAR,
+                         full["m"], full["lo"], full["hi"], refr)
 
 
 def required_n(healthy, disease, target=0.8, gate="p05", among="p05",

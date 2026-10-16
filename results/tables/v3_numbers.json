@@ -877,6 +877,32 @@
   "value": 0,
   "source": "partial_rescue_raw.csv"
  },
+ "partial_graded_rho0_rho_bar": {
+  "value": 0.0188900294319443,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho0_rho_bar_iqr": {
+  "value": [
+   0.0145680056474581,
+   0.07476662244353716
+  ],
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho0_share_half": {
+  "value": 2.1813203963235156e-05,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho0_share_half_iqr": {
+  "value": [
+   1.785418627385822e-06,
+   0.030001263737966397
+  ],
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho0_tau_g_max": {
+  "value": 0.0,
+  "source": "partial_rescue_raw.csv"
+ },
  "partial_graded_rho0.25_direction": {
   "value": 0.5753472222222223,
   "source": "partial_rescue_raw.csv"
@@ -925,6 +951,32 @@
  },
  "partial_graded_rho0.25_flagged": {
   "value": 0,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho0.25_rho_bar": {
+  "value": 0.257370898998427,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho0.25_rho_bar_iqr": {
+  "value": [
+   0.2538917373346419,
+   0.28117177943743343
+  ],
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho0.25_share_half": {
+  "value": 0.06418981350014705,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho0.25_share_half_iqr": {
+  "value": [
+   0.028578302330903225,
+   0.15042320137278528
+  ],
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho0.25_tau_g_max": {
+  "value": 0.0,
   "source": "partial_rescue_raw.csv"
  },
  "partial_graded_rho0.5_direction": {
@@ -977,6 +1029,32 @@
   "value": 0,
   "source": "partial_rescue_raw.csv"
  },
+ "partial_graded_rho0.5_rho_bar": {
+  "value": 0.5006606187295837,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho0.5_rho_bar_iqr": {
+  "value": [
+   0.49587076961803245,
+   0.5059909972096699
+  ],
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho0.5_share_half": {
+  "value": 0.6572639564296872,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho0.5_share_half_iqr": {
+  "value": [
+   0.5652959375055631,
+   0.7212334416980956
+  ],
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho0.5_tau_g_max": {
+  "value": 0.0,
+  "source": "partial_rescue_raw.csv"
+ },
  "partial_graded_rho0.75_direction": {
   "value": 0.9513761467889909,
   "source": "partial_rescue_raw.csv"
@@ -1025,6 +1103,32 @@
  },
  "partial_graded_rho0.75_flagged": {
   "value": 0,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho0.75_rho_bar": {
+  "value": 0.7466568783960852,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho0.75_rho_bar_iqr": {
+  "value": [
+   0.7288693771979144,
+   0.7504724113186989
+  ],
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho0.75_share_half": {
+  "value": 0.9753784426089416,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho0.75_share_half_iqr": {
+  "value": [
+   0.9381694212004317,
+   0.9921405512594832
+  ],
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho0.75_tau_g_max": {
+  "value": 0.0,
   "source": "partial_rescue_raw.csv"
  },
  "partial_graded_rho1_direction": {
@@ -1077,6 +1181,32 @@
   "value": 0,
   "source": "partial_rescue_raw.csv"
  },
+ "partial_graded_rho1_rho_bar": {
+  "value": 0.9829516246258116,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho1_rho_bar_iqr": {
+  "value": [
+   0.9577702564719509,
+   0.9913547393187582
+  ],
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho1_share_half": {
+  "value": 0.999979067038798,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho1_share_half_iqr": {
+  "value": [
+   0.999543903431396,
+   0.99999998160175
+  ],
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho1_tau_g_max": {
+  "value": 0.0,
+  "source": "partial_rescue_raw.csv"
+ },
  "partial_mixture_rho0_direction": {
   "value": 0.0,
   "source": "partial_rescue_raw.csv"
@@ -1125,6 +1255,32 @@
  },
  "partial_mixture_rho0_flagged": {
   "value": 0,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho0_rho_bar": {
+  "value": 0.0177426594262603,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho0_rho_bar_iqr": {
+  "value": [
+   0.0104918957184972,
+   0.08728824365319932
+  ],
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho0_share_half": {
+  "value": 1.9284465681241168e-05,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho0_share_half_iqr": {
+  "value": [
+   6.208106765419744e-08,
+   0.04331303909822945
+  ],
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho0_tau_g_max": {
+  "value": 0.0,
   "source": "partial_rescue_raw.csv"
  },
  "partial_mixture_rho0.25_direction": {
@@ -1177,6 +1333,32 @@
   "value": 0,
   "source": "partial_rescue_raw.csv"
  },
+ "partial_mixture_rho0.25_rho_bar": {
+  "value": 0.2520958979905663,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho0.25_rho_bar_iqr": {
+  "value": [
+   0.2473382443797979,
+   0.2755637205392064
+  ],
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho0.25_share_half": {
+  "value": 0.24356619340396415,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho0.25_share_half_iqr": {
+  "value": [
+   0.23192271871517475,
+   0.2829696496360328
+  ],
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho0.25_tau_g_max": {
+  "value": 0.1,
+  "source": "partial_rescue_raw.csv"
+ },
  "partial_mixture_rho0.5_direction": {
   "value": 0.5006561679790025,
   "source": "partial_rescue_raw.csv"
@@ -1225,6 +1407,32 @@
  },
  "partial_mixture_rho0.5_flagged": {
   "value": 0,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho0.5_rho_bar": {
+  "value": 0.5020638620157798,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho0.5_rho_bar_iqr": {
+  "value": [
+   0.494618332307892,
+   0.5127947284337457
+  ],
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho0.5_share_half": {
+  "value": 0.5063470473577951,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho0.5_share_half_iqr": {
+  "value": [
+   0.49604295770634077,
+   0.5319413566673188
+  ],
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho0.5_tau_g_max": {
+  "value": 0.1,
   "source": "partial_rescue_raw.csv"
  },
  "partial_mixture_rho0.75_direction": {
@@ -1277,6 +1485,32 @@
   "value": 0,
   "source": "partial_rescue_raw.csv"
  },
+ "partial_mixture_rho0.75_rho_bar": {
+  "value": 0.7527436040833173,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho0.75_rho_bar_iqr": {
+  "value": [
+   0.724033260869277,
+   0.7563396174642125
+  ],
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho0.75_share_half": {
+  "value": 0.7647788055613731,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho0.75_share_half_iqr": {
+  "value": [
+   0.7527309844262259,
+   0.7789568362918811
+  ],
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho0.75_tau_g_max": {
+  "value": 0.1,
+  "source": "partial_rescue_raw.csv"
+ },
  "partial_mixture_rho1_direction": {
   "value": 1.0,
   "source": "partial_rescue_raw.csv"
@@ -1325,6 +1559,56 @@
  },
  "partial_mixture_rho1_flagged": {
   "value": 0,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho1_rho_bar": {
+  "value": 0.9807355576520309,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho1_rho_bar_iqr": {
+  "value": [
+   0.9485628711600902,
+   0.9870977828545426
+  ],
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho1_share_half": {
+  "value": 0.9999903999785362,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho1_share_half_iqr": {
+  "value": [
+   0.9996203402478219,
+   0.9999992964812796
+  ],
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho1_tau_g_max": {
+  "value": 0.0,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_rho_bar_mae": {
+  "value": 0.036650415964602626,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_pi_ebk_mae": {
+  "value": 0.0631916054988249,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_graded_position_mae": {
+  "value": 0.03902680655539362,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_rho_bar_mae": {
+  "value": 0.0369056651241387,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_pi_ebk_mae": {
+  "value": 0.030363528223839826,
+  "source": "partial_rescue_raw.csv"
+ },
+ "partial_mixture_position_mae": {
+  "value": 0.005619918503218099,
   "source": "partial_rescue_raw.csv"
  },
  "ndd_candidates": {
@@ -24116,7 +24400,15 @@
   "source": "design_table.csv"
  },
  "design_all_n2_prev0.1_eb_pi_err": {
-  "value": 0.007867057182980475,
+  "value": 0.007867057182980697,
+  "source": "design_table.csv"
+ },
+ "design_all_n2_prev0.1_g_rescued": {
+  "value": 0.0483870967741935,
+  "source": "design_table.csv"
+ },
+ "design_all_n2_prev0.1_g_list_n": {
+  "value": 0.0,
   "source": "design_table.csv"
  },
  "design_all_n2_prev0.1_fdr_lists": {
@@ -24124,6 +24416,10 @@
   "source": "design_table.csv"
  },
  "design_all_n2_prev0.1_eb_lists": {
+  "value": 3,
+  "source": "design_table.csv"
+ },
+ "design_all_n2_prev0.1_g_lists": {
   "value": 3,
   "source": "design_table.csv"
  },
@@ -24155,11 +24451,23 @@
   "value": -0.07469669223927011,
   "source": "design_table.csv"
  },
+ "design_idiopathic_n2_prev0.1_g_rescued": {
+  "value": null,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n2_prev0.1_g_list_n": {
+  "value": 0.0,
+  "source": "design_table.csv"
+ },
  "design_idiopathic_n2_prev0.1_fdr_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
  "design_idiopathic_n2_prev0.1_eb_lists": {
+  "value": 0,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n2_prev0.1_g_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
@@ -24191,11 +24499,23 @@
   "value": 0.015837598433124156,
   "source": "design_table.csv"
  },
+ "design_genetic_n2_prev0.1_g_rescued": {
+  "value": 0.0483870967741935,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n2_prev0.1_g_list_n": {
+  "value": 0.0,
+  "source": "design_table.csv"
+ },
  "design_genetic_n2_prev0.1_fdr_lists": {
   "value": 4,
   "source": "design_table.csv"
  },
  "design_genetic_n2_prev0.1_eb_lists": {
+  "value": 3,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n2_prev0.1_g_lists": {
   "value": 3,
   "source": "design_table.csv"
  },
@@ -24227,12 +24547,24 @@
   "value": 0.00790341987818921,
   "source": "design_table.csv"
  },
+ "design_all_n2_prev0.3_g_rescued": {
+  "value": 0.0629865534324133,
+  "source": "design_table.csv"
+ },
+ "design_all_n2_prev0.3_g_list_n": {
+  "value": 0.0,
+  "source": "design_table.csv"
+ },
  "design_all_n2_prev0.3_fdr_lists": {
   "value": 4,
   "source": "design_table.csv"
  },
  "design_all_n2_prev0.3_eb_lists": {
   "value": 9,
+  "source": "design_table.csv"
+ },
+ "design_all_n2_prev0.3_g_lists": {
+  "value": 7,
   "source": "design_table.csv"
  },
  "design_all_n2_prev0.3_signatures": {
@@ -24260,7 +24592,15 @@
   "source": "design_table.csv"
  },
  "design_idiopathic_n2_prev0.3_eb_pi_err": {
-  "value": -0.054415615006826235,
+  "value": -0.05441561500682646,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n2_prev0.3_g_rescued": {
+  "value": null,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n2_prev0.3_g_list_n": {
+  "value": 0.0,
   "source": "design_table.csv"
  },
  "design_idiopathic_n2_prev0.3_fdr_lists": {
@@ -24268,6 +24608,10 @@
   "source": "design_table.csv"
  },
  "design_idiopathic_n2_prev0.3_eb_lists": {
+  "value": 0,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n2_prev0.3_g_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
@@ -24299,12 +24643,24 @@
   "value": 0.014238303439146893,
   "source": "design_table.csv"
  },
+ "design_genetic_n2_prev0.3_g_rescued": {
+  "value": 0.0629865534324133,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n2_prev0.3_g_list_n": {
+  "value": 1.0,
+  "source": "design_table.csv"
+ },
  "design_genetic_n2_prev0.3_fdr_lists": {
   "value": 4,
   "source": "design_table.csv"
  },
  "design_genetic_n2_prev0.3_eb_lists": {
   "value": 9,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n2_prev0.3_g_lists": {
+  "value": 7,
   "source": "design_table.csv"
  },
  "design_genetic_n2_prev0.3_signatures": {
@@ -24335,12 +24691,24 @@
   "value": 0.0006454229956786572,
   "source": "design_table.csv"
  },
+ "design_all_n2_prev0.5_g_rescued": {
+  "value": 0.06625810575727405,
+  "source": "design_table.csv"
+ },
+ "design_all_n2_prev0.5_g_list_n": {
+  "value": 0.5,
+  "source": "design_table.csv"
+ },
  "design_all_n2_prev0.5_fdr_lists": {
   "value": 3,
   "source": "design_table.csv"
  },
  "design_all_n2_prev0.5_eb_lists": {
   "value": 12,
+  "source": "design_table.csv"
+ },
+ "design_all_n2_prev0.5_g_lists": {
+  "value": 10,
   "source": "design_table.csv"
  },
  "design_all_n2_prev0.5_signatures": {
@@ -24368,7 +24736,15 @@
   "source": "design_table.csv"
  },
  "design_idiopathic_n2_prev0.5_eb_pi_err": {
-  "value": 0.04592686008050717,
+  "value": 0.04592686008050695,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n2_prev0.5_g_rescued": {
+  "value": null,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n2_prev0.5_g_list_n": {
+  "value": 0.0,
   "source": "design_table.csv"
  },
  "design_idiopathic_n2_prev0.5_fdr_lists": {
@@ -24376,6 +24752,10 @@
   "source": "design_table.csv"
  },
  "design_idiopathic_n2_prev0.5_eb_lists": {
+  "value": 0,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n2_prev0.5_g_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
@@ -24407,12 +24787,24 @@
   "value": -0.0030953221709085765,
   "source": "design_table.csv"
  },
+ "design_genetic_n2_prev0.5_g_rescued": {
+  "value": 0.06625810575727405,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n2_prev0.5_g_list_n": {
+  "value": 7.0,
+  "source": "design_table.csv"
+ },
  "design_genetic_n2_prev0.5_fdr_lists": {
   "value": 3,
   "source": "design_table.csv"
  },
  "design_genetic_n2_prev0.5_eb_lists": {
   "value": 12,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n2_prev0.5_g_lists": {
+  "value": 10,
   "source": "design_table.csv"
  },
  "design_genetic_n2_prev0.5_signatures": {
@@ -24443,12 +24835,24 @@
   "value": 0.009006159545623282,
   "source": "design_table.csv"
  },
+ "design_all_n3_prev0.1_g_rescued": {
+  "value": 0.0528541226215644,
+  "source": "design_table.csv"
+ },
+ "design_all_n3_prev0.1_g_list_n": {
+  "value": 0.0,
+  "source": "design_table.csv"
+ },
  "design_all_n3_prev0.1_fdr_lists": {
   "value": 9,
   "source": "design_table.csv"
  },
  "design_all_n3_prev0.1_eb_lists": {
   "value": 8,
+  "source": "design_table.csv"
+ },
+ "design_all_n3_prev0.1_g_lists": {
+  "value": 7,
   "source": "design_table.csv"
  },
  "design_all_n3_prev0.1_signatures": {
@@ -24479,11 +24883,23 @@
   "value": -0.02076112024292931,
   "source": "design_table.csv"
  },
+ "design_idiopathic_n3_prev0.1_g_rescued": {
+  "value": null,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n3_prev0.1_g_list_n": {
+  "value": 0.0,
+  "source": "design_table.csv"
+ },
  "design_idiopathic_n3_prev0.1_fdr_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
  "design_idiopathic_n3_prev0.1_eb_lists": {
+  "value": 0,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n3_prev0.1_g_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
@@ -24515,12 +24931,24 @@
   "value": 0.009376587047843388,
   "source": "design_table.csv"
  },
+ "design_genetic_n3_prev0.1_g_rescued": {
+  "value": 0.0528541226215644,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n3_prev0.1_g_list_n": {
+  "value": 1.0,
+  "source": "design_table.csv"
+ },
  "design_genetic_n3_prev0.1_fdr_lists": {
   "value": 9,
   "source": "design_table.csv"
  },
  "design_genetic_n3_prev0.1_eb_lists": {
   "value": 8,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n3_prev0.1_g_lists": {
+  "value": 7,
   "source": "design_table.csv"
  },
  "design_genetic_n3_prev0.1_signatures": {
@@ -24551,11 +24979,23 @@
   "value": 0.0075957154924444215,
   "source": "design_table.csv"
  },
+ "design_all_n3_prev0.3_g_rescued": {
+  "value": 0.06271530967081315,
+  "source": "design_table.csv"
+ },
+ "design_all_n3_prev0.3_g_list_n": {
+  "value": 0.5,
+  "source": "design_table.csv"
+ },
  "design_all_n3_prev0.3_fdr_lists": {
   "value": 10,
   "source": "design_table.csv"
  },
  "design_all_n3_prev0.3_eb_lists": {
+  "value": 12,
+  "source": "design_table.csv"
+ },
+ "design_all_n3_prev0.3_g_lists": {
   "value": 12,
   "source": "design_table.csv"
  },
@@ -24587,11 +25027,23 @@
   "value": 0.005795332844136913,
   "source": "design_table.csv"
  },
+ "design_idiopathic_n3_prev0.3_g_rescued": {
+  "value": null,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n3_prev0.3_g_list_n": {
+  "value": 0.0,
+  "source": "design_table.csv"
+ },
  "design_idiopathic_n3_prev0.3_fdr_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
  "design_idiopathic_n3_prev0.3_eb_lists": {
+  "value": 0,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n3_prev0.3_g_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
@@ -24623,11 +25075,23 @@
   "value": 0.008180596571183862,
   "source": "design_table.csv"
  },
+ "design_genetic_n3_prev0.3_g_rescued": {
+  "value": 0.06271530967081315,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n3_prev0.3_g_list_n": {
+  "value": 18.0,
+  "source": "design_table.csv"
+ },
  "design_genetic_n3_prev0.3_fdr_lists": {
   "value": 10,
   "source": "design_table.csv"
  },
  "design_genetic_n3_prev0.3_eb_lists": {
+  "value": 12,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n3_prev0.3_g_lists": {
   "value": 12,
   "source": "design_table.csv"
  },
@@ -24659,12 +25123,24 @@
   "value": 0.008040093064763498,
   "source": "design_table.csv"
  },
+ "design_all_n3_prev0.5_g_rescued": {
+  "value": 0.056701030927835,
+  "source": "design_table.csv"
+ },
+ "design_all_n3_prev0.5_g_list_n": {
+  "value": 17.5,
+  "source": "design_table.csv"
+ },
  "design_all_n3_prev0.5_fdr_lists": {
   "value": 12,
   "source": "design_table.csv"
  },
  "design_all_n3_prev0.5_eb_lists": {
   "value": 14,
+  "source": "design_table.csv"
+ },
+ "design_all_n3_prev0.5_g_lists": {
+  "value": 13,
   "source": "design_table.csv"
  },
  "design_all_n3_prev0.5_signatures": {
@@ -24695,11 +25171,23 @@
   "value": 0.008806884555933925,
   "source": "design_table.csv"
  },
+ "design_idiopathic_n3_prev0.5_g_rescued": {
+  "value": null,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n3_prev0.5_g_list_n": {
+  "value": 0.0,
+  "source": "design_table.csv"
+ },
  "design_idiopathic_n3_prev0.5_fdr_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
  "design_idiopathic_n3_prev0.5_eb_lists": {
+  "value": 0,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n3_prev0.5_g_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
@@ -24731,12 +25219,24 @@
   "value": 0.006604054866559794,
   "source": "design_table.csv"
  },
+ "design_genetic_n3_prev0.5_g_rescued": {
+  "value": 0.056701030927835,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n3_prev0.5_g_list_n": {
+  "value": 59.0,
+  "source": "design_table.csv"
+ },
  "design_genetic_n3_prev0.5_fdr_lists": {
   "value": 12,
   "source": "design_table.csv"
  },
  "design_genetic_n3_prev0.5_eb_lists": {
   "value": 14,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n3_prev0.5_g_lists": {
+  "value": 13,
   "source": "design_table.csv"
  },
  "design_genetic_n3_prev0.5_signatures": {
@@ -24767,12 +25267,24 @@
   "value": 0.0047218244102985585,
   "source": "design_table.csv"
  },
+ "design_all_n4_prev0.1_g_rescued": {
+  "value": 0.075880758807588,
+  "source": "design_table.csv"
+ },
+ "design_all_n4_prev0.1_g_list_n": {
+  "value": 0.0,
+  "source": "design_table.csv"
+ },
  "design_all_n4_prev0.1_fdr_lists": {
   "value": 12,
   "source": "design_table.csv"
  },
  "design_all_n4_prev0.1_eb_lists": {
   "value": 12,
+  "source": "design_table.csv"
+ },
+ "design_all_n4_prev0.1_g_lists": {
+  "value": 11,
   "source": "design_table.csv"
  },
  "design_all_n4_prev0.1_signatures": {
@@ -24803,11 +25315,23 @@
   "value": -0.03355795461205202,
   "source": "design_table.csv"
  },
+ "design_idiopathic_n4_prev0.1_g_rescued": {
+  "value": null,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n4_prev0.1_g_list_n": {
+  "value": 0.0,
+  "source": "design_table.csv"
+ },
  "design_idiopathic_n4_prev0.1_fdr_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
  "design_idiopathic_n4_prev0.1_eb_lists": {
+  "value": 0,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n4_prev0.1_g_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
@@ -24839,12 +25363,24 @@
   "value": 0.007768513978671621,
   "source": "design_table.csv"
  },
+ "design_genetic_n4_prev0.1_g_rescued": {
+  "value": 0.075880758807588,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n4_prev0.1_g_list_n": {
+  "value": 12.0,
+  "source": "design_table.csv"
+ },
  "design_genetic_n4_prev0.1_fdr_lists": {
   "value": 12,
   "source": "design_table.csv"
  },
  "design_genetic_n4_prev0.1_eb_lists": {
   "value": 12,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n4_prev0.1_g_lists": {
+  "value": 11,
   "source": "design_table.csv"
  },
  "design_genetic_n4_prev0.1_signatures": {
@@ -24875,12 +25411,24 @@
   "value": 0.0030917516937923883,
   "source": "design_table.csv"
  },
+ "design_all_n4_prev0.3_g_rescued": {
+  "value": 0.0710198586334567,
+  "source": "design_table.csv"
+ },
+ "design_all_n4_prev0.3_g_list_n": {
+  "value": 12.5,
+  "source": "design_table.csv"
+ },
  "design_all_n4_prev0.3_fdr_lists": {
   "value": 13,
   "source": "design_table.csv"
  },
  "design_all_n4_prev0.3_eb_lists": {
   "value": 16,
+  "source": "design_table.csv"
+ },
+ "design_all_n4_prev0.3_g_lists": {
+  "value": 13,
   "source": "design_table.csv"
  },
  "design_all_n4_prev0.3_signatures": {
@@ -24911,11 +25459,23 @@
   "value": 0.02839265248711964,
   "source": "design_table.csv"
  },
+ "design_idiopathic_n4_prev0.3_g_rescued": {
+  "value": null,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n4_prev0.3_g_list_n": {
+  "value": 0.0,
+  "source": "design_table.csv"
+ },
  "design_idiopathic_n4_prev0.3_fdr_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
  "design_idiopathic_n4_prev0.3_eb_lists": {
+  "value": 0,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n4_prev0.3_g_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
@@ -24947,12 +25507,24 @@
   "value": 0.002153832795136923,
   "source": "design_table.csv"
  },
+ "design_genetic_n4_prev0.3_g_rescued": {
+  "value": 0.0710198586334567,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n4_prev0.3_g_list_n": {
+  "value": 54.0,
+  "source": "design_table.csv"
+ },
  "design_genetic_n4_prev0.3_fdr_lists": {
   "value": 13,
   "source": "design_table.csv"
  },
  "design_genetic_n4_prev0.3_eb_lists": {
   "value": 16,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n4_prev0.3_g_lists": {
+  "value": 13,
   "source": "design_table.csv"
  },
  "design_genetic_n4_prev0.3_signatures": {
@@ -24983,11 +25555,23 @@
   "value": 1.6311645651190254e-05,
   "source": "design_table.csv"
  },
+ "design_all_n4_prev0.5_g_rescued": {
+  "value": 0.05475475035569295,
+  "source": "design_table.csv"
+ },
+ "design_all_n4_prev0.5_g_list_n": {
+  "value": 66.0,
+  "source": "design_table.csv"
+ },
  "design_all_n4_prev0.5_fdr_lists": {
   "value": 13,
   "source": "design_table.csv"
  },
  "design_all_n4_prev0.5_eb_lists": {
+  "value": 16,
+  "source": "design_table.csv"
+ },
+ "design_all_n4_prev0.5_g_lists": {
   "value": 16,
   "source": "design_table.csv"
  },
@@ -25019,11 +25603,23 @@
   "value": 0.024468224723753984,
   "source": "design_table.csv"
  },
+ "design_idiopathic_n4_prev0.5_g_rescued": {
+  "value": null,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n4_prev0.5_g_list_n": {
+  "value": 0.0,
+  "source": "design_table.csv"
+ },
  "design_idiopathic_n4_prev0.5_fdr_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
  "design_idiopathic_n4_prev0.5_eb_lists": {
+  "value": 0,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n4_prev0.5_g_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
@@ -25055,11 +25651,23 @@
   "value": -0.0012477484924157123,
   "source": "design_table.csv"
  },
+ "design_genetic_n4_prev0.5_g_rescued": {
+  "value": 0.05475475035569295,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n4_prev0.5_g_list_n": {
+  "value": 391.0,
+  "source": "design_table.csv"
+ },
  "design_genetic_n4_prev0.5_fdr_lists": {
   "value": 13,
   "source": "design_table.csv"
  },
  "design_genetic_n4_prev0.5_eb_lists": {
+  "value": 16,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n4_prev0.5_g_lists": {
   "value": 16,
   "source": "design_table.csv"
  },
@@ -25091,11 +25699,23 @@
   "value": 0.00432456415000354,
   "source": "design_table.csv"
  },
+ "design_all_n6_prev0.1_g_rescued": {
+  "value": 0.0697858842188739,
+  "source": "design_table.csv"
+ },
+ "design_all_n6_prev0.1_g_list_n": {
+  "value": 13.0,
+  "source": "design_table.csv"
+ },
  "design_all_n6_prev0.1_fdr_lists": {
   "value": 16,
   "source": "design_table.csv"
  },
  "design_all_n6_prev0.1_eb_lists": {
+  "value": 13,
+  "source": "design_table.csv"
+ },
+ "design_all_n6_prev0.1_g_lists": {
   "value": 13,
   "source": "design_table.csv"
  },
@@ -25127,11 +25747,23 @@
   "value": -0.023962943276561677,
   "source": "design_table.csv"
  },
+ "design_idiopathic_n6_prev0.1_g_rescued": {
+  "value": null,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n6_prev0.1_g_list_n": {
+  "value": 0.0,
+  "source": "design_table.csv"
+ },
  "design_idiopathic_n6_prev0.1_fdr_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
  "design_idiopathic_n6_prev0.1_eb_lists": {
+  "value": 0,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n6_prev0.1_g_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
@@ -25163,11 +25795,23 @@
   "value": 0.004394347546367139,
   "source": "design_table.csv"
  },
+ "design_genetic_n6_prev0.1_g_rescued": {
+  "value": 0.0697858842188739,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n6_prev0.1_g_list_n": {
+  "value": 60.0,
+  "source": "design_table.csv"
+ },
  "design_genetic_n6_prev0.1_fdr_lists": {
   "value": 16,
   "source": "design_table.csv"
  },
  "design_genetic_n6_prev0.1_eb_lists": {
+  "value": 13,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n6_prev0.1_g_lists": {
   "value": 13,
   "source": "design_table.csv"
  },
@@ -25199,11 +25843,23 @@
   "value": 0.004229926798576478,
   "source": "design_table.csv"
  },
+ "design_all_n6_prev0.3_g_rescued": {
+  "value": 0.07169158926422405,
+  "source": "design_table.csv"
+ },
+ "design_all_n6_prev0.3_g_list_n": {
+  "value": 116.0,
+  "source": "design_table.csv"
+ },
  "design_all_n6_prev0.3_fdr_lists": {
   "value": 16,
   "source": "design_table.csv"
  },
  "design_all_n6_prev0.3_eb_lists": {
+  "value": 16,
+  "source": "design_table.csv"
+ },
+ "design_all_n6_prev0.3_g_lists": {
   "value": 16,
   "source": "design_table.csv"
  },
@@ -25235,11 +25891,23 @@
   "value": 0.022021894248992258,
   "source": "design_table.csv"
  },
+ "design_idiopathic_n6_prev0.3_g_rescued": {
+  "value": null,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n6_prev0.3_g_list_n": {
+  "value": 0.0,
+  "source": "design_table.csv"
+ },
  "design_idiopathic_n6_prev0.3_fdr_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
  "design_idiopathic_n6_prev0.3_eb_lists": {
+  "value": 0,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n6_prev0.3_g_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
@@ -25271,11 +25939,23 @@
   "value": -0.0016661706339826665,
   "source": "design_table.csv"
  },
+ "design_genetic_n6_prev0.3_g_rescued": {
+  "value": 0.07169158926422405,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n6_prev0.3_g_list_n": {
+  "value": 296.0,
+  "source": "design_table.csv"
+ },
  "design_genetic_n6_prev0.3_fdr_lists": {
   "value": 16,
   "source": "design_table.csv"
  },
  "design_genetic_n6_prev0.3_eb_lists": {
+  "value": 16,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n6_prev0.3_g_lists": {
   "value": 16,
   "source": "design_table.csv"
  },
@@ -25307,11 +25987,23 @@
   "value": -0.0008489285379403577,
   "source": "design_table.csv"
  },
+ "design_all_n6_prev0.5_g_rescued": {
+  "value": 0.0551395507147719,
+  "source": "design_table.csv"
+ },
+ "design_all_n6_prev0.5_g_list_n": {
+  "value": 323.0,
+  "source": "design_table.csv"
+ },
  "design_all_n6_prev0.5_fdr_lists": {
   "value": 16,
   "source": "design_table.csv"
  },
  "design_all_n6_prev0.5_eb_lists": {
+  "value": 17,
+  "source": "design_table.csv"
+ },
+ "design_all_n6_prev0.5_g_lists": {
   "value": 17,
   "source": "design_table.csv"
  },
@@ -25343,11 +26035,23 @@
   "value": -0.0022847887662357236,
   "source": "design_table.csv"
  },
+ "design_idiopathic_n6_prev0.5_g_rescued": {
+  "value": null,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n6_prev0.5_g_list_n": {
+  "value": 0.0,
+  "source": "design_table.csv"
+ },
  "design_idiopathic_n6_prev0.5_fdr_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
  "design_idiopathic_n6_prev0.5_eb_lists": {
+  "value": 0,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n6_prev0.5_g_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
@@ -25379,11 +26083,23 @@
   "value": -0.0005845052592899913,
   "source": "design_table.csv"
  },
+ "design_genetic_n6_prev0.5_g_rescued": {
+  "value": 0.0551395507147719,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n6_prev0.5_g_list_n": {
+  "value": 820.0,
+  "source": "design_table.csv"
+ },
  "design_genetic_n6_prev0.5_fdr_lists": {
   "value": 16,
   "source": "design_table.csv"
  },
  "design_genetic_n6_prev0.5_eb_lists": {
+  "value": 17,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n6_prev0.5_g_lists": {
   "value": 17,
   "source": "design_table.csv"
  },
@@ -25415,11 +26131,23 @@
   "value": 0.004479686457752985,
   "source": "design_table.csv"
  },
+ "design_all_n8_prev0.1_g_rescued": {
+  "value": 0.0695440246365773,
+  "source": "design_table.csv"
+ },
+ "design_all_n8_prev0.1_g_list_n": {
+  "value": 50.0,
+  "source": "design_table.csv"
+ },
  "design_all_n8_prev0.1_fdr_lists": {
   "value": 16,
   "source": "design_table.csv"
  },
  "design_all_n8_prev0.1_eb_lists": {
+  "value": 16,
+  "source": "design_table.csv"
+ },
+ "design_all_n8_prev0.1_g_lists": {
   "value": 16,
   "source": "design_table.csv"
  },
@@ -25451,11 +26179,23 @@
   "value": 0.018831414079224174,
   "source": "design_table.csv"
  },
+ "design_idiopathic_n8_prev0.1_g_rescued": {
+  "value": null,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n8_prev0.1_g_list_n": {
+  "value": 0.0,
+  "source": "design_table.csv"
+ },
  "design_idiopathic_n8_prev0.1_fdr_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
  "design_idiopathic_n8_prev0.1_eb_lists": {
+  "value": 0,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n8_prev0.1_g_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
@@ -25487,11 +26227,23 @@
   "value": 0.00441470787954279,
   "source": "design_table.csv"
  },
+ "design_genetic_n8_prev0.1_g_rescued": {
+  "value": 0.0695440246365773,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n8_prev0.1_g_list_n": {
+  "value": 101.0,
+  "source": "design_table.csv"
+ },
  "design_genetic_n8_prev0.1_fdr_lists": {
   "value": 16,
   "source": "design_table.csv"
  },
  "design_genetic_n8_prev0.1_eb_lists": {
+  "value": 16,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n8_prev0.1_g_lists": {
   "value": 16,
   "source": "design_table.csv"
  },
@@ -25523,12 +26275,24 @@
   "value": 9.924539771810625e-05,
   "source": "design_table.csv"
  },
+ "design_all_n8_prev0.3_g_rescued": {
+  "value": 0.0674686192468619,
+  "source": "design_table.csv"
+ },
+ "design_all_n8_prev0.3_g_list_n": {
+  "value": 275.5,
+  "source": "design_table.csv"
+ },
  "design_all_n8_prev0.3_fdr_lists": {
   "value": 17,
   "source": "design_table.csv"
  },
  "design_all_n8_prev0.3_eb_lists": {
   "value": 18,
+  "source": "design_table.csv"
+ },
+ "design_all_n8_prev0.3_g_lists": {
+  "value": 17,
   "source": "design_table.csv"
  },
  "design_all_n8_prev0.3_signatures": {
@@ -25559,12 +26323,24 @@
   "value": 0.014242693107473281,
   "source": "design_table.csv"
  },
+ "design_idiopathic_n8_prev0.3_g_rescued": {
+  "value": null,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n8_prev0.3_g_list_n": {
+  "value": 1.0,
+  "source": "design_table.csv"
+ },
  "design_idiopathic_n8_prev0.3_fdr_lists": {
   "value": 1,
   "source": "design_table.csv"
  },
  "design_idiopathic_n8_prev0.3_eb_lists": {
   "value": 1,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n8_prev0.3_g_lists": {
+  "value": 0,
   "source": "design_table.csv"
  },
  "design_idiopathic_n8_prev0.3_signatures": {
@@ -25595,11 +26371,23 @@
   "value": -0.0002925029246196864,
   "source": "design_table.csv"
  },
+ "design_genetic_n8_prev0.3_g_rescued": {
+  "value": 0.0674686192468619,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n8_prev0.3_g_list_n": {
+  "value": 503.0,
+  "source": "design_table.csv"
+ },
  "design_genetic_n8_prev0.3_fdr_lists": {
   "value": 16,
   "source": "design_table.csv"
  },
  "design_genetic_n8_prev0.3_eb_lists": {
+  "value": 17,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n8_prev0.3_g_lists": {
   "value": 17,
   "source": "design_table.csv"
  },
@@ -25631,11 +26419,23 @@
   "value": -0.0020623576187752957,
   "source": "design_table.csv"
  },
+ "design_all_n8_prev0.5_g_rescued": {
+  "value": 0.0516080777860882,
+  "source": "design_table.csv"
+ },
+ "design_all_n8_prev0.5_g_list_n": {
+  "value": 554.0,
+  "source": "design_table.csv"
+ },
  "design_all_n8_prev0.5_fdr_lists": {
   "value": 19,
   "source": "design_table.csv"
  },
  "design_all_n8_prev0.5_eb_lists": {
+  "value": 19,
+  "source": "design_table.csv"
+ },
+ "design_all_n8_prev0.5_g_lists": {
   "value": 19,
   "source": "design_table.csv"
  },
@@ -25667,11 +26467,23 @@
   "value": -0.014025969223255719,
   "source": "design_table.csv"
  },
+ "design_idiopathic_n8_prev0.5_g_rescued": {
+  "value": 0.0344827586206896,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n8_prev0.5_g_list_n": {
+  "value": 0.0,
+  "source": "design_table.csv"
+ },
  "design_idiopathic_n8_prev0.5_fdr_lists": {
   "value": 1,
   "source": "design_table.csv"
  },
  "design_idiopathic_n8_prev0.5_eb_lists": {
+  "value": 1,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n8_prev0.5_g_lists": {
   "value": 1,
   "source": "design_table.csv"
  },
@@ -25703,11 +26515,23 @@
   "value": -0.00022579862535487827,
   "source": "design_table.csv"
  },
+ "design_genetic_n8_prev0.5_g_rescued": {
+  "value": 0.05190370481732025,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n8_prev0.5_g_list_n": {
+  "value": 1380.0,
+  "source": "design_table.csv"
+ },
  "design_genetic_n8_prev0.5_fdr_lists": {
   "value": 18,
   "source": "design_table.csv"
  },
  "design_genetic_n8_prev0.5_eb_lists": {
+  "value": 18,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n8_prev0.5_g_lists": {
   "value": 18,
   "source": "design_table.csv"
  },
@@ -25739,12 +26563,24 @@
   "value": 0.002892546403630347,
   "source": "design_table.csv"
  },
+ "design_all_n12_prev0.1_g_rescued": {
+  "value": 0.0714285714285714,
+  "source": "design_table.csv"
+ },
+ "design_all_n12_prev0.1_g_list_n": {
+  "value": 125.0,
+  "source": "design_table.csv"
+ },
  "design_all_n12_prev0.1_fdr_lists": {
   "value": 17,
   "source": "design_table.csv"
  },
  "design_all_n12_prev0.1_eb_lists": {
   "value": 16,
+  "source": "design_table.csv"
+ },
+ "design_all_n12_prev0.1_g_lists": {
+  "value": 15,
   "source": "design_table.csv"
  },
  "design_all_n12_prev0.1_signatures": {
@@ -25775,11 +26611,23 @@
   "value": 0.00972420070408675,
   "source": "design_table.csv"
  },
+ "design_idiopathic_n12_prev0.1_g_rescued": {
+  "value": null,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n12_prev0.1_g_list_n": {
+  "value": 1.0,
+  "source": "design_table.csv"
+ },
  "design_idiopathic_n12_prev0.1_fdr_lists": {
   "value": 1,
   "source": "design_table.csv"
  },
  "design_idiopathic_n12_prev0.1_eb_lists": {
+  "value": 0,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n12_prev0.1_g_lists": {
   "value": 0,
   "source": "design_table.csv"
  },
@@ -25811,12 +26659,24 @@
   "value": 0.001092318947543136,
   "source": "design_table.csv"
  },
+ "design_genetic_n12_prev0.1_g_rescued": {
+  "value": 0.0714285714285714,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n12_prev0.1_g_list_n": {
+  "value": 224.0,
+  "source": "design_table.csv"
+ },
  "design_genetic_n12_prev0.1_fdr_lists": {
   "value": 16,
   "source": "design_table.csv"
  },
  "design_genetic_n12_prev0.1_eb_lists": {
   "value": 16,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n12_prev0.1_g_lists": {
+  "value": 15,
   "source": "design_table.csv"
  },
  "design_genetic_n12_prev0.1_signatures": {
@@ -25847,11 +26707,23 @@
   "value": 0.004111132497910397,
   "source": "design_table.csv"
  },
+ "design_all_n12_prev0.3_g_rescued": {
+  "value": 0.050201202852628704,
+  "source": "design_table.csv"
+ },
+ "design_all_n12_prev0.3_g_list_n": {
+  "value": 519.5,
+  "source": "design_table.csv"
+ },
  "design_all_n12_prev0.3_fdr_lists": {
   "value": 18,
   "source": "design_table.csv"
  },
  "design_all_n12_prev0.3_eb_lists": {
+  "value": 18,
+  "source": "design_table.csv"
+ },
+ "design_all_n12_prev0.3_g_lists": {
   "value": 18,
   "source": "design_table.csv"
  },
@@ -25883,11 +26755,23 @@
   "value": 0.010145079656705747,
   "source": "design_table.csv"
  },
+ "design_idiopathic_n12_prev0.3_g_rescued": {
+  "value": 0.0210526315789473,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n12_prev0.3_g_list_n": {
+  "value": 0.0,
+  "source": "design_table.csv"
+ },
  "design_idiopathic_n12_prev0.3_fdr_lists": {
   "value": 1,
   "source": "design_table.csv"
  },
  "design_idiopathic_n12_prev0.3_eb_lists": {
+  "value": 1,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n12_prev0.3_g_lists": {
   "value": 1,
   "source": "design_table.csv"
  },
@@ -25919,11 +26803,23 @@
   "value": 0.004068623266940907,
   "source": "design_table.csv"
  },
+ "design_genetic_n12_prev0.3_g_rescued": {
+  "value": 0.0518518518518518,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n12_prev0.3_g_list_n": {
+  "value": 1196.0,
+  "source": "design_table.csv"
+ },
  "design_genetic_n12_prev0.3_fdr_lists": {
   "value": 17,
   "source": "design_table.csv"
  },
  "design_genetic_n12_prev0.3_eb_lists": {
+  "value": 17,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n12_prev0.3_g_lists": {
   "value": 17,
   "source": "design_table.csv"
  },
@@ -25955,11 +26851,23 @@
   "value": 0.00014474398924030352,
   "source": "design_table.csv"
  },
+ "design_all_n12_prev0.5_g_rescued": {
+  "value": 0.037366878928945246,
+  "source": "design_table.csv"
+ },
+ "design_all_n12_prev0.5_g_list_n": {
+  "value": 1288.0,
+  "source": "design_table.csv"
+ },
  "design_all_n12_prev0.5_fdr_lists": {
   "value": 20,
   "source": "design_table.csv"
  },
  "design_all_n12_prev0.5_eb_lists": {
+  "value": 20,
+  "source": "design_table.csv"
+ },
+ "design_all_n12_prev0.5_g_lists": {
   "value": 20,
   "source": "design_table.csv"
  },
@@ -25991,11 +26899,23 @@
   "value": -0.011154361969406001,
   "source": "design_table.csv"
  },
+ "design_idiopathic_n12_prev0.5_g_rescued": {
+  "value": 0.0517799352750809,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n12_prev0.5_g_list_n": {
+  "value": 0.0,
+  "source": "design_table.csv"
+ },
  "design_idiopathic_n12_prev0.5_fdr_lists": {
   "value": 1,
   "source": "design_table.csv"
  },
  "design_idiopathic_n12_prev0.5_eb_lists": {
+  "value": 1,
+  "source": "design_table.csv"
+ },
+ "design_idiopathic_n12_prev0.5_g_lists": {
   "value": 1,
   "source": "design_table.csv"
  },
@@ -26027,11 +26947,23 @@
   "value": 0.0012708150790343709,
   "source": "design_table.csv"
  },
+ "design_genetic_n12_prev0.5_g_rescued": {
+  "value": 0.0373019928461931,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n12_prev0.5_g_list_n": {
+  "value": 2134.0,
+  "source": "design_table.csv"
+ },
  "design_genetic_n12_prev0.5_fdr_lists": {
   "value": 19,
   "source": "design_table.csv"
  },
  "design_genetic_n12_prev0.5_eb_lists": {
+  "value": 19,
+  "source": "design_table.csv"
+ },
+ "design_genetic_n12_prev0.5_g_lists": {
   "value": 19,
   "source": "design_table.csv"
  },
@@ -27894,6 +28826,132 @@
   "value": 54,
   "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
  },
+ "seqc_C_g_median": {
+  "value": 0.7963768885447977,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_C_g_iqr": {
+  "value": [
+   0.7797756166995813,
+   0.8109614498620935
+  ],
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_C_g_mae": {
+  "value": 0.020441793590711608,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_C_g_tau_median": {
+  "value": 0.25,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_C_g_tau_ge8": {
+  "value": 0.0,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_C_share_half_median": {
+  "value": 0.958417074411482,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_C_gene_r_post": {
+  "value": 0.699315153914743,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_C_gene_r_raw": {
+  "value": 0.8502801759731732,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_C_gene_mae_post": {
+  "value": 0.07762003525302,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_C_gene_mae_raw": {
+  "value": 0.0557733238511847,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_C_gene_cov90": {
+  "value": 0.7811604095563139,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_C_gene_width90": {
+  "value": 0.1999999999999999,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_C_g_list_any": {
+  "value": 1.0,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_C_g_list_n_median": {
+  "value": 353.0,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_C_g_list_fdp_pooled": {
+  "value": 0.04226462101663888,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_D_g_median": {
+  "value": 0.3475416133132023,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_D_g_iqr": {
+  "value": [
+   0.3441617146955484,
+   0.3503833954488896
+  ],
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_D_g_mae": {
+  "value": 0.004566448768199538,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_D_g_tau_median": {
+  "value": 1.0,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_D_g_tau_ge8": {
+  "value": 0.004694835680751174,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_D_share_half_median": {
+  "value": 0.1422655955254304,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_D_gene_r_post": {
+  "value": 0.7653272760787757,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_D_gene_r_raw": {
+  "value": 0.8808614361534335,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_D_gene_mae_post": {
+  "value": 0.0840965748745473,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_D_gene_mae_raw": {
+  "value": 0.0592390417201222,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_D_gene_cov90": {
+  "value": 0.8402797009138743,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_D_gene_width90": {
+  "value": 0.3,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_D_g_list_any": {
+  "value": 1.0,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_D_g_list_n_median": {
+  "value": 15068.0,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
+ "seqc_D_g_list_fdp_pooled": {
+  "value": 0.1149336733582543,
+  "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
+ },
  "seqc_effect_ge1_share": {
   "value": 0.9395525835950604,
   "source": "seqc_mixtures.csv; seqc_mixing.csv; eb_validation_raw.csv"
@@ -28887,5 +29945,3416 @@
    11
   ],
   "source": "asd_large.csv"
+ },
+ "bayes_datasets": {
+  "value": 159,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_rho_median": {
+  "value": 0.7749661639919505,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_ratio_sim_median": {
+  "value": 0.7835717619889219,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_boosted_trees_median": {
+  "value": 0.7980821852840586,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_neural_network_median": {
+  "value": 0.7786557069946853,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_logistic_median": {
+  "value": 0.7816769102959109,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bayes_g_median": {
+  "value": 0.7752530538183523,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_oracle_median": {
+  "value": 0.8344797368705921,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bound_mean_median": {
+  "value": 0.7883224789901492,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_resolvable_median": {
+  "value": 0.5301905828750973,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_obs_vs_sim_r": {
+  "value": 0.8760674022069579,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_obs_vs_sim_mae": {
+  "value": 0.0676153182684037,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_gbt_vs_sim_r": {
+  "value": 0.8895253188475292,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_gap_oracle_boosted_trees_median": {
+  "value": 0.023952386638691037,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_above_oracle_boosted_trees": {
+  "value": 35,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_gap_oracle_neural_network_median": {
+  "value": 0.043761737007668056,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_above_oracle_neural_network": {
+  "value": 26,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_gap_oracle_logistic_median": {
+  "value": 0.03742278922678077,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_above_oracle_logistic": {
+  "value": 33,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_gap_oracle_rho_median": {
+  "value": 0.039666251647916484,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_above_oracle_rho": {
+  "value": 31,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_general_oracle_median": {
+  "value": 0.8351815248659337,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_general_resolvable_median": {
+  "value": 0.5499195975970778,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_ndd_oracle_median": {
+  "value": 0.7833347197688618,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_ndd_resolvable_median": {
+  "value": 0.3244807008214541,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bins_bound_vs_oracle_max": {
+  "value": 0.007888389164366516,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bins_gap_ratio_range": {
+  "value": [
+   1.9066382643817548e-06,
+   0.038544041320231814
+  ],
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bins_gap_ratio_big_max": {
+  "value": 0.010494385177635013,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n3_0_ratio": {
+  "value": 0.5166550731273499,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n3_0_oracle": {
+  "value": 0.5501536124431747,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n3_0_bound": {
+  "value": 0.5472383243470033,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n3_0_mean_abs_delta": {
+  "value": 0.1189368786514741,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n3_0.25_ratio": {
+  "value": 0.6541501197705972,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n3_0.25_oracle": {
+  "value": 0.6922793891774413,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n3_0.25_bound": {
+  "value": 0.6898005148621382,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n3_0.25_mean_abs_delta": {
+  "value": 0.4993883693392504,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n3_0.75_ratio": {
+  "value": 0.8302120818655104,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n3_0.75_oracle": {
+  "value": 0.8407064670431454,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n3_0.75_bound": {
+  "value": 0.8406263322937477,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n3_0.75_mean_abs_delta": {
+  "value": 1.0077111887704029,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n3_1.25_ratio": {
+  "value": 0.9295903590557429,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n3_1.25_oracle": {
+  "value": 0.9338898485613834,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n3_1.25_bound": {
+  "value": 0.9318191426761617,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n3_1.25_mean_abs_delta": {
+  "value": 1.5043214793482784,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n3_1.75_ratio": {
+  "value": 0.9911986556272588,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n3_1.75_oracle": {
+  "value": 0.993215205365322,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n3_1.75_bound": {
+  "value": 0.9891919124363118,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n3_1.75_mean_abs_delta": {
+  "value": 2.7383072760563296,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n6_0_ratio": {
+  "value": 0.5356348015113089,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n6_0_oracle": {
+  "value": 0.5713819131949485,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n6_0_bound": {
+  "value": 0.5681581540750286,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n6_0_mean_abs_delta": {
+  "value": 0.1219349361976152,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n6_0.25_ratio": {
+  "value": 0.746691438763377,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n6_0.25_oracle": {
+  "value": 0.7690683420674534,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n6_0.25_bound": {
+  "value": 0.7648869780791847,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n6_0.25_mean_abs_delta": {
+  "value": 0.519282736398719,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n6_0.75_ratio": {
+  "value": 0.9160938092788053,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n6_0.75_oracle": {
+  "value": 0.9219014122593217,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n6_0.75_bound": {
+  "value": 0.919296809735726,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n6_0.75_mean_abs_delta": {
+  "value": 1.009758753041528,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n6_1.25_ratio": {
+  "value": 0.9807263363780012,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n6_1.25_oracle": {
+  "value": 0.9825536910508051,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n6_1.25_bound": {
+  "value": 0.9811474016507292,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n6_1.25_mean_abs_delta": {
+  "value": 1.5002679956838172,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n6_1.75_ratio": {
+  "value": 0.999155964358723,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n6_1.75_oracle": {
+  "value": 0.999369471938437,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n6_1.75_bound": {
+  "value": 0.9986032930789714,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n6_1.75_mean_abs_delta": {
+  "value": 2.6467870275790966,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n12_0_ratio": {
+  "value": 0.5650510204081632,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n12_0_oracle": {
+  "value": 0.603595061728395,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n12_0_bound": {
+  "value": 0.6006994891906704,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n12_0_mean_abs_delta": {
+  "value": 0.1283583192902968,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n12_0.25_ratio": {
+  "value": 0.8439568049288245,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n12_0.25_oracle": {
+  "value": 0.855725725366274,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n12_0.25_bound": {
+  "value": 0.8478373362019075,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n12_0.25_mean_abs_delta": {
+  "value": 0.5304378529265394,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n12_0.75_ratio": {
+  "value": 0.9730014382726042,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n12_0.75_oracle": {
+  "value": 0.9757613559229941,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n12_0.75_bound": {
+  "value": 0.9732241731298223,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n12_0.75_mean_abs_delta": {
+  "value": 1.00416865504509,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n12_1.25_ratio": {
+  "value": 0.9979641453988447,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n12_1.25_oracle": {
+  "value": 0.9982752140124949,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n12_1.25_bound": {
+  "value": 0.997921780606104,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n12_1.25_mean_abs_delta": {
+  "value": 1.4875560321684995,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n12_1.75_ratio": {
+  "value": 0.9999947173606848,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n12_1.75_oracle": {
+  "value": 0.9999966239989492,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n12_1.75_bound": {
+  "value": 0.9999710347779251,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "bayes_bin_n12_1.75_mean_abs_delta": {
+  "value": 2.5536692218857073,
+  "source": "bayes_limit.csv; bayes_limit_bins.csv"
+ },
+ "resolvable_effect_n2": {
+  "value": 1.0307712894726893,
+  "source": "theory.py"
+ },
+ "resolvable_effect_n3": {
+  "value": 0.8416212335729143,
+  "source": "theory.py"
+ },
+ "resolvable_effect_n4": {
+  "value": 0.7288653686385405,
+  "source": "theory.py"
+ },
+ "resolvable_effect_n6": {
+  "value": 0.595116081449995,
+  "source": "theory.py"
+ },
+ "resolvable_effect_n8": {
+  "value": 0.5153856447363446,
+  "source": "theory.py"
+ },
+ "resolvable_effect_n12": {
+  "value": 0.42081061678645715,
+  "source": "theory.py"
+ },
+ "resolvable_effect_n16": {
+  "value": 0.36443268431927023,
+  "source": "theory.py"
+ },
+ "resolvable_effect_n24": {
+  "value": 0.2975580407249975,
+  "source": "theory.py"
+ },
+ "resolvable_effect_n32": {
+  "value": 0.2576928223681723,
+  "source": "theory.py"
+ },
+ "resolvable_effect_n48": {
+  "value": 0.21040530839322857,
+  "source": "theory.py"
+ },
+ "units_needed_delta0.5": {
+  "value": 8.499915609609527,
+  "source": "theory.py"
+ },
+ "units_needed_delta0.25": {
+  "value": 33.99966243843811,
+  "source": "theory.py"
+ },
+ "units_needed_delta1": {
+  "value": 2.1249789024023817,
+  "source": "theory.py"
+ },
+ "resolvable_genetic_n2_median": {
+  "value": 0.1454212061328199,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n2_range": {
+  "value": [
+   8.583937834958779e-131,
+   0.6808759235641891
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n2_selected_median": {
+  "value": 0.4173750402290929,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n2_ge10pct": {
+  "value": 12,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n3_median": {
+  "value": 0.24020479327703004,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n3_range": {
+  "value": [
+   4.6686543571269436e-97,
+   0.7305624820804391
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n3_selected_median": {
+  "value": 0.563470263256093,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n3_ge10pct": {
+  "value": 14,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n4_median": {
+  "value": 0.320157740935076,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n4_range": {
+  "value": [
+   6.998688261621912e-78,
+   0.7806394019968799
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n4_selected_median": {
+  "value": 0.6582218177013596,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n4_ge10pct": {
+  "value": 15,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n6_median": {
+  "value": 0.48386906420061265,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n6_range": {
+  "value": [
+   2.4414667225346962e-52,
+   0.8301208414154058
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n6_selected_median": {
+  "value": 0.7636597862740174,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n6_ge10pct": {
+  "value": 16,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n8_median": {
+  "value": 0.6382161866493712,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n8_range": {
+  "value": [
+   2.352261693028244e-42,
+   0.8301208414154058
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n8_selected_median": {
+  "value": 0.8705742513321519,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n8_ge10pct": {
+  "value": 16,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n12_median": {
+  "value": 0.7086427957405306,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n12_range": {
+  "value": [
+   1.3444044606641561e-27,
+   0.9735651042685394
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n12_selected_median": {
+  "value": 0.9311344432781785,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n12_ge10pct": {
+  "value": 16,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n16_median": {
+  "value": 0.7553596106327534,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n16_range": {
+  "value": [
+   1.793254581815008e-22,
+   0.9916145175175421
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n16_selected_median": {
+  "value": 0.9522755162480377,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n16_ge10pct": {
+  "value": 16,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n24_median": {
+  "value": 0.7977558861740366,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n24_range": {
+  "value": [
+   9.655937378987183e-14,
+   0.9992738788846922
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n24_selected_median": {
+  "value": 0.9656961995319386,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n24_ge10pct": {
+  "value": 17,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n32_median": {
+  "value": 0.8405157044619751,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n32_range": {
+  "value": [
+   6.777530460862455e-12,
+   0.9997730014068709
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n32_selected_median": {
+  "value": 0.9768199062193218,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n32_ge10pct": {
+  "value": 17,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n48_median": {
+  "value": 0.8563107007493467,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n48_range": {
+  "value": [
+   3.303762429492047e-07,
+   0.9999195615817063
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n48_selected_median": {
+  "value": 0.9810642153507748,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_genetic_n48_ge10pct": {
+  "value": 17,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n2_median": {
+  "value": 0.0002498503949206818,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n2_range": {
+  "value": [
+   1.3750724282272987e-75,
+   0.001723017937826697
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n2_selected_median": {
+  "value": 0.002819378563977085,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n2_ge10pct": {
+  "value": 0,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n3_median": {
+  "value": 0.0010339513853917183,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n3_range": {
+  "value": [
+   7.65134150779284e-33,
+   0.003505493498166193
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n3_selected_median": {
+  "value": 0.008558728066231303,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n3_ge10pct": {
+  "value": 0,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n4_median": {
+  "value": 0.0010375254113986284,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n4_range": {
+  "value": [
+   7.657710790886034e-19,
+   0.04063260306216623
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n4_selected_median": {
+  "value": 0.009729835422043611,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n4_ge10pct": {
+  "value": 0,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n6_median": {
+  "value": 0.0019715908559052096,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n6_range": {
+  "value": [
+   5.7610537359935534e-08,
+   0.2795076330550988
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n6_selected_median": {
+  "value": 0.013540416659298114,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n6_ge10pct": {
+  "value": 1,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n8_median": {
+  "value": 0.010219306821863993,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n8_range": {
+  "value": [
+   4.808970746623849e-05,
+   0.47259743933162146
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n8_selected_median": {
+  "value": 0.04440759651623302,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n8_ge10pct": {
+  "value": 1,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n12_median": {
+  "value": 0.07072508717729731,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n12_range": {
+  "value": [
+   0.00957040056352248,
+   0.6946749234745583
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n12_selected_median": {
+  "value": 0.18809878582928194,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n12_ge10pct": {
+  "value": 1,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n16_median": {
+  "value": 0.10350626153712662,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n16_range": {
+  "value": [
+   0.03337313392874724,
+   0.8211284710565595
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n16_selected_median": {
+  "value": 0.28917678613176695,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n16_ge10pct": {
+  "value": 3,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n24_median": {
+  "value": 0.2183720196992036,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n24_range": {
+  "value": [
+   0.08114191421802423,
+   0.9057746168409747
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n24_selected_median": {
+  "value": 0.40439705747775895,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n24_ge10pct": {
+  "value": 4,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n32_median": {
+  "value": 0.35646044015870093,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n32_range": {
+  "value": [
+   0.10759471496921946,
+   0.9529383700377115
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n32_selected_median": {
+  "value": 0.5932285271896127,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n32_ge10pct": {
+  "value": 5,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n48_median": {
+  "value": 0.5000619196475447,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n48_range": {
+  "value": [
+   0.18062219007844377,
+   0.966870647348915
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n48_selected_median": {
+  "value": 0.7624564850354217,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_idio_n48_ge10pct": {
+  "value": 5,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_half_selected_n_genetic": {
+  "value": [
+   2.0,
+   3.0,
+   null
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_half_selected_never_genetic": {
+  "value": 4,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_half_selected_n_idio": {
+  "value": [
+   8.0,
+   32.0,
+   null
+  ],
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "resolvable_half_selected_never_idio": {
+  "value": 1,
+  "source": "ndd_corpus_deconv/*.npz (theory.resolvable_fraction)"
+ },
+ "shrink_datasets": {
+  "value": 5,
+  "source": "shrinkage_check.csv"
+ },
+ "shrink_small_datasets": {
+  "value": [
+   "GSE236761"
+  ],
+  "source": "shrinkage_check.csv"
+ },
+ "shrink_recovered_1sd_range": {
+  "value": [
+   0.40392490516587803,
+   0.4877009416356492
+  ],
+  "source": "shrinkage_check.csv"
+ },
+ "shrink_recovered_1.5sd_range": {
+  "value": [
+   0.9632825222345159,
+   0.9948107637560005
+  ],
+  "source": "shrinkage_check.csv"
+ },
+ "shrink_GSE102741_recovered_median": {
+  "value": 0.7469691222555253,
+  "source": "shrinkage_check.csv"
+ },
+ "shrink_GSE125020_recovered_median": {
+  "value": 0.6253236035141456,
+  "source": "shrinkage_check.csv"
+ },
+ "shrink_GSE142670_recovered_median": {
+  "value": 0.6932863662655089,
+  "source": "shrinkage_check.csv"
+ },
+ "shrink_GSE211154_recovered_median": {
+  "value": 0.75343014976867,
+  "source": "shrinkage_check.csv"
+ },
+ "shrink_GSE236761_recovered_median": {
+  "value": 4.771764548918982,
+  "source": "shrinkage_check.csv"
+ },
+ "shrink_r12_overestimated": {
+  "value": 3,
+  "source": "shrinkage_check.csv"
+ },
+ "shrink_r12_larger_datasets": {
+  "value": 4,
+  "source": "shrinkage_check.csv"
+ },
+ "shrink_r12_ratio_range": {
+  "value": [
+   0.7997667589900239,
+   22.810149352908685
+  ],
+  "source": "shrinkage_check.csv"
+ },
+ "shrink_nospike_est_ge1_max": {
+  "value": 0.0021642859977335665,
+  "source": "shrinkage_check.csv"
+ },
+ "shrink_small_est_over_true_ge1": {
+  "value": 4.771764548918982,
+  "source": "shrinkage_check.csv"
+ },
+ "gval_experiments": {
+  "value": 4352,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_datasets": {
+  "value": 68,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_experiments": {
+  "value": 1632,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_experiments": {
+  "value": 2720,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_t0.25_graded_median": {
+  "value": 0.27139888429473946,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_t0.25_graded_mae": {
+  "value": 0.22618187025830222,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_t0.25_twostate_median": {
+  "value": 0.03701609026370955,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_t0.25_twostate_mae": {
+  "value": 0.31408263557354615,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_t0.25_position_median": {
+  "value": 0.3007745154999164,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_t0.25_position_mae": {
+  "value": 0.3679452250681567,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_t0.5_graded_median": {
+  "value": 0.4856310421319858,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_t0.5_graded_mae": {
+  "value": 0.21418010850733418,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_t0.5_twostate_median": {
+  "value": 0.44791687336781905,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_t0.5_twostate_mae": {
+  "value": 0.3302031341526227,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_t0.5_position_median": {
+  "value": 0.5849625757978321,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_t0.5_position_mae": {
+  "value": 0.3254018261908902,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_t0.75_graded_median": {
+  "value": 0.7128430131129398,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_t0.75_graded_mae": {
+  "value": 0.2353165745162739,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_t0.75_twostate_median": {
+  "value": 0.9339398536048014,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_t0.75_twostate_mae": {
+  "value": 0.32458653470803694,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_t0.75_position_median": {
+  "value": 0.8494054420922043,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_t0.75_position_mae": {
+  "value": 0.3702853205606492,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0_graded_median": {
+  "value": 0.060132107763166104,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0_graded_mae": {
+  "value": 0.2506319418263449,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0_twostate_median": {
+  "value": 0.0,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0_twostate_mae": {
+  "value": 0.22948898172233956,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0_position_median": {
+  "value": 0.0396098291290775,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0_position_mae": {
+  "value": 0.4844734938072489,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.25_graded_median": {
+  "value": 0.2510531409584287,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.25_graded_mae": {
+  "value": 0.23628846903564704,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.25_twostate_median": {
+  "value": 0.2108045167753286,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.25_twostate_mae": {
+  "value": 0.27469094497234914,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.25_position_median": {
+  "value": 0.2554012904983229,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.25_position_mae": {
+  "value": 0.3586521588138047,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.5_graded_median": {
+  "value": 0.4969215682405398,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.5_graded_mae": {
+  "value": 0.22593079732885174,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.5_twostate_median": {
+  "value": 0.49893200675305727,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.5_twostate_mae": {
+  "value": 0.27516692966680806,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.5_position_median": {
+  "value": 0.4946143315722755,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.5_position_mae": {
+  "value": 0.28327695088784716,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.75_graded_median": {
+  "value": 0.7414881650000242,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.75_graded_mae": {
+  "value": 0.24262980598892553,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.75_twostate_median": {
+  "value": 0.7788867653053727,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.75_twostate_mae": {
+  "value": 0.27575189580929504,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.75_position_median": {
+  "value": 0.7485342061197652,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.75_position_mae": {
+  "value": 0.31637842336838945,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t1_graded_median": {
+  "value": 0.8947506400044456,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t1_graded_mae": {
+  "value": 0.25311231131989986,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t1_twostate_median": {
+  "value": 1.0,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t1_twostate_mae": {
+  "value": 0.2211058618940822,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t1_position_median": {
+  "value": 0.9856931453206444,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t1_position_mae": {
+  "value": 0.4165290787460204,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_all_graded_mae": {
+  "value": 0.2221216674535943,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_all_graded_sd": {
+  "value": 0.3194486405431281,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_all_graded_bias": {
+  "value": -0.00988055048448513,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_all_twostate_mae": {
+  "value": 0.2658327216925071,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_all_twostate_sd": {
+  "value": 0.36545748980310583,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_all_twostate_bias": {
+  "value": -0.014788797648894382,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_all_position_mae": {
+  "value": 0.3653678096803759,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_all_position_sd": {
+  "value": 0.7018765261479556,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_all_position_bias": {
+  "value": 0.019650156704482228,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_all_n_both": {
+  "value": 3992,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_graded_mae": {
+  "value": 0.22747028636736988,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_graded_sd": {
+  "value": 0.33655974211344714,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_graded_bias": {
+  "value": -0.009421379926875148,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_twostate_mae": {
+  "value": 0.238508942894366,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_twostate_sd": {
+  "value": 0.3659115944001178,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_twostate_bias": {
+  "value": -0.011661158861709386,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_position_mae": {
+  "value": 0.37186202112466216,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_position_sd": {
+  "value": 0.7242833035953469,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_position_bias": {
+  "value": -0.008900557362316656,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_n_both": {
+  "value": 2495,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_graded_mae": {
+  "value": 0.21320730259730175,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_graded_sd": {
+  "value": 0.28879288559513105,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_graded_bias": {
+  "value": -0.010645834747168436,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_twostate_mae": {
+  "value": 0.31137235302274224,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_twostate_sd": {
+  "value": 0.3647619375699246,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_twostate_bias": {
+  "value": -0.020001528960869375,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_position_mae": {
+  "value": 0.35454412393989876,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_position_sd": {
+  "value": 0.6603491693802054,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_position_bias": {
+  "value": 0.067234680149147,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_n_both": {
+  "value": 1497,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_gene_mae_post": {
+  "value": 0.18011672181690158,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_gene_mae_raw": {
+  "value": 0.25605053627562857,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_gene_cov90": {
+  "value": 0.0,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_gene_mae_post": {
+  "value": 0.28748820178349077,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_gene_mae_raw": {
+  "value": 0.3180909094865372,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_gene_cov90": {
+  "value": 0.727161389090323,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_glist_fdp_pooled": {
+  "value": 0.19944542367266627,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_glist_fdp_median": {
+  "value": 0.02560500714150965,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.25_glist_fdp_pooled": {
+  "value": 0.09673388616660379,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.25_glist_fdp_pooled_answered": {
+  "value": 0.09604966225714041,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.25_glist_fdp_median": {
+  "value": 0.02248419168308665,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.5_glist_fdp_pooled": {
+  "value": 0.20528973375364293,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.5_glist_fdp_pooled_answered": {
+  "value": 0.20333262347337855,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.5_glist_fdp_median": {
+  "value": 0.02733174527362585,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.75_glist_fdp_pooled": {
+  "value": 0.5039392802516522,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.75_glist_fdp_pooled_answered": {
+  "value": 0.4920605103935963,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.75_glist_fdp_median": {
+  "value": 0.027251376082079302,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.25_ebk_list_fdp_pooled": {
+  "value": 0.08990030200732467,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.25_naive_list_fdp_pooled": {
+  "value": 0.07382317102189026,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.5_ebk_list_fdp_pooled": {
+  "value": 0.19861700129501667,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.5_naive_list_fdp_pooled": {
+  "value": 0.1951968723820162,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.75_ebk_list_fdp_pooled": {
+  "value": 0.449620758615429,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.75_naive_list_fdp_pooled": {
+  "value": 0.41927944824374086,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0_glist_any": {
+  "value": 0.5882352941176471,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0_glist_n": {
+  "value": 44.0,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.25_glist_any": {
+  "value": 0.5698529411764706,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.25_glist_n": {
+  "value": 21.0,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.5_glist_any": {
+  "value": 0.5294117647058824,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.5_glist_n": {
+  "value": 3.0,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.75_glist_any": {
+  "value": 0.4375,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t0.75_glist_n": {
+  "value": 0.0,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t1_glist_any": {
+  "value": 0.09558823529411764,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_t1_glist_n": {
+  "value": 0.0,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_ge05_glist_any": {
+  "value": 0.20404411764705882,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_ge05_glist_n_median": {
+  "value": 0.0,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_tau_g_flag": {
+  "value": 0.0055147058823529415,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_graded_tau_ebk_ge8": {
+  "value": 0.009191176470588236,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_tau_g_flag": {
+  "value": 0.011397058823529411,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "gval_mosaic_tau_ebk_ge8": {
+  "value": 0.011764705882352941,
+  "source": "graded_validation_raw.csv; eb_validation_raw.csv"
+ },
+ "sel_tau_star": {
+  "value": 5.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_tau_q": {
+  "value": 0.99,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_n_exchangeable": {
+  "value": 3072.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_band_star": {
+  "value": 0.25,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_width_below_power_min": {
+  "value": 1.5010774746962938,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_sd_below_power_min": {
+  "value": 0.4063316552808267,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_aurc_band_power": {
+  "value": 0.1499937351474876,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_aurc_learned_selector": {
+  "value": 0.1501957952708347,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_aurc_oracle": {
+  "value": 0.0796117058518834,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_aurc_random": {
+  "value": 0.2377103795737724,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_aurc_rules": {
+  "value": 0.1485215491413098,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_ece_graded": {
+  "value": 0.1222374529123522,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_ece_two-state": {
+  "value": 0.1128778174300547,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_ece_dataset_graded": {
+  "value": 0.1520704817482193,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_ece_dataset_two-state": {
+  "value": 0.1328184649934719,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_ece_recal_graded": {
+  "value": 0.1663146766913564,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_ece_recal_two-state": {
+  "value": 0.1432256764695536,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_all_n": {
+  "value": 4352.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_all_share": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_all_coverage": {
+  "value": 0.9540441176470588,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_all_mae": {
+  "value": 0.2355339848476974,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_all_width": {
+  "value": 1.4970581777475391,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_answered_n": {
+  "value": 2964.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_answered_share": {
+  "value": 0.6810661764705882,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_answered_coverage": {
+  "value": 0.9547908232118758,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_answered_mae": {
+  "value": 0.1795340786165167,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_answered_width": {
+  "value": 1.2095525064695192,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_abstained_n": {
+  "value": 1388.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_abstained_share": {
+  "value": 0.3189338235294117,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_abstained_coverage": {
+  "value": 0.946685878962536,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_abstained_mae": {
+  "value": 0.3551187990186049,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_abstained_width": {
+  "value": 1.7575925822001657,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_abstained_power_n": {
+  "value": 1352.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_abstained_power_share": {
+  "value": 0.3106617647058823,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_abstained_power_coverage": {
+  "value": 0.9548816568047336,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_abstained_power_mae": {
+  "value": 0.3530287506211383,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_abstained_power_width": {
+  "value": 1.761682993849488,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_abstained_fit_n": {
+  "value": 36.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_abstained_fit_share": {
+  "value": 0.0082720588235294,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_abstained_fit_coverage": {
+  "value": 0.6388888888888888,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_abstained_fit_mae": {
+  "value": 0.4336117277234643,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_abstained_fit_width": {
+  "value": 1.0211772134144912,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_all_n": {
+  "value": 4352.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_all_share": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_all_coverage": {
+  "value": 0.9708180147058824,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_all_mae": {
+  "value": 0.2806346148123849,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_all_width": {
+  "value": 1.5,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_answered_n": {
+  "value": 2964.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_answered_share": {
+  "value": 0.6810661764705882,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_answered_coverage": {
+  "value": 0.9608636977058028,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_answered_mae": {
+  "value": 0.21699638427873,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_answered_width": {
+  "value": 1.414511178160858,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_abstained_n": {
+  "value": 1388.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_abstained_share": {
+  "value": 0.3189338235294117,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_abstained_coverage": {
+  "value": 0.9863112391930836,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_abstained_mae": {
+  "value": 0.4165306633006796,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_abstained_width": {
+  "value": 2.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_abstained_power_n": {
+  "value": 1352.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_abstained_power_share": {
+  "value": 0.3106617647058823,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_abstained_power_coverage": {
+  "value": 0.9940828402366864,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_abstained_power_mae": {
+  "value": 0.4157997421831648,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_abstained_power_width": {
+  "value": 2.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_abstained_fit_n": {
+  "value": 36.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_abstained_fit_share": {
+  "value": 0.0082720588235294,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_abstained_fit_coverage": {
+  "value": 0.6944444444444444,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_abstained_fit_mae": {
+  "value": 0.4439808119362315,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_twostate_abstained_fit_width": {
+  "value": 1.1404868881373376,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_all_n": {
+  "value": 3992.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_all_share": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_all_coverage": {
+  "value": 0.9498997995991983,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_all_mae": {
+  "value": 0.3653678096803759,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_all_width": {
+  "value": 1.4005274060032105,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_answered_n": {
+  "value": 2964.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_answered_share": {
+  "value": 0.7424849699398798,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_answered_coverage": {
+  "value": 0.9500674763832658,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_answered_mae": {
+  "value": 0.2025592871381556,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_answered_width": {
+  "value": 1.1772959357282795,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_abstained_n": {
+  "value": 1028.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_abstained_share": {
+  "value": 0.2575150300601202,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_abstained_coverage": {
+  "value": 0.9406614785992218,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_abstained_mae": {
+  "value": 0.8347884914071664,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_abstained_width": {
+  "value": 4.1742682341992285,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_abstained_power_n": {
+  "value": 992.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_abstained_power_share": {
+  "value": 0.2484969939879759,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_abstained_power_coverage": {
+  "value": 0.9485887096774194,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_abstained_power_mae": {
+  "value": 0.8524400518597449,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_abstained_power_width": {
+  "value": 4.791561606795121,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_abstained_fit_n": {
+  "value": 36.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_abstained_fit_share": {
+  "value": 0.0090180360721442,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_abstained_fit_coverage": {
+  "value": 0.7222222222222222,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_abstained_fit_mae": {
+  "value": 0.3483899367138874,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_position_abstained_fit_width": {
+  "value": 1.0618680976706756,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_all_n": {
+  "value": 1632.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_all_share": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_all_coverage": {
+  "value": 0.9791666666666666,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_all_mae": {
+  "value": 0.2252261844273034,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_all_width": {
+  "value": 1.4970581777475394,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_answered_n": {
+  "value": 1117.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_answered_share": {
+  "value": 0.6844362745098039,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_answered_coverage": {
+  "value": 0.9704565801253358,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_answered_mae": {
+  "value": 0.1734528928235297,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_answered_width": {
+  "value": 1.1932283748781511,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_abstained_n": {
+  "value": 515.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_abstained_share": {
+  "value": 0.315563725490196,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_abstained_coverage": {
+  "value": 0.9941747572815534,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_abstained_mae": {
+  "value": 0.3375189353426729,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_abstained_width": {
+  "value": 1.7606693862886842,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_abstained_power_n": {
+  "value": 507.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_abstained_power_share": {
+  "value": 0.3106617647058823,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_abstained_power_coverage": {
+  "value": 0.9980276134122288,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_abstained_power_mae": {
+  "value": 0.33536123030621,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_abstained_power_width": {
+  "value": 1.761682993849488,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_abstained_fit_n": {
+  "value": 8.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_abstained_fit_share": {
+  "value": 0.0049019607843137,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_abstained_fit_coverage": {
+  "value": 0.75,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_abstained_fit_mae": {
+  "value": 0.4742634920285045,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_graded_abstained_fit_width": {
+  "value": 1.2615361347979126,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_all_n": {
+  "value": 1632.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_all_share": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_all_coverage": {
+  "value": 0.9852941176470588,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_all_mae": {
+  "value": 0.3229574348114019,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_all_width": {
+  "value": 1.5,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_answered_n": {
+  "value": 1117.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_answered_share": {
+  "value": 0.6844362745098039,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_answered_coverage": {
+  "value": 0.9767233661593554,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_answered_mae": {
+  "value": 0.2727560837216226,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_answered_width": {
+  "value": 1.4125615500940676,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_abstained_n": {
+  "value": 515.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_abstained_share": {
+  "value": 0.315563725490196,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_abstained_coverage": {
+  "value": 0.996116504854369,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_abstained_mae": {
+  "value": 0.431840753582826,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_abstained_width": {
+  "value": 2.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_abstained_power_n": {
+  "value": 507.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_abstained_power_share": {
+  "value": 0.3106617647058823,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_abstained_power_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_abstained_power_mae": {
+  "value": 0.4308729944658484,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_abstained_power_width": {
+  "value": 2.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_abstained_fit_n": {
+  "value": 8.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_abstained_fit_share": {
+  "value": 0.0049019607843137,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_abstained_fit_coverage": {
+  "value": 0.75,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_abstained_fit_mae": {
+  "value": 0.4931724876212745,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_twostate_abstained_fit_width": {
+  "value": 1.3213498570884663,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_all_n": {
+  "value": 1497.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_all_share": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_all_coverage": {
+  "value": 0.96125584502338,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_all_mae": {
+  "value": 0.3545441239398987,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_all_width": {
+  "value": 1.4005274060032105,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_answered_n": {
+  "value": 1117.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_answered_share": {
+  "value": 0.7461589846359385,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_answered_coverage": {
+  "value": 0.9588182632050134,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_answered_mae": {
+  "value": 0.2042379725702622,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_answered_width": {
+  "value": 1.1769008825976457,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_abstained_n": {
+  "value": 380.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_abstained_share": {
+  "value": 0.2538410153640614,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_abstained_coverage": {
+  "value": 0.9605263157894736,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_abstained_mae": {
+  "value": 0.796365100465909,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_abstained_width": {
+  "value": 4.236091614691448,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_abstained_power_n": {
+  "value": 372.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_abstained_power_share": {
+  "value": 0.2484969939879759,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_abstained_power_coverage": {
+  "value": 0.9650537634408602,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_abstained_power_mae": {
+  "value": 0.8070766334662176,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_abstained_power_width": {
+  "value": 4.791561606795121,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_abstained_fit_n": {
+  "value": 8.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_abstained_fit_share": {
+  "value": 0.0053440213760855,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_abstained_fit_coverage": {
+  "value": 0.75,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_abstained_fit_mae": {
+  "value": 0.2982788159515554,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_graded_position_abstained_fit_width": {
+  "value": 1.3465665173946224,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_all_n": {
+  "value": 2720.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_all_share": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_all_coverage": {
+  "value": 0.938970588235294,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_all_mae": {
+  "value": 0.2417186650999338,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_all_width": {
+  "value": 1.4970581777475391,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_answered_n": {
+  "value": 1847.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_answered_share": {
+  "value": 0.6790441176470589,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_answered_coverage": {
+  "value": 0.9453167298321604,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_answered_mae": {
+  "value": 0.1832117637983068,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_answered_width": {
+  "value": 1.2095525064695192,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_abstained_n": {
+  "value": 873.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_abstained_share": {
+  "value": 0.3209558823529412,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_abstained_coverage": {
+  "value": 0.9186712485681556,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_abstained_mae": {
+  "value": 0.3655013073726771,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_abstained_width": {
+  "value": 1.7487946325872832,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_abstained_power_n": {
+  "value": 845.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_abstained_power_share": {
+  "value": 0.3106617647058823,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_abstained_power_coverage": {
+  "value": 0.9289940828402368,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_abstained_power_mae": {
+  "value": 0.3636292628100952,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_abstained_power_width": {
+  "value": 1.761682993849488,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_abstained_fit_n": {
+  "value": 28.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_abstained_fit_share": {
+  "value": 0.0102941176470588,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_abstained_fit_coverage": {
+  "value": 0.6071428571428571,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_abstained_fit_mae": {
+  "value": 0.4219969379220243,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_graded_abstained_fit_width": {
+  "value": 1.01928212610849,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_all_n": {
+  "value": 2720.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_all_share": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_all_coverage": {
+  "value": 0.9621323529411764,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_all_mae": {
+  "value": 0.2552409228129748,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_all_width": {
+  "value": 1.5,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_answered_n": {
+  "value": 1847.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_answered_share": {
+  "value": 0.6790441176470589,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_answered_coverage": {
+  "value": 0.951272333513806,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_answered_mae": {
+  "value": 0.1832748984759628,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_answered_width": {
+  "value": 1.414511178160858,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_abstained_n": {
+  "value": 873.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_abstained_share": {
+  "value": 0.3209558823529412,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_abstained_coverage": {
+  "value": 0.9805269186712484,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_abstained_mae": {
+  "value": 0.4074989376474088,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_abstained_width": {
+  "value": 2.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_abstained_power_n": {
+  "value": 845.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_abstained_power_share": {
+  "value": 0.3106617647058823,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_abstained_power_coverage": {
+  "value": 0.9905325443786982,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_abstained_power_mae": {
+  "value": 0.4067557908135548,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_abstained_power_width": {
+  "value": 2.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_abstained_fit_n": {
+  "value": 28.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_abstained_fit_share": {
+  "value": 0.0102941176470588,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_abstained_fit_coverage": {
+  "value": 0.6785714285714286,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_abstained_fit_mae": {
+  "value": 0.4299260474547907,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_twostate_abstained_fit_width": {
+  "value": 1.1382740620977423,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_all_n": {
+  "value": 2495.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_all_share": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_all_coverage": {
+  "value": 0.9430861723446894,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_all_mae": {
+  "value": 0.3718620211246621,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_all_width": {
+  "value": 1.4005274060032105,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_answered_n": {
+  "value": 1847.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_answered_share": {
+  "value": 0.7402805611222445,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_answered_coverage": {
+  "value": 0.944775311315647,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_answered_mae": {
+  "value": 0.2015440778107799,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_answered_width": {
+  "value": 1.1772959357282795,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_abstained_n": {
+  "value": 648.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_abstained_share": {
+  "value": 0.2597194388777555,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_abstained_coverage": {
+  "value": 0.9290123456790124,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_abstained_mae": {
+  "value": 0.8573207268356814,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_abstained_width": {
+  "value": 4.1742682341992285,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_abstained_power_n": {
+  "value": 620.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_abstained_power_share": {
+  "value": 0.2484969939879759,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_abstained_power_coverage": {
+  "value": 0.9387096774193548,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_abstained_power_mae": {
+  "value": 0.8796581028958613,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_abstained_power_width": {
+  "value": 4.791561606795121,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_abstained_fit_n": {
+  "value": 28.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_abstained_fit_share": {
+  "value": 0.0112224448897795,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_abstained_fit_coverage": {
+  "value": 0.7142857142857143,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_abstained_fit_mae": {
+  "value": 0.3627073997888393,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_validation_mosaic_position_abstained_fit_width": {
+  "value": 1.0405075904717438,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_all_n": {
+  "value": 36.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_all_share": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_all_coverage": {
+  "value": 0.8888888888888888,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_all_mae": {
+  "value": 0.2088502970325542,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_all_width": {
+  "value": 1.499999923847235,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_answered_n": {
+  "value": 16.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_answered_share": {
+  "value": 0.4444444444444444,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_answered_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_answered_mae": {
+  "value": 0.1087484329222957,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_answered_width": {
+  "value": 1.499999855291009,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_abstained_n": {
+  "value": 20.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_abstained_share": {
+  "value": 0.5555555555555556,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_abstained_coverage": {
+  "value": 0.8,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_abstained_mae": {
+  "value": 0.2889317883207609,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_abstained_width": {
+  "value": 1.209703377097701,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_abstained_power_n": {
+  "value": 10.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_abstained_power_share": {
+  "value": 0.2777777777777778,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_abstained_power_coverage": {
+  "value": 0.9,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_abstained_power_mae": {
+  "value": 0.1956423930278005,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_abstained_power_width": {
+  "value": 1.571864428510862,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_abstained_fit_n": {
+  "value": 10.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_abstained_fit_share": {
+  "value": 0.2777777777777778,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_abstained_fit_coverage": {
+  "value": 0.7,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_abstained_fit_mae": {
+  "value": 0.3822211836137213,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_graded_abstained_fit_width": {
+  "value": 0.8382792620688885,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_all_n": {
+  "value": 36.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_all_share": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_all_coverage": {
+  "value": 0.9444444444444444,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_all_mae": {
+  "value": 0.1649114376271795,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_all_width": {
+  "value": 1.5,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_answered_n": {
+  "value": 16.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_answered_share": {
+  "value": 0.4444444444444444,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_answered_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_answered_mae": {
+  "value": 0.0555699321937152,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_answered_width": {
+  "value": 1.5,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_abstained_n": {
+  "value": 20.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_abstained_share": {
+  "value": 0.5555555555555556,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_abstained_coverage": {
+  "value": 0.9,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_abstained_mae": {
+  "value": 0.2523846419739511,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_abstained_width": {
+  "value": 1.428195688740182,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_abstained_power_n": {
+  "value": 10.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_abstained_power_share": {
+  "value": 0.2777777777777778,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_abstained_power_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_abstained_power_mae": {
+  "value": 0.1491275359307123,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_abstained_power_width": {
+  "value": 1.83802075492118,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_abstained_fit_n": {
+  "value": 10.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_abstained_fit_share": {
+  "value": 0.2777777777777778,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_abstained_fit_coverage": {
+  "value": 0.8,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_abstained_fit_mae": {
+  "value": 0.3556417480171898,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_twostate_abstained_fit_width": {
+  "value": 0.9688830328752828,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_all_n": {
+  "value": 36.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_all_share": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_all_coverage": {
+  "value": 0.9166666666666666,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_all_mae": {
+  "value": 0.3030018390460164,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_all_width": {
+  "value": 1.5154977749476009,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_answered_n": {
+  "value": 16.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_answered_share": {
+  "value": 0.4444444444444444,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_answered_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_answered_mae": {
+  "value": 0.1872905651064156,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_answered_width": {
+  "value": 1.5193821835147012,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_abstained_n": {
+  "value": 20.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_abstained_share": {
+  "value": 0.5555555555555556,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_abstained_coverage": {
+  "value": 0.85,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_abstained_mae": {
+  "value": 0.3955708581976971,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_abstained_width": {
+  "value": 1.5329567151504069,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_abstained_power_n": {
+  "value": 10.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_abstained_power_share": {
+  "value": 0.2777777777777778,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_abstained_power_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_abstained_power_mae": {
+  "value": 0.3900140808571096,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_abstained_power_width": {
+  "value": 2.5614883300072044,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_abstained_fit_n": {
+  "value": 10.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_abstained_fit_share": {
+  "value": 0.2777777777777778,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_abstained_fit_coverage": {
+  "value": 0.7,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_abstained_fit_mae": {
+  "value": 0.4011276355382845,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_real_controls_position_abstained_fit_width": {
+  "value": 0.8987825495135217,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_graded_all_n": {
+  "value": 54.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_graded_all_share": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_graded_all_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_graded_all_mae": {
+  "value": 0.0004369052869712,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_graded_all_width": {
+  "value": 0.8279525917903492,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_graded_answered_n": {
+  "value": 54.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_graded_answered_share": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_graded_answered_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_graded_answered_mae": {
+  "value": 0.0004369052869712,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_graded_answered_width": {
+  "value": 0.6389602268999822,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_twostate_all_n": {
+  "value": 54.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_twostate_all_share": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_twostate_all_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_twostate_all_mae": {
+  "value": 2.1189310127040886e-07,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_twostate_all_width": {
+  "value": 0.9432091731780948,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_twostate_answered_n": {
+  "value": 54.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_twostate_answered_share": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_twostate_answered_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_twostate_answered_mae": {
+  "value": 2.1189310127040886e-07,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_twostate_answered_width": {
+  "value": 0.7451216738948745,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_position_all_n": {
+  "value": 54.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_position_all_share": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_position_all_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_position_all_mae": {
+  "value": 0.0112642629734938,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_position_all_width": {
+  "value": 0.9087398431673704,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_position_answered_n": {
+  "value": 54.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_position_answered_share": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_position_answered_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_position_answered_mae": {
+  "value": 0.0112642629734938,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_controls_position_answered_width": {
+  "value": 0.7521906350204255,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_graded_all_n": {
+  "value": 426.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_graded_all_share": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_graded_all_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_graded_all_mae": {
+  "value": 0.0125041211794555,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_graded_all_width": {
+  "value": 0.8279525917903492,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_graded_answered_n": {
+  "value": 425.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_graded_answered_share": {
+  "value": 0.9976525821596244,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_graded_answered_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_graded_answered_mae": {
+  "value": 0.0124629008063097,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_graded_answered_width": {
+  "value": 0.6372439308892033,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_graded_abstained_n": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_graded_abstained_share": {
+  "value": 0.0023474178403755,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_graded_abstained_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_graded_abstained_mae": {
+  "value": 0.0300227797664415,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_graded_abstained_width": {
+  "value": 0.6201311466276669,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_graded_abstained_fit_n": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_graded_abstained_fit_share": {
+  "value": 0.0023474178403755,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_graded_abstained_fit_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_graded_abstained_fit_mae": {
+  "value": 0.0300227797664415,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_graded_abstained_fit_width": {
+  "value": 0.6201311466276669,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_twostate_all_n": {
+  "value": 426.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_twostate_all_share": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_twostate_all_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_twostate_all_mae": {
+  "value": 0.2437821802125046,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_twostate_all_width": {
+  "value": 0.9432091731780948,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_twostate_answered_n": {
+  "value": 425.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_twostate_answered_share": {
+  "value": 0.9976525821596244,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_twostate_answered_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_twostate_answered_mae": {
+  "value": 0.2441918059128428,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_twostate_answered_width": {
+  "value": 0.7451216738948745,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_twostate_abstained_n": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_twostate_abstained_share": {
+  "value": 0.0023474178403755,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_twostate_abstained_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_twostate_abstained_mae": {
+  "value": 0.0696912575687661,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_twostate_abstained_width": {
+  "value": 0.7467306845101316,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_twostate_abstained_fit_n": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_twostate_abstained_fit_share": {
+  "value": 0.0023474178403755,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_twostate_abstained_fit_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_twostate_abstained_fit_mae": {
+  "value": 0.0696912575687661,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_twostate_abstained_fit_width": {
+  "value": 0.7467306845101316,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_position_all_n": {
+  "value": 426.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_position_all_share": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_position_all_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_position_all_mae": {
+  "value": 0.0950880093135048,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_position_all_width": {
+  "value": 0.9087398431673704,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_position_answered_n": {
+  "value": 425.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_position_answered_share": {
+  "value": 0.9976525821596244,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_position_answered_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_position_answered_mae": {
+  "value": 0.0949955807428044,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_position_answered_width": {
+  "value": 0.7521906350204255,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_position_abstained_n": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_position_abstained_share": {
+  "value": 0.0023474178403755,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_position_abstained_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_position_abstained_mae": {
+  "value": 0.1343701518611632,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_position_abstained_width": {
+  "value": 0.7342517542647133,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_position_abstained_fit_n": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_position_abstained_fit_share": {
+  "value": 0.0023474178403755,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_position_abstained_fit_coverage": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_position_abstained_fit_mae": {
+  "value": 0.1343701518611632,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_SEQC_mixtures_position_abstained_fit_width": {
+  "value": 0.7342517542647133,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_controls_n": {
+  "value": 39,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_controls_answered": {
+  "value": 16,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_controls_power_fail": {
+  "value": 13,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_controls_fit_fail": {
+  "value": 10,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_controls_clone_n": {
+  "value": 10,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_controls_clone_fit_fail": {
+  "value": 10,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_controls_clone_answered": {
+  "value": 0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_controls_noclone_n": {
+  "value": 29,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_controls_noclone_fit_fail": {
+  "value": 0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_controls_tau_clone_range": {
+  "value": [
+   8.0,
+   20.0
+  ],
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_controls_tau_noclone_max": {
+  "value": 5.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_controls_with_interval": {
+  "value": 36,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_controls_covered_all": {
+  "value": 32,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_controls_missed_keys": {
+  "value": [
+   "nc_g118e_1m",
+   "nc_g118e_2m",
+   "nc_g118e_npc",
+   "pc_mia_hpc_f"
+  ],
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_controls_missed_abstained": {
+  "value": 4,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_controls_answered_covered": {
+  "value": 16,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_controls_answered_negative_n": {
+  "value": 4,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_controls_answered_negative_rho_bar_median": {
+  "value": 0.02056552990463604,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_controls_answered_positive_n": {
+  "value": 12,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_controls_answered_positive_rho_bar_median": {
+  "value": 0.9094027092085523,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_n": {
+  "value": 33,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_answered": {
+  "value": 20,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_power_fail": {
+  "value": 10,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_fit_fail": {
+  "value": 3,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_fit_fail_keys": {
+  "value": [
+   "cdkl5_abe2",
+   "kdm5c_wnt16",
+   "kdm5c_wnt32"
+  ],
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_excl_none95": {
+  "value": 8,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_excl_complete95": {
+  "value": 9,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_excl_none95_keys": {
+  "value": [
+   "btbr_asiv",
+   "cdkl5_abe1",
+   "dravet_cx",
+   "dravet_hip",
+   "dup_rescue",
+   "rtt_aav_cx",
+   "rtt_aav_hip",
+   "rtt_ngf"
+  ],
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_excl_complete95_keys": {
+  "value": [
+   "ds_lam_hip",
+   "dup_aso",
+   "fxs_il17",
+   "fxs_nutlin",
+   "fxs_ra",
+   "rtt_t158m_e2ko",
+   "tsc1_rapa",
+   "tsc2_eft508",
+   "vpa_notch"
+  ],
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_excl_none95_unconfounded": {
+  "value": [
+   "dravet_cx",
+   "dravet_hip",
+   "dup_rescue",
+   "rtt_aav_cx",
+   "rtt_aav_hip",
+   "rtt_ngf"
+  ],
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_excl_complete95_unconfounded": {
+  "value": [
+   "ds_lam_hip",
+   "dup_aso",
+   "fxs_il17",
+   "fxs_nutlin",
+   "fxs_ra",
+   "vpa_notch"
+  ],
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_neither95": {
+  "value": 3,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_excl_none99": {
+  "value": 2,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_excl_complete99": {
+  "value": 6,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_excl_none99_keys": {
+  "value": [
+   "btbr_asiv",
+   "rtt_aav_cx"
+  ],
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_excl_complete99_keys": {
+  "value": [
+   "dup_aso",
+   "fxs_il17",
+   "rtt_t158m_e2ko",
+   "tsc1_rapa",
+   "tsc2_eft508",
+   "vpa_notch"
+  ],
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_excl_none99_unconfounded": {
+  "value": [
+   "rtt_aav_cx"
+  ],
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_excl_complete99_unconfounded": {
+  "value": [
+   "dup_aso",
+   "fxs_il17",
+   "vpa_notch"
+  ],
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_neither99": {
+  "value": 12,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_answered_keys": {
+  "value": [
+   "btbr_asiv",
+   "cdkl5_abe1",
+   "dravet_cx",
+   "dravet_hip",
+   "ds_lam_hip",
+   "dup_aso",
+   "dup_aso4",
+   "dup_aso8",
+   "dup_rescue",
+   "fxs_il17",
+   "fxs_nutlin",
+   "fxs_ra",
+   "fxs_rimonabant",
+   "rtt_aav_cx",
+   "rtt_aav_hip",
+   "rtt_ngf",
+   "rtt_t158m_e2ko",
+   "tsc1_rapa",
+   "tsc2_eft508",
+   "vpa_notch"
+  ],
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_answered_series": {
+  "value": 18,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_excl_none95_series": {
+  "value": 6,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_excl_none95_unconf_series": {
+  "value": 4,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_treat_excl_complete95_series": {
+  "value": 9,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_risk_band_at50": {
+  "value": 0.1435920529916578,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_risk_band_at100": {
+  "value": 0.2355339848476974,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_risk_learned_at50": {
+  "value": 0.139019813311307,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_risk_learned_at100": {
+  "value": 0.2355339848476974,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_risk_oracle_at50": {
+  "value": 0.0578196088644858,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_risk_oracle_at100": {
+  "value": 0.2355339848476974,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_risk_random_at50": {
+  "value": 0.235759199863653,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_risk_random_at100": {
+  "value": 0.2355339848476974,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_risk_rules_at50": {
+  "value": 0.1433292195139303,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_risk_rules_at100": {
+  "value": 0.2355339848476974,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_seqc_answered": {
+  "value": 0.9976525821596244,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_seqc_fit_fail": {
+  "value": 0.002347417840375587,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_seqc_tau_g_median": {
+  "value": 0.75,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_seqc_C_rho_bar_median": {
+  "value": 0.7963768885447977,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_seqc_C_truth_median": {
+  "value": 0.781570546550847,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_seqc_C_cover": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_seqc_C_tau_g_flag": {
+  "value": 0.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_seqc_D_rho_bar_median": {
+  "value": 0.3475416133132023,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_seqc_D_truth_median": {
+  "value": 0.3504050827461548,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_seqc_D_cover": {
+  "value": 1.0,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "sel_seqc_D_tau_g_flag": {
+  "value": 0.004694835680751174,
+  "source": "selective_summary.csv; selective_meta.csv; selective_real.csv; selective_riskcov.csv"
+ },
+ "mltransfer_datasets": {
+  "value": 26,
+  "source": "ml_transfer.csv; ml_learning_curve.csv"
+ },
+ "mltransfer_other_median": {
+  "value": 0.7045192165390683,
+  "source": "ml_transfer.csv; ml_learning_curve.csv"
+ },
+ "mltransfer_ndd_median": {
+  "value": 0.6892575390676802,
+  "source": "ml_transfer.csv; ml_learning_curve.csv"
+ },
+ "mltransfer_rho_median": {
+  "value": 0.7065551789337388,
+  "source": "ml_transfer.csv; ml_learning_curve.csv"
+ },
+ "mltransfer_diff_median": {
+  "value": 0.004361820000000072,
+  "source": "ml_transfer.csv; ml_learning_curve.csv"
+ },
+ "mllc_n5_auc": {
+  "value": 0.7186468353543654,
+  "source": "ml_transfer.csv; ml_learning_curve.csv"
+ },
+ "mllc_n5_gain": {
+  "value": 0.0007956678011449,
+  "source": "ml_transfer.csv; ml_learning_curve.csv"
+ },
+ "mllc_n10_auc": {
+  "value": 0.7299860209838719,
+  "source": "ml_transfer.csv; ml_learning_curve.csv"
+ },
+ "mllc_n10_gain": {
+  "value": 0.0029537199999999,
+  "source": "ml_transfer.csv; ml_learning_curve.csv"
+ },
+ "mllc_n20_auc": {
+  "value": 0.7516854224249269,
+  "source": "ml_transfer.csv; ml_learning_curve.csv"
+ },
+ "mllc_n20_gain": {
+  "value": 0.0015908199999999,
+  "source": "ml_transfer.csv; ml_learning_curve.csv"
+ },
+ "mllc_n40_auc": {
+  "value": 0.7262470587211141,
+  "source": "ml_transfer.csv; ml_learning_curve.csv"
+ },
+ "mllc_n40_gain": {
+  "value": 0.0037654399999999,
+  "source": "ml_transfer.csv; ml_learning_curve.csv"
+ },
+ "mllc_n80_auc": {
+  "value": 0.7548599914898468,
+  "source": "ml_transfer.csv; ml_learning_curve.csv"
+ },
+ "mllc_n80_gain": {
+  "value": 0.0053677992365614,
+  "source": "ml_transfer.csv; ml_learning_curve.csv"
+ },
+ "mllc_n120_auc": {
+  "value": 0.7624457090176071,
+  "source": "ml_transfer.csv; ml_learning_curve.csv"
+ },
+ "mllc_n120_gain": {
+  "value": 0.0064811753014576,
+  "source": "ml_transfer.csv; ml_learning_curve.csv"
+ },
+ "mllc_rho": {
+  "value": 0.7548653749060619,
+  "source": "ml_transfer.csv; ml_learning_curve.csv"
+ },
+ "mllc_range": {
+  "value": [
+   0.7186468353543654,
+   0.7624457090176071
+  ],
+  "source": "ml_transfer.csv; ml_learning_curve.csv"
  }
 }

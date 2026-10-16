@@ -8,13 +8,18 @@ computes the floor, the ceiling, the separation attainable between completely
 rescued and unrescued genes, and the group size a target separation needs,
 from the healthy and disease groups alone --- before any treated group exists.
 
-    >>> from rescuefloor import plan
+    >>> from rescuefloor import plan, read_graded, resolvable
     >>> r = plan(healthy, disease, n_treated=4)      # genes x samples
     >>> r.floor["venn"], r.ceiling["venn"], r.auc_p05
+    >>> resolvable(healthy, disease, n=4)            # share of genes
+    >>> g = read_graded(healthy, disease, treated)
+    >>> g.answered, g.mean_rescue, g.interval
 
 See `rescuefloor --help` for the command line.
 """
-from .api import Design, Reading, plan, read_experiment, required_n
+from .api import (Design, GradedReading, Reading, bayes_limit, plan,
+                  read_experiment, read_graded, required_n, resolvable)
 
-__all__ = ["Design", "Reading", "plan", "read_experiment", "required_n"]
-__version__ = "1.0.0"
+__all__ = ["Design", "GradedReading", "Reading", "bayes_limit", "plan",
+           "read_experiment", "read_graded", "required_n", "resolvable"]
+__version__ = "2.0.0"

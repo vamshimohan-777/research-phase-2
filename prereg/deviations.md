@@ -192,3 +192,14 @@ changed and why. Entries are added before the affected analysis is reported.
     That is about 1,750 experiments. Halves have m = ⌊min(n_H, n_D)/2⌋ ≥ 2
     animals, matching the mouse treatment experiments (2–6 per arm).
     Exchangeability uses the version-9 rule with 20 splits of each group.
+
+16. **§3.5, two settings the plan leaves open.** Both are fixed for every fit:
+    the real models, every permutation and bootstrap refit, the sensitivity
+    analyses and the planted validation.
+    - Early-stopping patience: 50 rounds.
+    - Histogram bins per feature: 63 (LightGBM's default is 255).
+
+    With learning rate 0.02 and at most 2,000 trees, both settings roughly
+    halve the cost of a refit. Real and null fits use the same settings, so
+    the permutation tests stay exact. Decided before any real-data or
+    planted model was fitted.

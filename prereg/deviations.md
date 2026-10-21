@@ -96,3 +96,67 @@ changed and why. Entries are added before the affected analysis is reported.
 
     The remaining missing values are left to LightGBM's missing-value
     handling. Decided before any real-data model was fitted.
+
+12. **§3.5, training and evaluation rows (supersedes the threshold of entry
+    7).** Rows are genes whose tabulated log-likelihood varies by at least 0.5
+    across the rescue-fraction grid (likelihood ratio ≥ 1.65 between the best
+    and worst ρ in [−1, 2]), not 0.1. This applies to the real experiments,
+    every permutation refit and the planted validation alike.
+
+    Timing on a 136-experiment planted corpus made this necessary:
+    - one round costs about 1.2 s at 0.8 million rows;
+    - the pre-registered refits (H1 B = 200; H2 200 per group, entry 10;
+      validation B = 50) would take several days of compute at the 0.1
+      threshold.
+
+    The excluded rows are nearly uninformative. Each could add at most 0.5 to
+    the held-out gain, and real fit and null use the same rows. Decided
+    before any real-data model was fitted.
+
+13. **§5.1, the planted validation design.** Changed for compute; every change
+    was decided before any planted model was fitted.
+
+    **Settings.** Graded unless noted; m = 3 units per arm; 8 splits of the 17
+    human datasets with at least 6 samples per group.
+    - Null (β = 0), ρ₀ = 0.6.
+    - Genomic span, β ∈ {0.1, 0.2, 0.3}, ρ₀ = 0.6.
+    - Astrocyte specificity and SFARI score, β = 0.2, ρ₀ = 0.6.
+    - Genomic span, β = 0.2, ρ₀ = 0.3.
+    - Mosaic: null, and genomic span with β = 0.2 (β′ = 4β).
+    - m = 4 (10 datasets): genomic span, β = 0.2.
+
+    **Dropped.** m = 6: only 3 datasets, 2 of them post-mortem, are too few
+    series for grouped cross-validation. Also dropped: the other ρ₀ = 0.3
+    combinations.
+
+    **Fitting and testing.**
+    - Hyperparameters fixed (num_leaves 15, min_data_in_leaf 200) instead of
+      nested cross-validation.
+    - K = 5 folds over datasets.
+    - H1 test with B = 50 on the full corpus of each setting.
+    - Per-group nulls as in the real H2 test, B = 20 per group, for the null
+      and genomic span β = 0.2. The smallest P, 1/21, is below 0.05, so the
+      false-detection rate of each group is estimated at α = 0.05 without
+      multiplicity correction. For the other settings, group importances are
+      compared with the joint-permutation refits.
+
+    **Matched size.** "Detection rate" is estimated from four replicates of
+    the real study's size, made from disjoint pairs of splits (17 × 2
+    experiments), with B = 20. This applies to the null and to genomic span
+    with β = 0.1 and 0.2. Replicates share samples, so these rates are
+    approximate.
+
+    **Fit rule.** Planted experiments that the frozen fit rule abstains on are
+    left out, as real ones are.
+
+14. **§2.2, one more treatment experiment.** GSE271893 has primary cortical
+    neurons from Mecp2-knockout and wild-type mice, untreated or treated with
+    trehalose.
+    - It was found by the screen for the mouse labelled corpus (amendment 1,
+      N8). The §2.2 queries had not retrieved it.
+    - It meets the §2.2 criteria: healthy, untreated-disease and
+      treated-disease groups of at least three units each; bulk RNA-seq;
+      gene-level counts.
+    - It is added to the treatment experiments as pharmacological and
+      in vitro. This was decided before any of its data were read.
+    - The treated wild-type arm is not used.

@@ -160,3 +160,35 @@ changed and why. Entries are added before the affected analysis is reported.
     - It is added to the treatment experiments as pharmacological and
       in vitro. This was decided before any of its data were read.
     - The treated wild-type arm is not used.
+
+15. **Amendment 1, N8: the mouse labelled corpus as built.** Decided before
+    any mouse labelled experiment was read.
+
+    **Screen.** 540 series identified. Removed: 109 with fewer than 8
+    samples, and 20 used as treatment experiments. That leaves 411 screened,
+    of which 109 have two groups of at least 4 animals and count files.
+
+    **Kept: 35 series, 73 contrasts.** The other 74 are excluded with reasons
+    in `results/tables/v10_mouse_curation.csv`, mostly:
+    - single-cell, sorted, TRAP or pulldown samples;
+    - non-brain tissue or non-NDD models;
+    - only RPKM, FPKM, fold changes or variance-stabilised values;
+    - sample columns that cannot be matched to genotypes.
+
+    **Contrasts.**
+    - One per series, tissue, age and sex.
+    - Sexes are pooled where a sex has fewer than 4 animals per group.
+    - At most 4 per series, the largest first.
+    - Heterozygous mutants where the condition is haploinsufficiency;
+      homozygous arms are not used.
+    - Libraries of one animal are summed.
+    - DESeq-normalised counts are rounded to integers.
+
+    **Labelled experiments.** For compute, 4 splits per contrast (not 8) and
+    six treated arms:
+    - mosaic with π ∈ {0, 0.5, 1};
+    - graded with ρ ∈ {0.25, 0.5, 0.75}, built as in version 9.
+
+    That is about 1,750 experiments. Halves have m = ⌊min(n_H, n_D)/2⌋ ≥ 2
+    animals, matching the mouse treatment experiments (2–6 per arm).
+    Exchangeability uses the version-9 rule with 20 splits of each group.

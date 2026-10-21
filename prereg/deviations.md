@@ -216,3 +216,12 @@ changed and why. Entries are added before the affected analysis is reported.
     - The primary analysis keeps the nested search.
 
     Decided before any real-data model was fitted.
+
+18. **§3.5, one experiment without gene identities.** The count table of
+    syngap1_ttk21 (GSE252400) labels genes with RefSeq accessions whose
+    leading zeros were stripped (NM_10008 for NM_010008). No approved
+    download maps RefSeq accessions, and no gene maps to the feature tables.
+    - It is read at experiment level (H4) as planned.
+    - It contributes no rows to the gene-level analyses (H1, H2, N1–N4).
+    - Its band is 0.05, so its gene likelihoods would be nearly flat in any
+      case.

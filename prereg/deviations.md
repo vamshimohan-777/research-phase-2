@@ -203,3 +203,16 @@ changed and why. Entries are added before the affected analysis is reported.
     halve the cost of a refit. Real and null fits use the same settings, so
     the permutation tests stay exact. Decided before any real-data or
     planted model was fitted.
+
+17. **§3.5, sensitivity analyses, and the planted and stratum refits.** These
+    fits use fixed hyperparameters: the setting the primary model's nested
+    cross-validation chose most often across its folds (num_leaves,
+    min_data_in_leaf). No nested search is run per variant.
+    - This applies to the six sensitivity analyses, the composition
+      sensitivity analysis and the autism / other-NDD stratum refits.
+    - The planted validation uses fixed values, as entry 13 states.
+    - Each variant's permutation null uses the same fixed values, so its
+      test is unchanged.
+    - The primary analysis keeps the nested search.
+
+    Decided before any real-data model was fitted.

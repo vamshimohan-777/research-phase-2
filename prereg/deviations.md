@@ -3,4 +3,96 @@
 Each entry gives the date, the section of `analysis_plan_v10.md` concerned, what
 changed and why. Entries are added before the affected analysis is reported.
 
-_No deviations recorded yet._
+## 21 October 2026, before any affected analysis was run
+
+1. **§2.3 G4, FMRP targets.** The plan named the Darnell et al. 2011 FMRP CLIP
+   targets. The original supplementary table is a legacy Excel (.xls) file,
+   which the approved software cannot read. We use the same Darnell 2011 list
+   as mapped to mouse genes in Gabel et al. 2015, Supplementary Table 3
+   (column `FMRP_targets_Darnell_et_al`). Gabel's table also supplies the
+   pre-registered MeCP2-repressed genes. Human genes take the flag through
+   one-to-one orthologs.
+
+2. **§2.3 G6, cell types.** The adult mouse atlas used (Allen Institute, cortex
+   and hippocampus, SMART-seq; Yao et al. 2021) has no separate
+   oligodendrocyte-precursor subclass. OPCs therefore fall under
+   oligodendrocytes, giving six classes:
+   - excitatory neurons;
+   - inhibitory neurons;
+   - astrocytes;
+   - oligodendrocyte lineage;
+   - microglia (Micro-PVM);
+   - vascular cells (endothelial, SMC-pericyte, VLMC).
+
+3. **§2.4, Gandal et al. 2018 (PsychENCODE).** Its gene-level supplementary
+   tables are not deposited in PubMed Central, and the journal site blocks
+   scripted access. Its autism samples are largely those of Parikshak et al.
+   2016, which is used, so it is not pursued.
+
+4. **§2.4, Gandal et al. 2022.** Supplementary Data 3 reports log fold changes
+   and FDR-adjusted P values only, with no standard errors or raw P values.
+   - Raw P values are recovered approximately by inverting the
+     Benjamini–Hochberg adjustment, which is exact outside its plateaus, and
+     the cohort is analysed as secondary.
+   - Parikshak et al. 2016 Supplementary Table 2 reports raw P values for
+     autism and dup15q against controls, plus standard errors, and is the
+     primary large cohort.
+
+5. **§2.3 G2, Gene2Phenotype.** The current Gene2Phenotype release uses the
+   confidence categories definitive, strong, moderate, limited, disputed and
+   refuted. The plan's "confirmed or probable" is mapped to definitive, strong
+   or moderate.
+
+6. **§3.3, latent factors in labelled experiments.** In rebuilt labelled
+   experiments the covariates are fitted on the reference halves only. In the
+   largest post-mortem dataset that leaves 6 residual degrees of freedom, so 5
+   components are not estimable there. Labelled-experiment AUCs use known
+   covariates with and without 2 components. The full-dataset resolvable
+   fractions use 0, 2 and 5 components as planned.
+
+7. **§3.5, training rows.** For computation, the boosting objective is fitted
+   on genes whose tabulated log-likelihood varies by at least 0.1 across the
+   rescue-fraction grid. Genes below that carry essentially no information
+   and contribute near-zero gradient. Evaluation, on disease-affected genes,
+   is unchanged.
+
+8. **§3.5, SHAP group tests.** In the H2 test, a group's importance is
+   computed the same way for the real model and for every permutation refit:
+   - interventional TreeSHAP;
+   - 200 background genes;
+   - the same seed-fixed subset of 5,000 held-out disease-affected genes.
+
+   Computing it on all genes with 1,000 background genes inside 1,200 refits is
+   computationally infeasible. Reported SHAP values and dependence plots use
+   the planned settings (1,000 background genes, all held-out affected
+   genes).
+
+9. **§3.5, permutation refits.** Each permutation refit reuses the
+   hyperparameters that nested inner cross-validation chose, fold by fold, on
+   the real data. They are not re-tuned per permutation.
+
+10. **§3.5 and §4, H2 permutation count.** With B = 100 refits per group, the
+    smallest attainable permutation P value is 1/101 ≈ 0.0099. Under
+    Benjamini–Hochberg across six groups at q = 0.05, a group that is the only
+    predictive one must reach P ≤ 0.05/6 ≈ 0.0083. A lone predictive group
+    could therefore never be declared. The group tests use B = 200 refits per
+    group (smallest P 1/201 ≈ 0.005). This was decided from the arithmetic of
+    the test, before any real-data model was fitted.
+
+11. **§3.5, genes entering the model.** The model uses protein-coding genes
+    that map to the species' feature table. In the expressed genes of a typical
+    dataset, about 8% do not map to the feature table and 6% are non-coding
+    (GSE159392: 1,304 unmapped and 917 non-coding of 15,401).
+    - The gene properties of G2–G6 are undefined for nearly all of these genes.
+    - Their missing values would therefore stand in for gene class (coding or
+      not, annotated or not). Any importance they carried would be credited to
+      whichever group's missing values encode it.
+
+    Among protein-coding genes, feature coverage in the human table is:
+    - LOEUF 91%;
+    - FMRP and MeCP2 targets 61%;
+    - cell type 66%;
+    - the binary flags of G2, G3 and G5, 100%.
+
+    The remaining missing values are left to LightGBM's missing-value
+    handling. Decided before any real-data model was fitted.

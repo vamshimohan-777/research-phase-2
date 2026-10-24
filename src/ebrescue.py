@@ -242,6 +242,14 @@ def fdp_list(p_ref, alpha=0.10, min_p=0.5):
 RHO_GRID = np.linspace(0.0, 1.0, 21)
 TAU_GRID = (0.0, 0.1, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0, 3.0, 5.0, 8.0, 12.0,
             20.0)
+# version 10 (pre-registered, analysis plan section 3.1c): after the coarse
+# profile, tau is refined within the bracket around the coarse optimum on
+# this grid together with the coarse points, steps of 0.25 up to 10 and of 1
+# from 10 to 20; the version-9 grid stopped at 3, 5, 8, ..., which put one
+# real reading exactly on the fit rule's threshold
+TAU_FINE = tuple(float(v) for v in np.round(np.concatenate(
+    [np.arange(0.0, 10.0 + 1e-9, 0.25), np.arange(11.0, 20.0 + 1e-9, 1.0)]),
+    2))
 
 
 def _prune(grid, w, eps=1e-5):
@@ -334,7 +342,7 @@ def fit_rho(L, f0=None, iters=400, tol=1e-9):
 
 
 def fit_graded(x, y, grid, w, m_h, m_d, m_t, rho_grid=RHO_GRID, df=None,
-               c_eff=0.5, taus=TAU_GRID, n_sub=4000, seed=0):
+               c_eff=0.5, taus=TAU_GRID, n_sub=4000, seed=0, fine=TAU_FINE):
     """Distribution of rescue fractions with extra treated-group variance
     profiled out (tau2 in multiples of 1/m_t, as in fit_pi_tau).
 
@@ -342,10 +350,14 @@ def fit_graded(x, y, grid, w, m_h, m_d, m_t, rho_grid=RHO_GRID, df=None,
     centred on zero whatever rho is), and genes with one pin F down, so a
     treated group that sits apart from its source group and a treatment that
     moves every gene part of the way are told apart. The profile over tau2 is
-    first run on a random subset of n_sub genes and then refined on all genes
-    at the best value and its two neighbours. Returns a dict with F, the mean
-    rescue fraction, the share of genes rescued at least halfway, tau (times
-    m_t), the log-likelihood, and the per-gene likelihoods."""
+    first run over the coarse grid `taus` on a random subset of n_sub genes
+    (all genes when there are fewer), then over the points of `fine` and
+    `taus` inside the bracket of the coarse optimum on the same genes, and
+    finally on all genes at the best value and its two neighbours on that
+    combined grid. fine=None gives the version-9 profile. Returns a dict
+    with F, the mean rescue fraction, the share of genes rescued at least
+    halfway, tau (times m_t), the log-likelihood, and the per-gene
+    likelihoods."""
     x, y = np.asarray(x, float), np.asarray(y, float)
     ok = np.isfinite(x) & np.isfinite(y)
     xo, yo = x[ok], y[ok]
@@ -366,14 +378,28 @@ def fit_graded(x, y, grid, w, m_h, m_d, m_t, rho_grid=RHO_GRID, df=None,
         return best
 
     taus = list(taus)
-    if len(xo) > n_sub and len(taus) > 3:
-        sub = np.random.default_rng(seed).choice(len(xo), n_sub,
-                                                 replace=False)
-        j = taus.index(profile(xo[sub], yo[sub], taus)["tf"])
-        cand = taus[max(j - 1, 0): j + 2]
+    if fine is None:
+        if len(xo) > n_sub and len(taus) > 3:
+            sub = np.random.default_rng(seed).choice(len(xo), n_sub,
+                                                     replace=False)
+            j = taus.index(profile(xo[sub], yo[sub], taus)["tf"])
+            cand = taus[max(j - 1, 0): j + 2]
+        else:
+            cand = taus
+        best = profile(xo, yo, cand)
     else:
-        cand = taus
-    best = profile(xo, yo, cand)
+        sub = (np.random.default_rng(seed).choice(len(xo), n_sub,
+                                                  replace=False)
+               if len(xo) > n_sub else np.arange(len(xo)))
+        coarse = profile(xo[sub], yo[sub], taus)
+        j = taus.index(coarse["tf"])
+        lo, hi = taus[max(j - 1, 0)], taus[min(j + 1, len(taus) - 1)]
+        comb = sorted(set(taus) | set(fine))
+        inside = [v for v in comb if lo <= v <= hi]
+        tf = profile(xo[sub], yo[sub], inside, coarse["f"])["tf"]
+        k = comb.index(tf)
+        cand = comb[max(k - 1, 0): k + 2]
+        best = profile(xo, yo, cand)
     f = best["f"]
     rg = np.asarray(rho_grid)
     return dict(f=f, rho_bar=float(f @ rg),

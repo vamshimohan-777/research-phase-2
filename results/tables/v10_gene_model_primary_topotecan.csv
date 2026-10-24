@@ -1,0 +1,2 @@
+experiment,rows,affected,delta,null_q95,p,imp_G1_architecture,imp_G2_constraint,imp_G3_autism_genetics,imp_G4_regulation,imp_G5_synapse,imp_G6_cell_type
+top1_topotecan,6550,2133,6.145957847303969,0.7370702526522961,0.0004997501249375312,0.0034061396095695254,0.0,0.0,0.0,0.0,0.0003950451686618124

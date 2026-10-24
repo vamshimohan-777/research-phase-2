@@ -1,0 +1,13 @@
+{
+  "rule": "abstain when the extra variance exceeds the threshold",
+  "quantile": 0.99,
+  "threshold": 4.75,
+  "threshold_q975": 2.75,
+  "threshold_q995": 7.9112499999999955,
+  "n_exchangeable_experiments": 3072,
+  "n_labelled_experiments": 4352,
+  "frozen_at": "2026-10-21T20:09:13+00:00",
+  "source": "graded_validation_raw.csv",
+  "source_sha256": "691afc67f2a307c7f50b3b5a512d36275ae5c67930ba195a6879ba1a9b171719",
+  "real_readings_mtime_at_freeze": "2026-10-16T04:08:07+00:00"
+}

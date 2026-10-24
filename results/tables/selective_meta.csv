@@ -1,18 +1,18 @@
 ,value
-tau_star,5.0
+tau_star,4.75
 tau_q,0.99
 n_exchangeable,3072.0
 band_star,0.25
-width_below_power_min,1.5010774746962938
-sd_below_power_min,0.4063316552808267
-aurc_band (power),0.14999373514748768
-aurc_learned selector,0.15019579527083476
-aurc_oracle,0.07961170585188346
-aurc_random,0.23771037957377242
-aurc_rules,0.14852154914130983
-ece_graded,0.1222374529123522
+width_below_power_min,1.5010774746968263
+sd_below_power_min,0.4061528449480517
+aurc_band (power),0.14997177867316008
+aurc_learned selector,0.1500716696620385
+aurc_oracle,0.07959927863274976
+aurc_random,0.23758166566498845
+aurc_rules,0.147775725948432
+ece_graded,0.12232770803050812
 ece_two-state,0.11287781743005472
-ece_dataset_graded,0.15207048174821938
+ece_dataset_graded,0.15204917055956255
 ece_dataset_two-state,0.13281846499347197
-ece_recal_graded,0.16631467669135644
+ece_recal_graded,0.16631762631874683
 ece_recal_two-state,0.14322567646955361

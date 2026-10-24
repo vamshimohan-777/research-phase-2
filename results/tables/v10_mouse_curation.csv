@@ -1,0 +1,148 @@
+gse,decision,key,model,stratum,n_H,n_D,genes,reason
+GSE109596,include,GSE109596_cortex_3months,Foxp2,cortex_3months,5.0,7.0,25317.0,
+GSE113754,include,GSE113754_PFC_adult,Shank3,PFC_adult,5.0,5.0,27179.0,
+GSE114064,include,GSE114064_cortex_adult,Fmr1,cortex_adult,4.0,4.0,23402.0,
+GSE139524,include,GSE139524_Hypothalamus_G2,Snord116,Hypothalamus_G2,4.0,4.0,41456.0,
+GSE139524,include,GSE139524_Hypothalamus_G3,Snord116,Hypothalamus_G3,4.0,4.0,41456.0,
+GSE140054,include,GSE140054_Cortex_male,Mecp2,Cortex_male,5.0,5.0,46078.0,
+GSE140054,include,GSE140054_DorsalStriatum_male,Mecp2,DorsalStriatum_male,5.0,5.0,46078.0,
+GSE144046,include,GSE144046_Cerebellum_E175,Cul3,Cerebellum_E175,6.0,6.0,53465.0,
+GSE144046,include,GSE144046_Cerebellum_P35,Cul3,Cerebellum_P35,6.0,6.0,53465.0,
+GSE144046,include,GSE144046_Cerebellum_P7,Cul3,Cerebellum_P7,6.0,6.0,53465.0,
+GSE144046,include,GSE144046_Cortex_E175,Cul3,Cortex_E175,6.0,6.0,53465.0,
+GSE155424,include,GSE155424_PFC_adult,Zbtb16,PFC_adult,5.0,5.0,21424.0,
+GSE156891,include,GSE156891_cortex_postnatal4Weeks,Tsc1,cortex_postnatal4Weeks,5.0,5.0,23276.0,
+GSE165872,include,GSE165872_Striatum,Fmr1,Striatum,6.0,5.0,54787.0,
+GSE168211,include,GSE168211_mPFC_3W,Shank2,mPFC_3W,5.0,5.0,18757.0,
+GSE168211,include,GSE168211_mPFC_12W,Shank2,mPFC_12W,4.0,4.0,18757.0,
+GSE171325,include,GSE171325_cortex_P22,Myt1l,cortex_P22,6.0,6.0,55483.0,
+GSE171325,include,GSE171325_cortex_E185,Myt1l,cortex_E185,5.0,6.0,55483.0,
+GSE171325,include,GSE171325_cortex_P0,Myt1l,cortex_P0,4.0,6.0,55483.0,
+GSE185607,include,GSE185607_wholebrain_P3,Myt1l,wholebrain_P3,8.0,8.0,19164.0,
+GSE185607,include,GSE185607_wholebrain_P21,Myt1l,wholebrain_P21,5.0,5.0,19164.0,
+GSE200439,include,GSE200439_CTX_13week,Shank2,CTX_13week,5.0,5.0,18011.0,
+GSE200439,include,GSE200439_HPC_13week,Shank2,HPC_13week,5.0,5.0,18011.0,
+GSE200439,include,GSE200439_STR_13week,Shank2,STR_13week,5.0,5.0,18011.0,
+GSE201621,include,GSE201621_Ctx_13week,Shank3,Ctx_13week,5.0,5.0,18135.0,
+GSE201621,include,GSE201621_Hpc_13week,Shank3,Hpc_13week,5.0,5.0,18135.0,
+GSE201621,include,GSE201621_Str_13week,Shank3,Str_13week,5.0,5.0,18135.0,
+GSE203214,include,GSE203214_wholebrain_P3,Arid1b,wholebrain_P3,5.0,5.0,18444.0,
+GSE203249,include,GSE203249_PFC_P10,Arid1b,PFC_P10,5.0,5.0,18216.0,
+GSE206714,include,GSE206714_Str_P56,Myt1l,Str_P56,6.0,6.0,18548.0,
+GSE206714,include,GSE206714_Ctx_P56,Myt1l,Ctx_P56,6.0,5.0,18548.0,
+GSE206714,include,GSE206714_Hip_P56,Myt1l,Hip_P56,6.0,5.0,18548.0,
+GSE213354,include,GSE213354_hippocampus_4months,Adnp,hippocampus_4months,5.0,5.0,19258.0,
+GSE213500,include,GSE213500_EntCortex_adult,Ts65Dn,EntCortex_adult,6.0,6.0,55385.0,
+GSE213500,include,GSE213500_hippo_adult,Ts65Dn,hippo_adult,6.0,6.0,55385.0,
+GSE213502,include,GSE213502_EntCortex_adult,Ts66Yah,EntCortex_adult,5.0,6.0,55385.0,
+GSE213502,include,GSE213502_hippo_adult,Ts66Yah,hippo_adult,5.0,6.0,55385.0,
+GSE221378,include,GSE221378_hippocampus,Ube3a,hippocampus,6.0,6.0,55419.0,
+GSE225372,include,GSE225372_p900l_cortex_8week_M,Dnmt3a,p900l_cortex_8week_M,4.0,4.0,33774.0,
+GSE225372,include,GSE225372_r878h_cortex_8week_M,Dnmt3a,r878h_cortex_8week_M,4.0,4.0,33774.0,
+GSE229563,include,GSE229563_dp161df168_Cerebralcortex_Female,Ts65Dn;Df(17)2,dp161df168_Cerebralcortex_Female,6.0,5.0,55401.0,
+GSE229563,include,GSE229563_dp161df168_Cerebralcortex_Male,Ts65Dn;Df(17)2,dp161df168_Cerebralcortex_Male,6.0,5.0,55401.0,
+GSE229563,include,GSE229563_ts65dndf172_Cerebralcortex_Female,Ts65Dn;Df(17)2,ts65dndf172_Cerebralcortex_Female,6.0,5.0,55401.0,
+GSE229563,include,GSE229563_ts65dndf172_Cerebralcortex_Male,Ts65Dn;Df(17)2,ts65dndf172_Cerebralcortex_Male,6.0,5.0,55401.0,
+GSE246119,include,GSE246119_Hippocampus_Week1,Mecp2,Hippocampus_Week1,6.0,6.0,54232.0,
+GSE246119,include,GSE246119_Hippocampus_Week2,Mecp2,Hippocampus_Week2,6.0,6.0,54232.0,
+GSE246119,include,GSE246119_Hippocampus_Week3,Mecp2,Hippocampus_Week3,6.0,6.0,54232.0,
+GSE246119,include,GSE246119_Hippocampus_Week4,Mecp2,Hippocampus_Week4,6.0,6.0,54232.0,
+GSE274730,include,GSE274730_brain_Adult,Dyrk1a,brain_Adult,5.0,5.0,17345.0,
+GSE274730,include,GSE274730_brain_P21,Dyrk1a,brain_P21,6.0,4.0,17345.0,
+GSE275742,include,GSE275742_Ctx_P56_Female,Chd8,Ctx_P56_Female,5.0,5.0,18569.0,
+GSE275742,include,GSE275742_Ctx_P56_Male,Chd8,Ctx_P56_Male,5.0,5.0,18569.0,
+GSE275742,include,GSE275742_Hp_P56_Female,Chd8,Hp_P56_Female,5.0,5.0,18569.0,
+GSE275742,include,GSE275742_Hp_P56_Male,Chd8,Hp_P56_Male,5.0,5.0,18569.0,
+GSE275918,include,GSE275918_wholebrain_P0_F,Chd8,wholebrain_P0_F,5.0,5.0,19875.0,
+GSE275918,include,GSE275918_wholebrain_P0_M,Chd8,wholebrain_P0_M,5.0,5.0,19875.0,
+GSE277077,include,GSE277077_cortex_8weeks,Mecp2,cortex_8weeks,4.0,6.0,54232.0,
+GSE284678,include,GSE284678_cortex,Ube3a,cortex,7.0,7.0,40814.0,
+GSE299704,include,GSE299704_grin2a_SN_12w,Grin2a/Grin2b,grin2a_SN_12w,5.0,5.0,28210.0,
+GSE299704,include,GSE299704_grin2a_SN_4w,Grin2a/Grin2b,grin2a_SN_4w,5.0,5.0,28210.0,
+GSE299704,include,GSE299704_grin2b_SN_12w,Grin2a/Grin2b,grin2b_SN_12w,5.0,5.0,28210.0,
+GSE299704,include,GSE299704_grin2b_SN_4w,Grin2a/Grin2b,grin2b_SN_4w,5.0,5.0,28210.0,
+GSE301254,include,GSE301254_Hippocampus_28_F,Mecp2,Hippocampus_28_F,4.0,4.0,55421.0,
+GSE301254,include,GSE301254_Hippocampus_28_M,Mecp2,Hippocampus_28_M,4.0,4.0,55421.0,
+GSE301254,include,GSE301254_Hippocampus_45_F,Mecp2,Hippocampus_45_F,4.0,4.0,55421.0,
+GSE301254,include,GSE301254_Hippocampus_45_M,Mecp2,Hippocampus_45_M,4.0,4.0,55421.0,
+GSE327210,include,GSE327210_PFC,Smarcc2,PFC,4.0,4.0,57132.0,
+GSE347305,include,GSE347305_Brain_1month_Female,Dp16,Brain_1month_Female,6.0,6.0,55385.0,
+GSE347305,include,GSE347305_Brain_1month_Male,Dp16,Brain_1month_Male,6.0,6.0,55385.0,
+GSE347441,include,GSE347441_Brain_E185_Female,Dp16,Brain_E185_Female,6.0,6.0,55385.0,
+GSE347441,include,GSE347441_Brain_E185_Male,Dp16,Brain_E185_Male,6.0,6.0,55385.0,
+GSE347593,include,GSE347593_Brain_4month_Female,Dp16,Brain_4month_Female,6.0,6.0,55385.0,
+GSE347593,include,GSE347593_Brain_4month_Male,Dp16,Brain_4month_Male,6.0,6.0,55385.0,
+GSE288295,exclude,,,,,,,single-cell; Alzheimer's disease model
+GSE346071,exclude,,,,,,,not an NDD model (radiofrequency exposure)
+GSE307098,exclude,,,,,,,cultured neurons with drug treatments
+GSE325735,exclude,,,,,,,"fibroblasts, not brain"
+GSE333730,exclude,,,,,,,"pituitary, not brain"
+GSE328896,exclude,,,,,,,patch-seq single cells
+GSE306651,exclude,,,,,,,in vitro (astrocyte-conditioned medium)
+GSE325742,exclude,,,,,,,not an NDD model (hypoxic-ischaemic injury)
+GSE325852,exclude,,,,,,,"cell-type translatome (TRAP), not bulk tissue"
+GSE326336,exclude,,,,,,,kidney cells
+GSE268687,exclude,,,,,,,not an NDD gene model (CREST phospho-mutants)
+GSE315447,exclude,,,,,,,"22q11.2-region genes (Mrpl40, Slc25a1), not NDD genes alone"
+GSE295851,exclude,,,,,,,glioblastoma
+GSE300997,exclude,,,,,,,count columns cannot be matched to genotypes
+GSE304212,exclude,,,,,,,blood; Alzheimer's disease model
+GSE283699,exclude,,,,,,,laser-captured cell populations
+GSE288965,exclude,,,,,,,no wild-type arm
+GSE256140,exclude,,,,,,,not an NDD model (sleep deprivation)
+GSE253919,exclude,,,,,,,sorted progenitors
+GSE282683,exclude,,,,,,,"pituitary, not brain"
+GSE282223,exclude,,,,,,,sorted microglia
+GSE279476,exclude,,,,,,,Alzheimer's disease model
+GSE271893,exclude,,,,,,,in vitro; added as a treatment experiment (deviation 14)
+GSE256468,exclude,,,,,,,not an NDD gene (Fkbp5)
+GSE243662,exclude,,,,,,,single-cell
+GSE172489,exclude,,,,,,,not an NDD gene (Ire1a)
+GSE247232,exclude,,,,,,,melanoma cells
+GSE245103,exclude,,,,,,,single-cell clones
+GSE245102,exclude,,,,,,,single-cell clones
+GSE245022,exclude,,,,,,,QKI is not an NDD gene; no count file for the Mecp2 arm
+GSE244072,exclude,,,,,,,kidney
+GSE188391,exclude,,,,,,,melanoma cells
+GSE171326,exclude,,,,,,,single-cell
+GSE144967,exclude,,,,,,,single-cell
+GSE220187,exclude,,,,,,,axonal TRAP
+GSE214258,exclude,,,,,,,TRAP
+GSE191211,exclude,,,,,,,sorted nuclei
+GSE201290,exclude,,,,,,,Cufflinks loci not mapped to genes
+GSE141587,exclude,,,,,,,sorted neurons
+GSE202938,exclude,,,,,,,gene identifiers cannot be mapped
+GSE173588,exclude,,,,,,,CPM after RUV correction only
+GSE183002,exclude,,,,,,,zebrafish
+GSE142716,exclude,,,,,,,RPKM only; 3 knockouts
+GSE181419,exclude,,,,,,,sorted cell types; amphetamine
+GSE179818,exclude,,,,,,,cultured neurons
+GSE169719,exclude,,,,,,,Purkinje-cell TRAP
+GSE162934,exclude,,,,,,,single nuclei
+GSE154267,exclude,,,,,,,glioma neural stem cells
+GSE112792,exclude,,,,,,,FPKM only
+GSE173284,exclude,,,,,,,trigeminal ganglia; FPKM
+GSE143606,exclude,,,,,,,embryonic stem cells
+GSE142208,exclude,,,,,,,variance-stabilised values only
+GSE144957,exclude,,,,,,,CPM only; sleep
+GSE156819,exclude,,,,,,,glioblastoma
+GSE129125,exclude,,,,,,,single-cell
+GSE121381,exclude,,,,,,,3 animals per group
+GSE127722,exclude,,,,,,,count columns cannot be matched to genotypes
+GSE143332,exclude,,,,,,,polysome fractions
+GSE147092,exclude,,,,,,,sorted neurons
+GSE123372,exclude,,,,,,,fold changes only
+GSE133724,exclude,,,,,,,FPKM of subcellular fractions
+GSE111173,exclude,,,,,,,iPSCs
+GSE116233,exclude,,,,,,,no RNA-seq count file (ribosome profiling only)
+GSE112502,exclude,,,,,,,cultured neural stem cells
+GSE113901,exclude,,,,,,,single-nucleus
+GSE112663,exclude,,,,,,,RPKM only
+GSE89010,exclude,,,,,,,legacy Excel count file (unreadable with the approved software)
+GSE94559,exclude,,,,,,,RiboTag
+GSE96684,exclude,,,,,,,Cuffdiff output only
+GSE79306,exclude,,,,,,,single-cell; endothelial
+GSE92238,exclude,,,,,,,RPKM only
+GSE74052,exclude,,,,,,,stroke model
+GSE79889,exclude,,,,,,,glioma
+GSE38324,exclude,,,,,,,fold changes and RPKM only

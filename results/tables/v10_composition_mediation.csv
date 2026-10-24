@@ -1,0 +1,6 @@
+cls,experiments,spearman,p
+spec_exc,4,,
+spec_inh,4,,
+spec_astro,5,0.3,0.682931706829317
+spec_oligo,3,,
+spec_micro,4,,

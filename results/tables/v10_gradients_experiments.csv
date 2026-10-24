@@ -1,0 +1,361 @@
+key,series,disorder,treatment_class,disease_group,species,confounded,feature,genes,a,b,se,ok
+fxs_ra,GSE201672,Fragile X syndrome,pharmacological,autism_associated,mouse,False,log_span,5995,0.4732770937177097,-0.13881024039984666,0.01811438062317258,True
+fxs_ra,GSE201672,Fragile X syndrome,pharmacological,autism_associated,mouse,False,loeuf,5491,0.5002978783369564,0.08530990638976298,0.017086511536083045,True
+fxs_ra,GSE201672,Fragile X syndrome,pharmacological,autism_associated,mouse,False,sfari_score,5560,0.5079094345551466,0.015987694017836195,0.017195269570847844,True
+fxs_ra,GSE201672,Fragile X syndrome,pharmacological,autism_associated,mouse,False,fmrp_target,4512,0.5016102108407859,-0.05817496220980383,0.0237632229618901,True
+fxs_ra,GSE201672,Fragile X syndrome,pharmacological,autism_associated,mouse,False,mecp2_repressed,4512,0.4890929649713909,-0.1469245646328996,0.030125355286278473,True
+fxs_ra,GSE201672,Fragile X syndrome,pharmacological,autism_associated,mouse,False,chd8_target,5560,0.5019979201578024,0.03296225726800424,0.017352354345589033,True
+fxs_ra,GSE201672,Fragile X syndrome,pharmacological,autism_associated,mouse,False,syngo_any,5560,0.5030319146991983,-0.10777977406542143,0.02010107919863974,True
+fxs_ra,GSE201672,Fragile X syndrome,pharmacological,autism_associated,mouse,False,spec_exc,5648,0.4604741206738567,-0.22324632800796576,0.017947449612697928,True
+fxs_ra,GSE201672,Fragile X syndrome,pharmacological,autism_associated,mouse,False,spec_inh,5648,0.5102145315185231,-0.07438641378816427,0.020102108607224507,True
+fxs_ra,GSE201672,Fragile X syndrome,pharmacological,autism_associated,mouse,False,spec_astro,5648,0.48545945250044625,0.10006736025116623,0.015544967641825965,True
+fxs_ra,GSE201672,Fragile X syndrome,pharmacological,autism_associated,mouse,False,spec_oligo,5648,0.5064409332989968,-0.040348792866848136,0.019631988269504776,True
+fxs_ra,GSE201672,Fragile X syndrome,pharmacological,autism_associated,mouse,False,spec_micro,5648,0.5008570551824906,0.09916935877490388,0.01921785887484701,True
+fxs_ra,GSE201672,Fragile X syndrome,pharmacological,autism_associated,mouse,False,gc,5995,0.5069907427546144,0.008896818493242156,0.01818477830934929,True
+fxs_ra,GSE201672,Fragile X syndrome,pharmacological,autism_associated,mouse,False,log_tx_len,5995,0.46841968097961095,-0.14335694859650422,0.015938219618893367,True
+fxs_ra,GSE201672,Fragile X syndrome,pharmacological,autism_associated,mouse,False,abs_delta,5995,0.5004425502595579,0.027749617770465407,0.014000692552784466,True
+dravet_cx,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,log_span,1461,1.0947098595766105,0.019632691461452387,0.016713675389845993,True
+dravet_cx,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,loeuf,1247,1.0893794736823417,-0.02033482178431115,0.016729599647220254,True
+dravet_cx,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,sfari_score,1266,1.089910753252139,0.01160469084502335,0.021052563746714412,True
+dravet_cx,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,fmrp_target,1059,1.0946882563130829,0.020155740779198808,0.01848015446127333,True
+dravet_cx,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,mecp2_repressed,1059,1.095499256189673,0.0012920509294529388,0.018629622827669466,True
+dravet_cx,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,chd8_target,1266,1.0895596232196818,-0.004194546914675954,0.016107626780828072,True
+dravet_cx,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,syngo_any,1266,1.0883067205270665,0.01301195185462581,0.016408049169269016,True
+dravet_cx,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,spec_exc,1250,1.093636952654555,-0.002571273048292526,0.018030813777564818,True
+dravet_cx,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,spec_inh,1250,1.092453560366711,-0.020086587941010595,0.0162005654924724,True
+dravet_cx,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,spec_astro,1250,1.094855488711449,0.015569177100354572,0.026526135430144048,True
+dravet_cx,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,spec_oligo,1250,1.092981376709784,-0.001273272279147253,0.01953995863128035,True
+dravet_cx,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,spec_micro,1250,1.0932628031770675,-0.002832678715585309,0.016383887376491987,True
+dravet_cx,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,gc,1461,1.0925900075908663,0.002547768205462912,0.01726723717368915,True
+dravet_cx,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,log_tx_len,1461,1.0958602715222672,0.028653672203740838,0.017035160756193664,True
+dravet_cx,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,abs_delta,1461,1.1394517624346303,-0.042342830535821926,0.008108800182412753,True
+dravet_hip,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,log_span,7386,0.6642424038334929,0.017528511044655387,0.011495405397399747,True
+dravet_hip,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,loeuf,6611,0.6634716506101049,-0.038859393872982775,0.01256192366692633,True
+dravet_hip,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,sfari_score,6702,0.6636091853075574,0.03834966356901467,0.01163808569881876,True
+dravet_hip,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,fmrp_target,5461,0.6601558432907809,0.07866744437595986,0.014149798293365276,True
+dravet_hip,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,mecp2_repressed,5461,0.6596734603219299,0.010564574872272024,0.012587566279470145,True
+dravet_hip,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,chd8_target,6702,0.6654684291541162,0.015316002310474405,0.012542002483827266,True
+dravet_hip,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,syngo_any,6702,0.6652472493989915,0.022809695816793898,0.01251721453261144,True
+dravet_hip,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,spec_exc,6726,0.684191303046852,-0.03847617614463238,0.012146930027207594,True
+dravet_hip,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,spec_inh,6726,0.6801875596336295,-0.0038613853628478275,0.012412002319450128,True
+dravet_hip,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,spec_astro,6726,0.6797119960830295,0.026198401979788507,0.012257629127233676,True
+dravet_hip,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,spec_oligo,6726,0.6757930233072525,-0.03510633243126281,0.013974007377772567,True
+dravet_hip,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,spec_micro,6726,0.6815524660572879,0.08103941773439897,0.012482500068505412,True
+dravet_hip,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,gc,7385,0.6652367605713525,-0.005290700641963425,0.01192679201434023,True
+dravet_hip,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,log_tx_len,7386,0.6656040501057245,0.03776580231770897,0.011489772825918922,True
+dravet_hip,GSE171191,Dravet syndrome,causal,autism_associated,mouse,False,abs_delta,7386,0.6633239225506364,0.0016361632150668434,0.005253094650144395,True
+rtt_aav_cx,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,log_span,3356,0.843949707001337,0.029928074102916348,0.008102702079347482,True
+rtt_aav_cx,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,loeuf,3117,0.8473367219478739,-0.0010484656935572211,0.008609139624703742,True
+rtt_aav_cx,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,sfari_score,3155,0.8482182323774146,0.03395687314143537,0.008257240928453036,True
+rtt_aav_cx,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,fmrp_target,2505,0.8381077003809269,0.0393592198182505,0.008811302894936708,True
+rtt_aav_cx,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,mecp2_repressed,2505,0.8358510639045642,0.018521838244569946,0.007456407150417172,True
+rtt_aav_cx,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,chd8_target,3155,0.8476906549961735,-0.02475812237041818,0.008844414511407075,True
+rtt_aav_cx,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,syngo_any,3155,0.8462293633388938,0.02907621921697664,0.00800011146539614,True
+rtt_aav_cx,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,spec_exc,3086,0.8445009001601271,0.09671512081345414,0.008195105533044462,True
+rtt_aav_cx,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,spec_inh,3086,0.8489394308094038,0.0008046578557225833,0.007667743894463965,True
+rtt_aav_cx,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,spec_astro,3086,0.8501221267741791,-0.04272502627940242,0.008270333908777981,True
+rtt_aav_cx,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,spec_oligo,3086,0.8403825052805617,-0.08256123169477939,0.00905557668750215,True
+rtt_aav_cx,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,spec_micro,3086,0.8489461273446144,-0.0017106468259011792,0.009462398987269624,True
+rtt_aav_cx,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,gc,3356,0.8467384371915718,0.0335578793175512,0.00824563523347455,True
+rtt_aav_cx,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,log_tx_len,3356,0.8444027487115523,0.03476598292670181,0.008494935669318287,True
+rtt_aav_cx,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,abs_delta,3356,0.8099250430915462,0.032487952210746976,0.0047280151834477036,True
+rtt_aav_hip,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,log_span,3806,0.8727892700682369,0.04111732492027846,0.011582114321620082,True
+rtt_aav_hip,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,loeuf,3504,0.8799369439912158,-0.0005137574280321037,0.012218779394391135,True
+rtt_aav_hip,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,sfari_score,3563,0.8806581765368856,-0.01691888752996088,0.012219914412012844,True
+rtt_aav_hip,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,fmrp_target,2875,0.887176852253474,0.042532432990891045,0.013172294387797089,True
+rtt_aav_hip,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,mecp2_repressed,2875,0.8793984837794341,0.060271661372317785,0.011516757083089675,True
+rtt_aav_hip,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,chd8_target,3563,0.876966557806485,-0.05694974624333548,0.012958347733911555,True
+rtt_aav_hip,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,syngo_any,3563,0.8794855270626369,0.01849413736682555,0.011498399761943431,True
+rtt_aav_hip,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,spec_exc,3513,0.8779461677429887,0.053653272747785426,0.011604723263201056,True
+rtt_aav_hip,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,spec_inh,3513,0.8783339034554558,-0.02273826801165498,0.011135864331515817,True
+rtt_aav_hip,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,spec_astro,3513,0.8787822446412183,-0.035997525027689554,0.01167913339050387,True
+rtt_aav_hip,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,spec_oligo,3513,0.8752071215131132,-0.03820850718881767,0.012461216939545633,True
+rtt_aav_hip,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,spec_micro,3513,0.8782369796655037,0.022772440858120756,0.012203341927673434,True
+rtt_aav_hip,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,gc,3805,0.8749187907059071,0.04184995621701136,0.011631831346000624,True
+rtt_aav_hip,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,log_tx_len,3806,0.8751927228055032,0.03750763697713824,0.011938618662239468,True
+rtt_aav_hip,GSE300534,Rett syndrome,causal,autism_associated,mouse,False,abs_delta,3806,0.8642840844575899,0.012370924088459844,0.006127584576838426,True
+fxs_nutlin,GSE198403,Fragile X syndrome,pharmacological,autism_associated,mouse,False,log_span,410,0.4639836841961196,-0.2492263891270374,0.06672334360259789,True
+fxs_nutlin,GSE198403,Fragile X syndrome,pharmacological,autism_associated,mouse,False,loeuf,366,0.6034586060175507,0.46511143702989066,0.07882920906258656,True
+fxs_nutlin,GSE198403,Fragile X syndrome,pharmacological,autism_associated,mouse,False,sfari_score,374,0.8922814989946519,-0.26276759735315924,0.05255518136848254,True
+fxs_nutlin,GSE198403,Fragile X syndrome,pharmacological,autism_associated,mouse,False,fmrp_target,303,0.7273116858006342,-0.4086571695717129,0.07642760614282357,True
+fxs_nutlin,GSE198403,Fragile X syndrome,pharmacological,autism_associated,mouse,False,mecp2_repressed,303,0.37697836862430484,0.03311756786187799,0.07342781755098868,True
+fxs_nutlin,GSE198403,Fragile X syndrome,pharmacological,autism_associated,mouse,False,chd8_target,374,0.7402032724425943,-0.1535983674477211,0.14809845627197998,True
+fxs_nutlin,GSE198403,Fragile X syndrome,pharmacological,autism_associated,mouse,False,syngo_any,374,0.6320538436257525,-0.5168298011541536,0.07042004314171146,True
+fxs_nutlin,GSE198403,Fragile X syndrome,pharmacological,autism_associated,mouse,False,spec_exc,381,0.7198983859136578,-0.5737673882861942,0.09335248966208497,True
+fxs_nutlin,GSE198403,Fragile X syndrome,pharmacological,autism_associated,mouse,False,spec_inh,381,0.6454237903103933,-0.03596922900602022,0.08868030488292883,True
+fxs_nutlin,GSE198403,Fragile X syndrome,pharmacological,autism_associated,mouse,False,spec_astro,381,0.639407756118529,-0.003093633200348016,0.09909359039791224,True
+fxs_nutlin,GSE198403,Fragile X syndrome,pharmacological,autism_associated,mouse,False,spec_oligo,381,0.6823142031246154,-0.06920043581485984,0.0799501631915052,True
+fxs_nutlin,GSE198403,Fragile X syndrome,pharmacological,autism_associated,mouse,False,spec_micro,381,0.6547731232449963,0.31134713753889476,0.0725029107088681,True
+fxs_nutlin,GSE198403,Fragile X syndrome,pharmacological,autism_associated,mouse,False,gc,410,0.5530739260743839,-0.08247072897117189,0.0836562662729519,True
+fxs_nutlin,GSE198403,Fragile X syndrome,pharmacological,autism_associated,mouse,False,log_tx_len,410,0.5770707481027683,-0.23052504130413956,0.06681233110284973,True
+fxs_nutlin,GSE198403,Fragile X syndrome,pharmacological,autism_associated,mouse,False,abs_delta,410,0.5862550567832585,-0.005130872469619383,0.03887908569616002,True
+fxs_il17,GSE287731,Fragile X syndrome,pharmacological,autism_associated,mouse,False,log_span,898,0.13053313289869395,-0.10293264324274909,0.017010061790783584,True
+fxs_il17,GSE287731,Fragile X syndrome,pharmacological,autism_associated,mouse,False,loeuf,774,0.11580650294536192,0.09375974905922171,0.021289687143902572,True
+fxs_il17,GSE287731,Fragile X syndrome,pharmacological,autism_associated,mouse,False,sfari_score,783,0.11558726687223271,-0.018841835055134974,0.015685020313687566,True
+fxs_il17,GSE287731,Fragile X syndrome,pharmacological,autism_associated,mouse,False,fmrp_target,636,0.10222734820475557,0.0014178408583675889,0.023432163779554194,True
+fxs_il17,GSE287731,Fragile X syndrome,pharmacological,autism_associated,mouse,False,mecp2_repressed,636,0.09415269727508689,-0.07437792835847884,0.03041749185158298,True
+fxs_il17,GSE287731,Fragile X syndrome,pharmacological,autism_associated,mouse,False,chd8_target,783,0.11020131994679366,0.01334936726171323,0.02073160751334969,True
+fxs_il17,GSE287731,Fragile X syndrome,pharmacological,autism_associated,mouse,False,syngo_any,783,0.11934992489357489,-0.02606228248778991,0.0173379951650192,True
+fxs_il17,GSE287731,Fragile X syndrome,pharmacological,autism_associated,mouse,False,spec_exc,771,0.12982312199450172,-0.011999537183555845,0.020831245232081262,True
+fxs_il17,GSE287731,Fragile X syndrome,pharmacological,autism_associated,mouse,False,spec_inh,771,0.12945437829724477,-0.0046029783099712255,0.020271456832006186,True
+fxs_il17,GSE287731,Fragile X syndrome,pharmacological,autism_associated,mouse,False,spec_astro,771,0.12886283761954684,0.002512737432970737,0.01999819541875205,True
+fxs_il17,GSE287731,Fragile X syndrome,pharmacological,autism_associated,mouse,False,spec_oligo,771,0.12856170104963338,0.06966738433252431,0.024203834738964723,True
+fxs_il17,GSE287731,Fragile X syndrome,pharmacological,autism_associated,mouse,False,spec_micro,771,0.12679646391131136,-0.07873299861309177,0.03125518250277918,True
+fxs_il17,GSE287731,Fragile X syndrome,pharmacological,autism_associated,mouse,False,gc,898,0.16026137487554773,0.09321211187323071,0.020377892696448473,True
+fxs_il17,GSE287731,Fragile X syndrome,pharmacological,autism_associated,mouse,False,log_tx_len,898,0.1296982081509889,-0.08270024322420147,0.016519209678032037,True
+fxs_il17,GSE287731,Fragile X syndrome,pharmacological,autism_associated,mouse,False,abs_delta,898,0.09650571769299264,0.03501796367205751,0.008162225902165627,True
+fxs_rimonabant,GSE285032,Fragile X syndrome,pharmacological,autism_associated,mouse,False,log_span,286,0.36429302245516254,-0.042999816766491714,0.11727875883335066,True
+fxs_rimonabant,GSE285032,Fragile X syndrome,pharmacological,autism_associated,mouse,False,loeuf,255,0.399779954708771,-0.16136131426744138,0.09679512091574513,True
+fxs_rimonabant,GSE285032,Fragile X syndrome,pharmacological,autism_associated,mouse,False,sfari_score,261,0.3663822073612513,-0.07890557356622692,0.08132756080641318,True
+fxs_rimonabant,GSE285032,Fragile X syndrome,pharmacological,autism_associated,mouse,False,fmrp_target,200,0.4231578271983378,0.057092770183912935,0.08974942727273473,True
+fxs_rimonabant,GSE285032,Fragile X syndrome,pharmacological,autism_associated,mouse,False,mecp2_repressed,200,0.5465663030077065,-0.15762665699227538,0.09842548745448783,True
+fxs_rimonabant,GSE285032,Fragile X syndrome,pharmacological,autism_associated,mouse,False,chd8_target,261,0.37662079408114113,-0.022110844100851578,0.08948719656386021,True
+fxs_rimonabant,GSE285032,Fragile X syndrome,pharmacological,autism_associated,mouse,False,syngo_any,261,0.36979266257983656,0.026252411546225665,0.11011989152527646,True
+fxs_rimonabant,GSE285032,Fragile X syndrome,pharmacological,autism_associated,mouse,False,spec_exc,261,0.34681212742157297,0.046411382908772544,0.12971811190495422,True
+fxs_rimonabant,GSE285032,Fragile X syndrome,pharmacological,autism_associated,mouse,False,spec_inh,261,0.35352175486829124,-0.21996311032888283,0.09083653162068851,True
+fxs_rimonabant,GSE285032,Fragile X syndrome,pharmacological,autism_associated,mouse,False,spec_astro,261,0.33516373304786407,0.0647904100805392,0.10093635216803619,True
+fxs_rimonabant,GSE285032,Fragile X syndrome,pharmacological,autism_associated,mouse,False,spec_oligo,261,0.2837781455110081,0.1425429780256932,0.05377516564972988,True
+fxs_rimonabant,GSE285032,Fragile X syndrome,pharmacological,autism_associated,mouse,False,spec_micro,261,0.3875628924392827,-0.09710913246565075,0.04844625610281836,True
+fxs_rimonabant,GSE285032,Fragile X syndrome,pharmacological,autism_associated,mouse,False,gc,286,0.43813372366567005,0.36257608563310995,0.0677640334907904,True
+fxs_rimonabant,GSE285032,Fragile X syndrome,pharmacological,autism_associated,mouse,False,log_tx_len,286,0.36938841091662483,0.05524055908047036,0.07689253427336352,True
+fxs_rimonabant,GSE285032,Fragile X syndrome,pharmacological,autism_associated,mouse,False,abs_delta,286,0.3638547913750898,-0.009643659454676086,0.023778519039967878,True
+ds_lam_hip,GSE252135,Down syndrome,pharmacological,other_ndd,mouse,False,log_span,480,0.12115369292824989,-0.06923868789410029,0.01979760827459444,True
+ds_lam_hip,GSE252135,Down syndrome,pharmacological,other_ndd,mouse,False,loeuf,426,0.13284826516354684,0.05489410786567872,0.018992793097394288,True
+ds_lam_hip,GSE252135,Down syndrome,pharmacological,other_ndd,mouse,False,sfari_score,430,0.11908318632464997,-0.024948850548709132,0.01497888930202991,True
+ds_lam_hip,GSE252135,Down syndrome,pharmacological,other_ndd,mouse,False,fmrp_target,348,0.1237915266694302,-0.0320839167040242,0.010647125907802918,True
+ds_lam_hip,GSE252135,Down syndrome,pharmacological,other_ndd,mouse,False,mecp2_repressed,348,0.11041321156809376,-0.03234888604957332,0.02145939167122762,True
+ds_lam_hip,GSE252135,Down syndrome,pharmacological,other_ndd,mouse,False,chd8_target,430,0.14972185029293827,-0.05319301673139216,0.01343190696112033,True
+ds_lam_hip,GSE252135,Down syndrome,pharmacological,other_ndd,mouse,False,syngo_any,430,0.11483089648455509,-0.008651992846265064,0.016502727426447813,True
+ds_lam_hip,GSE252135,Down syndrome,pharmacological,other_ndd,mouse,False,spec_exc,417,0.1160431481857873,0.004905390167692599,0.027976747069092867,True
+ds_lam_hip,GSE252135,Down syndrome,pharmacological,other_ndd,mouse,False,spec_inh,417,0.1297437634582355,-0.09541980366886565,0.028065554339454166,True
+ds_lam_hip,GSE252135,Down syndrome,pharmacological,other_ndd,mouse,False,spec_astro,417,0.11673826470072138,0.023577740097547772,0.023910982756349536,True
+ds_lam_hip,GSE252135,Down syndrome,pharmacological,other_ndd,mouse,False,spec_oligo,417,0.1198214510367488,-0.02947086800019388,0.023070050506781428,True
+ds_lam_hip,GSE252135,Down syndrome,pharmacological,other_ndd,mouse,False,spec_micro,417,0.11617285085778124,0.03653731467821767,0.02278178555870936,True
+ds_lam_hip,GSE252135,Down syndrome,pharmacological,other_ndd,mouse,False,gc,480,0.1210438149277821,0.07816432556714781,0.028816936385111257,True
+ds_lam_hip,GSE252135,Down syndrome,pharmacological,other_ndd,mouse,False,log_tx_len,480,0.11710528940498427,-0.03194299099638104,0.015684222627892704,True
+ds_lam_hip,GSE252135,Down syndrome,pharmacological,other_ndd,mouse,False,abs_delta,480,0.17550475390484438,-0.0310895537625975,0.0130086194168507,True
+btbr_asiv,GSE271821,BTBR (idiopathic model),pharmacological,autism_associated,mouse,True,log_span,12031,0.7390464328512937,-0.03291102252362172,0.0033671157007471833,True
+btbr_asiv,GSE271821,BTBR (idiopathic model),pharmacological,autism_associated,mouse,True,loeuf,11135,0.7459445659538751,0.011252712827655666,0.003527223831567116,True
+btbr_asiv,GSE271821,BTBR (idiopathic model),pharmacological,autism_associated,mouse,True,sfari_score,11303,0.7482307809850998,-0.009652143231381322,0.0038945560595987196,True
+btbr_asiv,GSE271821,BTBR (idiopathic model),pharmacological,autism_associated,mouse,True,fmrp_target,9177,0.746726473362438,-0.01508668342942145,0.004127978458045307,True
+btbr_asiv,GSE271821,BTBR (idiopathic model),pharmacological,autism_associated,mouse,True,mecp2_repressed,9177,0.7438233310435973,-0.031139244988571794,0.005054076150278802,True
+btbr_asiv,GSE271821,BTBR (idiopathic model),pharmacological,autism_associated,mouse,True,chd8_target,11303,0.7484363338646436,0.005017565969571047,0.003647184281080139,True
+btbr_asiv,GSE271821,BTBR (idiopathic model),pharmacological,autism_associated,mouse,True,syngo_any,11303,0.7485968104518919,-0.00974638596061135,0.0036504996968425366,True
+btbr_asiv,GSE271821,BTBR (idiopathic model),pharmacological,autism_associated,mouse,True,spec_exc,11170,0.7454487030789455,-0.006549377691851071,0.0044818338195137895,True
+btbr_asiv,GSE271821,BTBR (idiopathic model),pharmacological,autism_associated,mouse,True,spec_inh,11170,0.7405882420428489,0.03172340392763383,0.004274739099788087,True
+btbr_asiv,GSE271821,BTBR (idiopathic model),pharmacological,autism_associated,mouse,True,spec_astro,11170,0.745882942770299,-0.014124839865757589,0.004046835762393813,True
+btbr_asiv,GSE271821,BTBR (idiopathic model),pharmacological,autism_associated,mouse,True,spec_oligo,11170,0.7453131392146436,-0.004341702067863194,0.004542246430552258,True
+btbr_asiv,GSE271821,BTBR (idiopathic model),pharmacological,autism_associated,mouse,True,spec_micro,11170,0.7455550806116206,0.002431698299037378,0.004124484205798959,True
+btbr_asiv,GSE271821,BTBR (idiopathic model),pharmacological,autism_associated,mouse,True,gc,12031,0.746495684965011,0.011390034272233457,0.0035556052057199522,True
+btbr_asiv,GSE271821,BTBR (idiopathic model),pharmacological,autism_associated,mouse,True,log_tx_len,12031,0.7348678003004716,-0.0326583150773171,0.0033132583145531647,True
+btbr_asiv,GSE271821,BTBR (idiopathic model),pharmacological,autism_associated,mouse,True,abs_delta,12031,0.732213503922579,0.009691094721026841,0.0021442226932054114,True
+vpa_notch,GSE293296,Prenatal valproate,other,autism_associated,mouse,False,log_span,6026,0.06612599804966679,-0.04920803403088982,0.013808876646185214,True
+vpa_notch,GSE293296,Prenatal valproate,other,autism_associated,mouse,False,loeuf,5506,0.05846087624120453,0.060107403532537344,0.013656255841372231,True
+vpa_notch,GSE293296,Prenatal valproate,other,autism_associated,mouse,False,sfari_score,5586,0.05504015031617317,0.04135823492860815,0.013358110845754936,True
+vpa_notch,GSE293296,Prenatal valproate,other,autism_associated,mouse,False,fmrp_target,4478,0.05990647169324079,0.06733350296319181,0.015129347076516536,True
+vpa_notch,GSE293296,Prenatal valproate,other,autism_associated,mouse,False,mecp2_repressed,4478,0.05761506507784585,0.01134771418046857,0.01647365694992248,True
+vpa_notch,GSE293296,Prenatal valproate,other,autism_associated,mouse,False,chd8_target,5586,0.053833170058400305,0.0011919045633168128,0.013078133928821092,True
+vpa_notch,GSE293296,Prenatal valproate,other,autism_associated,mouse,False,syngo_any,5586,0.052869185620609827,0.021130042275861155,0.012240646454926335,True
+vpa_notch,GSE293296,Prenatal valproate,other,autism_associated,mouse,False,spec_exc,5522,0.05906444563080881,-0.002061039321491854,0.013678222958866542,True
+vpa_notch,GSE293296,Prenatal valproate,other,autism_associated,mouse,False,spec_inh,5522,0.06030751165540679,-0.005687467729796347,0.010995468885152057,True
+vpa_notch,GSE293296,Prenatal valproate,other,autism_associated,mouse,False,spec_astro,5522,0.06185637617796872,0.050818764567403904,0.014702192908730724,True
+vpa_notch,GSE293296,Prenatal valproate,other,autism_associated,mouse,False,spec_oligo,5522,0.05928013948418069,0.007025232639644269,0.014024665195205649,True
+vpa_notch,GSE293296,Prenatal valproate,other,autism_associated,mouse,False,spec_micro,5522,0.05800503478785251,-0.015464544473176136,0.015221069291290634,True
+vpa_notch,GSE293296,Prenatal valproate,other,autism_associated,mouse,False,gc,6026,0.07244536408934982,0.046187703566226014,0.012455631101866881,True
+vpa_notch,GSE293296,Prenatal valproate,other,autism_associated,mouse,False,log_tx_len,6026,0.0562787544502492,-0.1303879768246404,0.014096083447364972,True
+vpa_notch,GSE293296,Prenatal valproate,other,autism_associated,mouse,False,abs_delta,6026,0.04451810107767038,0.01364624789277152,0.004058193849534936,True
+cdkl5_abe1,GSE325168,CDKL5 deficiency disorder,causal,autism_associated,human,True,log_span,11968,0.5386819471512697,-0.09041013254499962,0.006489176047521371,True
+cdkl5_abe1,GSE325168,CDKL5 deficiency disorder,causal,autism_associated,human,True,loeuf,11731,0.5380387731695752,0.002032221180193609,0.007372334992098807,True
+cdkl5_abe1,GSE325168,CDKL5 deficiency disorder,causal,autism_associated,human,True,sfari_score,11968,0.5398546358487942,-0.04305369286265309,0.0051204159435093025,True
+cdkl5_abe1,GSE325168,CDKL5 deficiency disorder,causal,autism_associated,human,True,fmrp_target,8425,0.5482195456091613,0.011899977247090004,0.0076238683611626395,True
+cdkl5_abe1,GSE325168,CDKL5 deficiency disorder,causal,autism_associated,human,True,mecp2_repressed,8425,0.555019326606053,-0.02467685620960817,0.005685092333761453,True
+cdkl5_abe1,GSE325168,CDKL5 deficiency disorder,causal,autism_associated,human,True,chd8_target,11968,0.5359421411333941,0.05942044401292926,0.006980994576089828,True
+cdkl5_abe1,GSE325168,CDKL5 deficiency disorder,causal,autism_associated,human,True,syngo_any,11968,0.5376959059277377,-0.021843741747347635,0.006381558287668345,True
+cdkl5_abe1,GSE325168,CDKL5 deficiency disorder,causal,autism_associated,human,True,spec_exc,10085,0.5462193153640709,2.8157811298960292e-05,0.007816003423477732,True
+cdkl5_abe1,GSE325168,CDKL5 deficiency disorder,causal,autism_associated,human,True,spec_inh,10085,0.5463671344257514,-0.015134214049799692,0.007319030203818162,True
+cdkl5_abe1,GSE325168,CDKL5 deficiency disorder,causal,autism_associated,human,True,spec_astro,10085,0.547598046864179,-0.033979940833628285,0.006707108360478915,True
+cdkl5_abe1,GSE325168,CDKL5 deficiency disorder,causal,autism_associated,human,True,spec_oligo,10085,0.5487538340427811,0.04939652759769165,0.0077200162103975584,True
+cdkl5_abe1,GSE325168,CDKL5 deficiency disorder,causal,autism_associated,human,True,spec_micro,10085,0.5457957373669641,-0.015765255399983868,0.008422090621434128,True
+cdkl5_abe1,GSE325168,CDKL5 deficiency disorder,causal,autism_associated,human,True,gc,11966,0.5131059007055853,0.11267587265363219,0.005678047307930158,True
+cdkl5_abe1,GSE325168,CDKL5 deficiency disorder,causal,autism_associated,human,True,log_tx_len,11968,0.5358258690725277,-0.056172220525446376,0.006590587643210337,True
+cdkl5_abe1,GSE325168,CDKL5 deficiency disorder,causal,autism_associated,human,True,abs_delta,11968,0.6447220006239263,-0.08307525712262077,0.002635829688794649,True
+tsc2_eft508,GSE277844,Tuberous sclerosis (TSC2),pharmacological,autism_associated,human,True,log_span,4147,-0.0165961116556729,0.0045490099827677705,0.004119237273706828,True
+tsc2_eft508,GSE277844,Tuberous sclerosis (TSC2),pharmacological,autism_associated,human,True,loeuf,4050,-0.016729022334593897,-4.046497346362603e-05,0.004479427927154326,True
+tsc2_eft508,GSE277844,Tuberous sclerosis (TSC2),pharmacological,autism_associated,human,True,sfari_score,4147,-0.017208149166679922,-0.004226784173814389,0.005968237713310366,True
+tsc2_eft508,GSE277844,Tuberous sclerosis (TSC2),pharmacological,autism_associated,human,True,fmrp_target,2926,-0.018055597246470437,0.0036105966760108946,0.00563823035683691,True
+tsc2_eft508,GSE277844,Tuberous sclerosis (TSC2),pharmacological,autism_associated,human,True,mecp2_repressed,2926,-0.018252444753989728,-0.0004382851248451933,0.0051485215630265,True
+tsc2_eft508,GSE277844,Tuberous sclerosis (TSC2),pharmacological,autism_associated,human,True,chd8_target,4147,-0.022162414277755726,-0.016183653050754747,0.008872260301026913,True
+tsc2_eft508,GSE277844,Tuberous sclerosis (TSC2),pharmacological,autism_associated,human,True,syngo_any,4147,-0.016700366308936947,0.0015147222296934802,0.004251957881644593,True
+tsc2_eft508,GSE277844,Tuberous sclerosis (TSC2),pharmacological,autism_associated,human,True,spec_exc,3391,-0.01697784464510318,-0.0012772595475047596,0.004443093474347437,True
+tsc2_eft508,GSE277844,Tuberous sclerosis (TSC2),pharmacological,autism_associated,human,True,spec_inh,3391,-0.016801881287244105,0.0020826628105675136,0.004331424982572059,True
+tsc2_eft508,GSE277844,Tuberous sclerosis (TSC2),pharmacological,autism_associated,human,True,spec_astro,3391,-0.01685315575502488,0.0012439639056168736,0.005054225869516582,True
+tsc2_eft508,GSE277844,Tuberous sclerosis (TSC2),pharmacological,autism_associated,human,True,spec_oligo,3391,-0.016818597295579853,0.0006257031447133227,0.004908401153069738,True
+tsc2_eft508,GSE277844,Tuberous sclerosis (TSC2),pharmacological,autism_associated,human,True,spec_micro,3391,-0.016844328221485478,-0.0006980569906016666,0.004084658932717724,True
+tsc2_eft508,GSE277844,Tuberous sclerosis (TSC2),pharmacological,autism_associated,human,True,gc,4147,-0.015798987769550583,-0.006901006777545702,0.004423470592234473,True
+tsc2_eft508,GSE277844,Tuberous sclerosis (TSC2),pharmacological,autism_associated,human,True,log_tx_len,4147,-0.016252605852498776,0.0062797833016179465,0.004389344092332075,True
+tsc2_eft508,GSE277844,Tuberous sclerosis (TSC2),pharmacological,autism_associated,human,True,abs_delta,4147,-0.01976064219715187,0.001517716262387117,0.002131044324249631,True
+tsc1_rapa,GSE239412,Tuberous sclerosis (TSC1),pharmacological,autism_associated,human,True,log_span,10187,0.03704211851114447,-0.0028221208529436645,0.001949916663939348,True
+tsc1_rapa,GSE239412,Tuberous sclerosis (TSC1),pharmacological,autism_associated,human,True,loeuf,10034,0.036526764462483124,0.0010285777527851033,0.002113008829686516,True
+tsc1_rapa,GSE239412,Tuberous sclerosis (TSC1),pharmacological,autism_associated,human,True,sfari_score,10187,0.036760512344971526,-0.0023954164647585286,0.0021878920865911378,True
+tsc1_rapa,GSE239412,Tuberous sclerosis (TSC1),pharmacological,autism_associated,human,True,fmrp_target,7460,0.03634312361858221,0.0012089538803893066,0.0024735185138236447,True
+tsc1_rapa,GSE239412,Tuberous sclerosis (TSC1),pharmacological,autism_associated,human,True,mecp2_repressed,7460,0.036283039838260006,0.00026157520021863047,0.0019128283671929198,True
+tsc1_rapa,GSE239412,Tuberous sclerosis (TSC1),pharmacological,autism_associated,human,True,chd8_target,10187,0.03772172974024586,0.0038634894682125576,0.002599174720567184,True
+tsc1_rapa,GSE239412,Tuberous sclerosis (TSC1),pharmacological,autism_associated,human,True,syngo_any,10187,0.036911734595042475,-0.001944704037231393,0.0019664311632936827,True
+tsc1_rapa,GSE239412,Tuberous sclerosis (TSC1),pharmacological,autism_associated,human,True,spec_exc,9152,0.03749707025060088,-0.00029761073356088794,0.001874580047614822,True
+tsc1_rapa,GSE239412,Tuberous sclerosis (TSC1),pharmacological,autism_associated,human,True,spec_inh,9152,0.037248280331930284,-0.0022920740238597543,0.0017843834047479266,True
+tsc1_rapa,GSE239412,Tuberous sclerosis (TSC1),pharmacological,autism_associated,human,True,spec_astro,9152,0.03754703934743989,-4.002135452549156e-05,0.0015240898973257779,True
+tsc1_rapa,GSE239412,Tuberous sclerosis (TSC1),pharmacological,autism_associated,human,True,spec_oligo,9152,0.03859063727001849,0.0058683116114466105,0.0021510891083578133,True
+tsc1_rapa,GSE239412,Tuberous sclerosis (TSC1),pharmacological,autism_associated,human,True,spec_micro,9152,0.037452191259444295,0.0006654142394605842,0.0016570820894801998,True
+tsc1_rapa,GSE239412,Tuberous sclerosis (TSC1),pharmacological,autism_associated,human,True,gc,10186,0.03522494966823567,0.00891347950035207,0.0021596125592017305,True
+tsc1_rapa,GSE239412,Tuberous sclerosis (TSC1),pharmacological,autism_associated,human,True,log_tx_len,10187,0.03681748056659751,-0.0001608355219366564,0.0020470784726769973,True
+tsc1_rapa,GSE239412,Tuberous sclerosis (TSC1),pharmacological,autism_associated,human,True,abs_delta,10187,0.056869107513027074,-0.010321492396673944,0.0010951624826249081,True
+ds_saha,GSE328496,Down syndrome,pharmacological,other_ndd,mouse,False,log_span,3584,0.1573669261852354,0.11831999534369878,0.016543821204193024,True
+ds_saha,GSE328496,Down syndrome,pharmacological,other_ndd,mouse,False,loeuf,2928,0.16491559764615032,0.09079521797544435,0.021315658096210346,True
+ds_saha,GSE328496,Down syndrome,pharmacological,other_ndd,mouse,False,sfari_score,2986,0.1675664555269885,-0.030487076795254118,0.02190530838816522,True
+ds_saha,GSE328496,Down syndrome,pharmacological,other_ndd,mouse,False,fmrp_target,2483,0.14880684836794336,-0.09402934582651265,0.02362701863619405,True
+ds_saha,GSE328496,Down syndrome,pharmacological,other_ndd,mouse,False,mecp2_repressed,2483,0.15419261362305398,0.027376731093746116,0.01759208274692422,True
+ds_saha,GSE328496,Down syndrome,pharmacological,other_ndd,mouse,False,chd8_target,2986,0.17383310950309827,0.019979256108277846,0.03831609579553615,True
+ds_saha,GSE328496,Down syndrome,pharmacological,other_ndd,mouse,False,syngo_any,2986,0.1664541657556606,-0.04883258783526514,0.021807817039678035,True
+ds_saha,GSE328496,Down syndrome,pharmacological,other_ndd,mouse,False,spec_exc,2777,0.18573283300763907,-0.03906790065076446,0.01920825609572023,True
+ds_saha,GSE328496,Down syndrome,pharmacological,other_ndd,mouse,False,spec_inh,2777,0.19121292669313036,-0.0014541776328111178,0.019986616180216216,True
+ds_saha,GSE328496,Down syndrome,pharmacological,other_ndd,mouse,False,spec_astro,2777,0.19161536324049785,-0.003815582848223704,0.018387056050304964,True
+ds_saha,GSE328496,Down syndrome,pharmacological,other_ndd,mouse,False,spec_oligo,2777,0.1895540793242325,0.02349821063084003,0.01696052993328934,True
+ds_saha,GSE328496,Down syndrome,pharmacological,other_ndd,mouse,False,spec_micro,2777,0.19157562606476997,-0.0004694297654178401,0.01570463952207575,True
+ds_saha,GSE328496,Down syndrome,pharmacological,other_ndd,mouse,False,gc,3583,0.15967573199635124,-0.15932617993796316,0.01671364019937254,True
+ds_saha,GSE328496,Down syndrome,pharmacological,other_ndd,mouse,False,log_tx_len,3584,0.15948505742842292,-0.005308060660335402,0.022669945299124795,True
+ds_saha,GSE328496,Down syndrome,pharmacological,other_ndd,mouse,False,abs_delta,3584,0.10784277400117806,0.08344557610616421,0.007651698712116709,True
+sgs_aso30,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,log_span,5035,-0.33268407760835145,-0.02125262942187939,0.011854631361310717,True
+sgs_aso30,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,loeuf,4880,-0.330983090154247,0.0032035907788175574,0.012235700124527606,True
+sgs_aso30,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,sfari_score,5035,-0.333247203591558,-0.041488909325373614,0.014165022223060595,True
+sgs_aso30,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,fmrp_target,3518,-0.33318614564858035,-0.016107216934846343,0.016214937713722535,True
+sgs_aso30,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,mecp2_repressed,3518,-0.33254718409502493,-0.008894392525005507,0.01468464226320422,True
+sgs_aso30,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,chd8_target,5035,-0.33071070861953505,0.009616452292150352,0.012104960952556644,True
+sgs_aso30,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,syngo_any,5035,-0.33176464669801303,-0.026413415390593074,0.013061955076813772,True
+sgs_aso30,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,spec_exc,4110,-0.3324569946362948,-0.005564217528696154,0.012827435000465065,True
+sgs_aso30,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,spec_inh,4110,-0.33170123618324715,0.005262542505632777,0.013017848567632656,True
+sgs_aso30,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,spec_astro,4110,-0.3319557803063047,-0.01276243779753196,0.013159571507490872,True
+sgs_aso30,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,spec_oligo,4110,-0.33209907395071475,0.021812675885340204,0.01284511274203106,True
+sgs_aso30,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,spec_micro,4110,-0.3307971331004354,-0.019766168854192946,0.01228195247571053,True
+sgs_aso30,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,gc,5034,-0.33127114160482285,0.002791818955001112,0.011678373934777414,True
+sgs_aso30,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,log_tx_len,5035,-0.33108563379514727,-0.0010438039144744777,0.012261712527918394,True
+sgs_aso30,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,abs_delta,5035,-0.2828936957243151,-0.09068230247475803,0.010440825121908566,True
+sgs_aso50,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,log_span,3424,-0.37915779180262443,-0.03788347046355763,0.013235691351313862,True
+sgs_aso50,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,loeuf,3316,-0.37937881210739954,-0.001191260436432046,0.01334133118835343,True
+sgs_aso50,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,sfari_score,3424,-0.3779193437047102,-0.022679899551624784,0.014344396822146645,True
+sgs_aso50,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,fmrp_target,2400,-0.3784987268735285,0.0017424842014586053,0.014656751237170786,True
+sgs_aso50,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,mecp2_repressed,2400,-0.37828129382873993,-0.006222178994483342,0.014090114314306559,True
+sgs_aso50,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,chd8_target,3424,-0.3767167530369155,0.007496085208774891,0.013201930044310639,True
+sgs_aso50,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,syngo_any,3424,-0.3769852425534493,-0.027185884664458315,0.013746428140533794,True
+sgs_aso50,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,spec_exc,2781,-0.3911518898635203,0.004965247844245658,0.014193113778121486,True
+sgs_aso50,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,spec_inh,2781,-0.3893110594798134,0.021299768228192205,0.014140281707847502,True
+sgs_aso50,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,spec_astro,2781,-0.3913503587615556,-0.018311729846604567,0.015883375904416575,True
+sgs_aso50,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,spec_oligo,2781,-0.39139633686160435,0.009549919537894278,0.01415444478993203,True
+sgs_aso50,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,spec_micro,2781,-0.38985508867961294,-0.01999175083325493,0.013938362873820944,True
+sgs_aso50,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,gc,3423,-0.37797816014031094,0.016396047641669506,0.012998679290853386,True
+sgs_aso50,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,log_tx_len,3424,-0.37741477969639353,-0.010847530136789886,0.013066988095655582,True
+sgs_aso50,GSE315664,Schinzel-Giedion syndrome (SETBP1),causal,autism_associated,human,False,abs_delta,3424,-0.3188554937289946,-0.14905426502654892,0.011015902868232527,True
+ds_tofa_hip,GSE272694,Down syndrome,pharmacological,other_ndd,mouse,False,log_span,5065,0.27524295961127926,0.030992003100402662,0.011945238023064535,True
+ds_tofa_hip,GSE272694,Down syndrome,pharmacological,other_ndd,mouse,False,loeuf,4621,0.2769852241713126,-0.06469927632210944,0.01191982883199205,True
+ds_tofa_hip,GSE272694,Down syndrome,pharmacological,other_ndd,mouse,False,sfari_score,4694,0.27788033863969275,0.0015290331429580134,0.010231806048455248,True
+ds_tofa_hip,GSE272694,Down syndrome,pharmacological,other_ndd,mouse,False,fmrp_target,3793,0.2532727461543961,0.021592286546477817,0.011420059586928488,True
+ds_tofa_hip,GSE272694,Down syndrome,pharmacological,other_ndd,mouse,False,mecp2_repressed,3793,0.2556772795626812,-0.0029242336029116638,0.011411698895346536,True
+ds_tofa_hip,GSE272694,Down syndrome,pharmacological,other_ndd,mouse,False,chd8_target,4694,0.27863754684377356,-0.007182368596567095,0.010956442154224498,True
+ds_tofa_hip,GSE272694,Down syndrome,pharmacological,other_ndd,mouse,False,syngo_any,4694,0.2751022379992994,0.029903436431886577,0.0107332817955079,True
+ds_tofa_hip,GSE272694,Down syndrome,pharmacological,other_ndd,mouse,False,spec_exc,4613,0.2877547231930616,0.0608649346827356,0.011943238398169194,True
+ds_tofa_hip,GSE272694,Down syndrome,pharmacological,other_ndd,mouse,False,spec_inh,4613,0.2851955382351622,0.06567814580483898,0.011405025989508918,True
+ds_tofa_hip,GSE272694,Down syndrome,pharmacological,other_ndd,mouse,False,spec_astro,4613,0.2850037187568359,-0.03348428102552361,0.009811801380629174,True
+ds_tofa_hip,GSE272694,Down syndrome,pharmacological,other_ndd,mouse,False,spec_oligo,4613,0.28030013350189736,0.0011624484895268884,0.011094322294216802,True
+ds_tofa_hip,GSE272694,Down syndrome,pharmacological,other_ndd,mouse,False,spec_micro,4613,0.2809101392652992,-0.025637221386985865,0.01209449592847861,True
+ds_tofa_hip,GSE272694,Down syndrome,pharmacological,other_ndd,mouse,False,gc,5065,0.2766098216198461,-0.01908853769893253,0.012057668079241825,True
+ds_tofa_hip,GSE272694,Down syndrome,pharmacological,other_ndd,mouse,False,log_tx_len,5065,0.2740161555633172,0.05492004645000855,0.011749308346535876,True
+ds_tofa_hip,GSE272694,Down syndrome,pharmacological,other_ndd,mouse,False,abs_delta,5065,0.3367506984100509,-0.0402361888151667,0.0036989035767811887,True
+ds_choline_bfcn,GSE246245,Down syndrome,other,other_ndd,mouse,False,log_span,429,0.6613598296425073,-0.028522596253227183,0.04469803618072568,True
+ds_choline_bfcn,GSE246245,Down syndrome,other,other_ndd,mouse,False,loeuf,378,0.645810589748421,0.047965535598360164,0.04823768583031139,True
+ds_choline_bfcn,GSE246245,Down syndrome,other,other_ndd,mouse,False,sfari_score,387,0.6679844103279701,-0.020604852693401614,0.03867769403630425,True
+ds_choline_bfcn,GSE246245,Down syndrome,other,other_ndd,mouse,False,fmrp_target,317,0.7227267463926512,-0.022158202845603114,0.05025063838015187,True
+ds_choline_bfcn,GSE246245,Down syndrome,other,other_ndd,mouse,False,mecp2_repressed,317,0.7234522793426756,-0.0075795319990367704,0.053957694339137136,True
+ds_choline_bfcn,GSE246245,Down syndrome,other,other_ndd,mouse,False,chd8_target,387,0.6672777871745004,0.007154285220830355,0.06019702690548875,True
+ds_choline_bfcn,GSE246245,Down syndrome,other,other_ndd,mouse,False,syngo_any,387,0.6677788277302297,0.014847604043083206,0.05455937108180727,True
+ds_choline_bfcn,GSE246245,Down syndrome,other,other_ndd,mouse,False,spec_exc,386,0.674127366255142,0.1022988024304087,0.04604540174107148,True
+ds_choline_bfcn,GSE246245,Down syndrome,other,other_ndd,mouse,False,spec_inh,386,0.6651514846511207,-0.03919237200328475,0.044709795887375954,True
+ds_choline_bfcn,GSE246245,Down syndrome,other,other_ndd,mouse,False,spec_astro,386,0.6666507706764033,0.016123102121918552,0.04165515990027941,True
+ds_choline_bfcn,GSE246245,Down syndrome,other,other_ndd,mouse,False,spec_oligo,386,0.6665566312427761,0.013041581036358095,0.0441499697639678,True
+ds_choline_bfcn,GSE246245,Down syndrome,other,other_ndd,mouse,False,spec_micro,386,0.6647546787911299,-0.088666497253392,0.0422770859295736,True
+ds_choline_bfcn,GSE246245,Down syndrome,other,other_ndd,mouse,False,gc,429,0.6620512754670858,0.0866493886430366,0.048331689546803926,True
+ds_choline_bfcn,GSE246245,Down syndrome,other,other_ndd,mouse,False,log_tx_len,429,0.6638567791092832,0.07428690607280784,0.037542785205539005,True
+ds_choline_bfcn,GSE246245,Down syndrome,other,other_ndd,mouse,False,abs_delta,429,0.6567025148251564,0.018529451916147143,0.025859315187117628,True
+depdc5_rapa_diff,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,log_span,9343,0.5279272566599258,-0.1225778830489426,0.009724607085711505,True
+depdc5_rapa_diff,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,loeuf,9131,0.5136724132825135,-0.0068603826181103614,0.010044033823019802,True
+depdc5_rapa_diff,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,sfari_score,9343,0.5121580077738755,0.001214254162453573,0.008440479881701164,True
+depdc5_rapa_diff,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,fmrp_target,6535,0.5396445307439076,0.0443457602050684,0.011034396473948783,True
+depdc5_rapa_diff,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,mecp2_repressed,6535,0.5443855744735359,-0.04133699307900607,0.010943491520552337,True
+depdc5_rapa_diff,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,chd8_target,9343,0.5117369895909385,0.008490628251632193,0.009463707894775995,True
+depdc5_rapa_diff,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,syngo_any,9343,0.510955014726367,0.0788394355504394,0.009443026939121598,True
+depdc5_rapa_diff,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,spec_exc,7739,0.5284884922522284,0.006622445956452824,0.01246536167375614,True
+depdc5_rapa_diff,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,spec_inh,7739,0.5183863840561693,0.11859266098917344,0.009897952549049606,True
+depdc5_rapa_diff,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,spec_astro,7739,0.5323999644542223,-0.04357587595620156,0.010183277744195621,True
+depdc5_rapa_diff,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,spec_oligo,7739,0.5282751350082313,0.00714962936650094,0.010545779622775425,True
+depdc5_rapa_diff,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,spec_micro,7739,0.5286763071362744,-0.038102620025149206,0.010081523914285847,True
+depdc5_rapa_diff,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,gc,9343,0.5705734373903639,0.2704335172091525,0.011511071452016873,True
+depdc5_rapa_diff,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,log_tx_len,9343,0.5248996337104637,-0.1597716054658342,0.00969649679263828,True
+depdc5_rapa_diff,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,abs_delta,9343,0.5531324518134352,-0.03416516602853648,0.003273335695706375,True
+depdc5_rapa_npc,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,log_span,6732,0.145400236560392,-0.015076859849809096,0.015510180150699219,True
+depdc5_rapa_npc,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,loeuf,6570,0.14699696114472027,0.056560872263833294,0.015110271263886553,True
+depdc5_rapa_npc,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,sfari_score,6732,0.15147578193388336,-0.040534210443368954,0.012801731851983128,True
+depdc5_rapa_npc,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,fmrp_target,4686,0.15026403327039986,-0.06432975174414664,0.016148259213821237,True
+depdc5_rapa_npc,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,mecp2_repressed,4686,0.14253000365844518,-0.05356901881238828,0.020131773623307,True
+depdc5_rapa_npc,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,chd8_target,6732,0.14457583295026322,-0.023385116168444377,0.01684304556088713,True
+depdc5_rapa_npc,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,syngo_any,6732,0.15224270211047275,-0.0838917525300165,0.015053615979327988,True
+depdc5_rapa_npc,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,spec_exc,5598,0.14158467451778398,0.008871084674739467,0.019349692630959005,True
+depdc5_rapa_npc,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,spec_inh,5598,0.14039720806332814,0.01579521224716546,0.017606137216756728,True
+depdc5_rapa_npc,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,spec_astro,5598,0.14445302319659664,-0.11114655324687493,0.019231777769879953,True
+depdc5_rapa_npc,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,spec_oligo,5598,0.157634047414026,0.12404221780577968,0.01761564245661392,True
+depdc5_rapa_npc,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,spec_micro,5598,0.14401843091970915,-0.05883393839612813,0.018757985216119828,True
+depdc5_rapa_npc,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,gc,6732,0.13712778288279484,-0.1185643300899959,0.018091580837050897,True
+depdc5_rapa_npc,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,log_tx_len,6732,0.14427266556625548,-0.022340673041484262,0.015453060947763005,True
+depdc5_rapa_npc,GSE240337,DEPDC5-related epilepsy,pharmacological,autism_associated,human,True,abs_delta,6732,0.1364554361212909,0.027360459718648485,0.004588633300120497,True
+satb2_aav,GSE244285,SATB2-associated syndrome,causal,autism_associated,mouse,False,log_span,10441,0.6779454314120047,-0.0013889892894693155,0.002681228562759347,True
+satb2_aav,GSE244285,SATB2-associated syndrome,causal,autism_associated,mouse,False,loeuf,9533,0.6777362748024647,0.003534936826487858,0.00303224511253648,True
+satb2_aav,GSE244285,SATB2-associated syndrome,causal,autism_associated,mouse,False,sfari_score,9675,0.6777747975397543,-0.004405093377732937,0.0028911664033938115,True
+satb2_aav,GSE244285,SATB2-associated syndrome,causal,autism_associated,mouse,False,fmrp_target,7732,0.6788406827527296,-0.006825725934623077,0.003391466122820983,True
+satb2_aav,GSE244285,SATB2-associated syndrome,causal,autism_associated,mouse,False,mecp2_repressed,7732,0.6790743732216916,3.203792218441889e-05,0.002515298679468732,True
+satb2_aav,GSE244285,SATB2-associated syndrome,causal,autism_associated,mouse,False,chd8_target,9675,0.6776562285037911,-0.0011880535333791587,0.0031431340256013475,True
+satb2_aav,GSE244285,SATB2-associated syndrome,causal,autism_associated,mouse,False,syngo_any,9675,0.6779128995088124,-0.0039793172542451115,0.002786442761300436,True
+satb2_aav,GSE244285,SATB2-associated syndrome,causal,autism_associated,mouse,False,spec_exc,9715,0.677467994389937,-0.005316326625081456,0.002600089231252974,True
+satb2_aav,GSE244285,SATB2-associated syndrome,causal,autism_associated,mouse,False,spec_inh,9715,0.6772075739986824,-0.0014933366859999728,0.0026220402084406852,True
+satb2_aav,GSE244285,SATB2-associated syndrome,causal,autism_associated,mouse,False,spec_astro,9715,0.6772758661250796,0.0005716080800107988,0.0025958629693132876,True
+satb2_aav,GSE244285,SATB2-associated syndrome,causal,autism_associated,mouse,False,spec_oligo,9715,0.6772080165653075,-0.0016296163369818194,0.002759013276079833,True
+satb2_aav,GSE244285,SATB2-associated syndrome,causal,autism_associated,mouse,False,spec_micro,9715,0.6773106158114109,0.004177641900726086,0.002782664620463236,True
+satb2_aav,GSE244285,SATB2-associated syndrome,causal,autism_associated,mouse,False,gc,10440,0.6777601134549941,0.000993439677801547,0.002809274586694626,True
+satb2_aav,GSE244285,SATB2-associated syndrome,causal,autism_associated,mouse,False,log_tx_len,10441,0.6778341043812196,-0.0014666867306872167,0.0030417586589361807,True
+satb2_aav,GSE244285,SATB2-associated syndrome,causal,autism_associated,mouse,False,abs_delta,10441,0.6504280807334731,0.02121979529854874,0.002290768801937889,True
+ds_brwd1_f,GSE210117,Down syndrome,causal,other_ndd,mouse,False,log_span,1589,0.18851673807406058,-0.001794294172209316,0.01031850080499479,True
+ds_brwd1_f,GSE210117,Down syndrome,causal,other_ndd,mouse,False,loeuf,1458,0.18711702119077098,-0.007411492715811022,0.010256272115963078,True
+ds_brwd1_f,GSE210117,Down syndrome,causal,other_ndd,mouse,False,sfari_score,1475,0.18735977543049684,0.002651025484254402,0.008557499007396724,True
+ds_brwd1_f,GSE210117,Down syndrome,causal,other_ndd,mouse,False,fmrp_target,1242,0.1903404977650236,0.004055345822267144,0.009152588240183678,True
+ds_brwd1_f,GSE210117,Down syndrome,causal,other_ndd,mouse,False,mecp2_repressed,1242,0.19074060825855335,-4.175329330647684e-05,0.010938437148869898,True
+ds_brwd1_f,GSE210117,Down syndrome,causal,other_ndd,mouse,False,chd8_target,1475,0.19003749862791092,-0.01156424177184767,0.009113361382334307,True
+ds_brwd1_f,GSE210117,Down syndrome,causal,other_ndd,mouse,False,syngo_any,1475,0.18756467512364153,-0.002636447162766598,0.010526098939333572,True
+ds_brwd1_f,GSE210117,Down syndrome,causal,other_ndd,mouse,False,spec_exc,1474,0.1907038817659009,-0.009786498265937131,0.012658928623818948,True
+ds_brwd1_f,GSE210117,Down syndrome,causal,other_ndd,mouse,False,spec_inh,1474,0.19430731219651426,-0.028076873092909634,0.01185904056421233,True
+ds_brwd1_f,GSE210117,Down syndrome,causal,other_ndd,mouse,False,spec_astro,1474,0.19327104985781718,0.021832313258215587,0.014964633289019915,True
+ds_brwd1_f,GSE210117,Down syndrome,causal,other_ndd,mouse,False,spec_oligo,1474,0.1910775654701165,-0.007723262900768017,0.01157117239276624,True
+ds_brwd1_f,GSE210117,Down syndrome,causal,other_ndd,mouse,False,spec_micro,1474,0.19099937785246865,0.02746953395409232,0.011413964946795169,True
+ds_brwd1_f,GSE210117,Down syndrome,causal,other_ndd,mouse,False,gc,1589,0.19112905834584482,0.01536888784486746,0.012662339942922185,True
+ds_brwd1_f,GSE210117,Down syndrome,causal,other_ndd,mouse,False,log_tx_len,1589,0.18844697346819803,0.009480631389650884,0.009716745166526328,True
+ds_brwd1_f,GSE210117,Down syndrome,causal,other_ndd,mouse,False,abs_delta,1589,0.21680738255395557,-0.010525783085226757,0.003256407340282004,True
+foxg1_crispra,GSE275547,FOXG1 syndrome,causal,autism_associated,human,True,log_span,11464,-0.00488026086340078,-0.008372467130781384,0.0020988095927644804,True
+foxg1_crispra,GSE275547,FOXG1 syndrome,causal,autism_associated,human,True,loeuf,11249,-0.004937420960950872,0.008562637587986817,0.0025052589536784164,True
+foxg1_crispra,GSE275547,FOXG1 syndrome,causal,autism_associated,human,True,sfari_score,11464,-0.0064660493118918515,-0.0005350490114233825,0.0019608355440481192,True
+foxg1_crispra,GSE275547,FOXG1 syndrome,causal,autism_associated,human,True,fmrp_target,8138,-0.008636670864458497,-0.0003313473481567172,0.0023024584594059333,True
+foxg1_crispra,GSE275547,FOXG1 syndrome,causal,autism_associated,human,True,mecp2_repressed,8138,-0.008144841665339497,-0.0026709339035675544,0.0019607582772795448,True
+foxg1_crispra,GSE275547,FOXG1 syndrome,causal,autism_associated,human,True,chd8_target,11464,-0.006199376216532193,0.004025087074679289,0.0024977677803697494,True
+foxg1_crispra,GSE275547,FOXG1 syndrome,causal,autism_associated,human,True,syngo_any,11464,-0.0062393588395496385,-0.0018268723344283255,0.0019575556524277764,True
+foxg1_crispra,GSE275547,FOXG1 syndrome,causal,autism_associated,human,True,spec_exc,9670,-0.008584391881756583,0.004704287285275887,0.0022967693902713505,True
+foxg1_crispra,GSE275547,FOXG1 syndrome,causal,autism_associated,human,True,spec_inh,9670,-0.009075333489798103,0.0030344522330797647,0.0021139008386794086,True
+foxg1_crispra,GSE275547,FOXG1 syndrome,causal,autism_associated,human,True,spec_astro,9670,-0.009189801567249661,-0.00011521837576742604,0.0019029855237646057,True
+foxg1_crispra,GSE275547,FOXG1 syndrome,causal,autism_associated,human,True,spec_oligo,9670,-0.009232492946517705,-0.0019702130411386183,0.0021847100155548815,True
+foxg1_crispra,GSE275547,FOXG1 syndrome,causal,autism_associated,human,True,spec_micro,9670,-0.00919441962328381,-0.00022129215366560373,0.0020327190543596337,True
+foxg1_crispra,GSE275547,FOXG1 syndrome,causal,autism_associated,human,True,gc,11462,-0.006580845606246301,0.0035899980536997908,0.0022375837987942456,True
+foxg1_crispra,GSE275547,FOXG1 syndrome,causal,autism_associated,human,True,log_tx_len,11464,-0.004820695630504385,-0.009630001622126348,0.002544263461472074,True
+foxg1_crispra,GSE275547,FOXG1 syndrome,causal,autism_associated,human,True,abs_delta,11464,0.0016009424103880599,-0.004356422286990162,0.0014225078243602898,True

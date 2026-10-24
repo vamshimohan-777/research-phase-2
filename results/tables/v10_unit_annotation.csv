@@ -1,0 +1,436 @@
+gse,gsm,arm,title,unit,unit_type
+GSE135131,GSM4447519,H,RNA-seq_L1-CTRL-1,H:L1_CTRL,isogenic edits in several lines
+GSE135131,GSM4447520,H,RNA-seq_L1-CTRL-2,H:L1_CTRL,isogenic edits in several lines
+GSE135131,GSM4447531,H,RNA-seq_L2-CTRL-1,H:L2_CTRL,isogenic edits in several lines
+GSE135131,GSM4447532,H,RNA-seq_L2-CTRL-2,H:L2_CTRL,isogenic edits in several lines
+GSE135131,GSM4447543,H,RNA-seq_L3-CTRL-1,H:L3_CTRL,isogenic edits in several lines
+GSE135131,GSM4447544,H,RNA-seq_L3-CTRL-2,H:L3_CTRL,isogenic edits in several lines
+GSE135131,GSM4447554,H,RNA-seq_L4_CTRL_1,H:L4_CTRL,isogenic edits in several lines
+GSE135131,GSM4447555,H,RNA-seq_L4_CTRL_2,H:L4_CTRL,isogenic edits in several lines
+GSE135131,GSM4447517,D,RNA-seq_L1-CH-1,D:L1_CH,isogenic edits in several lines
+GSE135131,GSM4447518,D,RNA-seq_L1-CH-2,D:L1_CH,isogenic edits in several lines
+GSE135131,GSM4447529,D,RNA-seq_L2-CH-1,D:L2_CH,isogenic edits in several lines
+GSE135131,GSM4447530,D,RNA-seq_L2-CH-2,D:L2_CH,isogenic edits in several lines
+GSE135131,GSM4447541,D,RNA-seq_L3-CH-1,D:L3_CH,isogenic edits in several lines
+GSE135131,GSM4447542,D,RNA-seq_L3-CH-2,D:L3_CH,isogenic edits in several lines
+GSE135131,GSM4447552,D,RNA-seq_L4-CH-1,D:L4_CH,isogenic edits in several lines
+GSE135131,GSM4447553,D,RNA-seq_L4_CH_2,D:L4_CH,isogenic edits in several lines
+GSE133615,GSM3913259,H,iN_5401_1 RNA-Seq,H:ctl_5401,individuals
+GSE133615,GSM3913266,H,iN_6632_4 RNA-Seq,H:ctl_6632,individuals
+GSE133615,GSM3913267,H,iN_726_1 RNA-Seq,H:ctl_726,individuals
+GSE133615,GSM3913269,H,iN_8738 RNA-Seq,H:ctl_8738,individuals
+GSE133615,GSM3913281,H,5401_1 RNA-Seq,H:ctl_5401,individuals
+GSE133615,GSM3913282,H,6632_4 RNA-Seq,H:ctl_6632,individuals
+GSE133615,GSM3913283,H,726_1 RNA-Seq,H:ctl_726,individuals
+GSE133615,GSM3913284,H,8738_3 RNA-Seq,H:ctl_8738,individuals
+GSE133615,GSM3913263,D,iN_58X3_101_7 RNA-Seq,D:del_58X3,individuals
+GSE133615,GSM3913264,D,iN_58X3_101_8 RNA-Seq,D:del_58X3,individuals
+GSE133615,GSM3913265,D,iN_65X2_101_2 RNA-Seq,D:del_65X2,individuals
+GSE133615,GSM3913268,D,iN_81X16_101_4 RNA-Seq,D:del_81X16,individuals
+GSE133615,GSM3913275,D,14758X3_101_7 RNA-Seq,D:del_58X3,individuals
+GSE133615,GSM3913276,D,14758X3_101_8 RNA-Seq,D:del_58X3,individuals
+GSE133615,GSM3913277,D,14765X2_101_1 RNA-Seq,D:del_65X2,individuals
+GSE133615,GSM3913278,D,14765X2_101_2 RNA-Seq,D:del_65X2,individuals
+GSE133615,GSM3913279,D,14781X16_101_3 RNA-Seq,D:del_81X16,individuals
+GSE133615,GSM3913280,D,14781X16_101_4 RNA-Seq,D:del_81X16,individuals
+GSE208574,GSM6351528,H,Control 1 [IonCode_0110],H:Control 1,individuals
+GSE208574,GSM6351530,H,Control 2 [IonCode_0112],H:Control 2,individuals
+GSE208574,GSM6351536,H,Control 1 [IonCode_0119],H:Control 1,individuals
+GSE208574,GSM6351538,H,Control 1 [IonCode_0121],H:Control 1,individuals
+GSE208574,GSM6351540,H,Control 2 [IonCode_0123],H:Control 2,individuals
+GSE208574,GSM6351527,D,Proband 1 [IonCode_0109],D:Proband 1,individuals
+GSE208574,GSM6351529,D,Proband 2 [IonCode_0111],D:Proband 2,individuals
+GSE208574,GSM6351532,D,Proband 2 [IonCode_0114],D:Proband 2,individuals
+GSE208574,GSM6351535,D,Proband 1 [IonCode_0118],D:Proband 1,individuals
+GSE208574,GSM6351539,D,Proband 2 [IonCode_0122],D:Proband 2,individuals
+GSE46562,GSM2375461,H,3113C4,H:3113,individuals
+GSE46562,GSM2375462,H,553C2,H:553,individuals
+GSE46562,GSM2375463,H,690C5,H:690,individuals
+GSE46562,GSM2375464,H,iPS1,H:iPS1,individuals
+GSE46562,GSM2375465,H,iPS1_dup,H:iPS1,individuals
+GSE46562,GSM2375466,H,iPSC2_dup,H:iPS,individuals
+GSE46562,GSM2375467,D,1220C2,D:1220,individuals
+GSE46562,GSM2375468,D,1275C9,D:1275,individuals
+GSE46562,GSM2375469,D,22q1110C5,D:22q1110,individuals
+GSE46562,GSM2375470,D,22q1160,D:22q1160,individuals
+GSE46562,GSM2375471,D,22q1130_dup,D:22q1130,individuals
+GSE46562,GSM2375472,D,22q1115_dup,D:22q1115,individuals
+GSE125020,GSM3561317,H,WT126,H:WT126,individuals
+GSE125020,GSM3561318,H,ADRC40,H:ADRC40,individuals
+GSE125020,GSM3561319,H,Cove3,H:Cove3,individuals
+GSE125020,GSM3561320,H,Clay,H:Clay,individuals
+GSE125020,GSM3561321,H,Chap,H:Chap,individuals
+GSE125020,GSM3561322,H,Cent,H:Cent,individuals
+GSE125020,GSM3561323,H,Clue,H:Clue,individuals
+GSE125020,GSM3561324,D,Avid,D:Avid,individuals
+GSE125020,GSM3561325,D,Able,D:Able,individuals
+GSE125020,GSM3561326,D,Apex,D:Apex,individuals
+GSE125020,GSM3561327,D,Acai,D:Acai,individuals
+GSE125020,GSM3561328,D,Arch,D:Arch,individuals
+GSE125020,GSM3561329,D,Aqua,D:Aqua,individuals
+GSE125020,GSM3561330,D,Aero,D:Aero,individuals
+GSE125020,GSM3561331,D,Ahoy,D:Ahoy,individuals
+GSE102741,GSM2745899,H,Control 1,H:1134,individuals
+GSE102741,GSM2745900,H,Control 2,H:1137,individuals
+GSE102741,GSM2745901,H,Control 3,H:1290,individuals
+GSE102741,GSM2745902,H,Control 4,H:1389,individuals
+GSE102741,GSM2745903,H,Control 5,H:1474,individuals
+GSE102741,GSM2745904,H,Control 6,H:1504,individuals
+GSE102741,GSM2745905,H,Control 7,H:1512,individuals
+GSE102741,GSM2745906,H,Control 8,H:1532,individuals
+GSE102741,GSM2745907,H,Control 9,H:1550,individuals
+GSE102741,GSM2745908,H,Control 10,H:1581,individuals
+GSE102741,GSM2745909,H,Control 11,H:1877,individuals
+GSE102741,GSM2745910,H,Control 12,H:1878,individuals
+GSE102741,GSM2745911,H,Control 13,H:1963,individuals
+GSE102741,GSM2745912,H,Control 14,H:1964,individuals
+GSE102741,GSM2745913,H,Control 15,H:2002,individuals
+GSE102741,GSM2745914,H,Control 16,H:2053,individuals
+GSE102741,GSM2745915,H,Control 17,H:2371,individuals
+GSE102741,GSM2745916,H,Control 18,H:959,individuals
+GSE102741,GSM2745917,H,Control 19,H:1204,individuals
+GSE102741,GSM2745918,H,Control 20,H:1879,individuals
+GSE102741,GSM2745919,H,Control 21,H:1866,individuals
+GSE102741,GSM2745920,H,Control 22,H:1870,individuals
+GSE102741,GSM2745921,H,Control 23,H:1855,individuals
+GSE102741,GSM2745922,H,Control 24,H:822,individuals
+GSE102741,GSM2745923,H,Control 25,H:1287,individuals
+GSE102741,GSM2745924,H,Control 26,H:1868,individuals
+GSE102741,GSM2745925,H,Control 27,H:1282,individuals
+GSE102741,GSM2745926,H,Control 28,H:982,individuals
+GSE102741,GSM2745927,H,Control 29,H:1847,individuals
+GSE102741,GSM2745928,H,Control 30,H:1342,individuals
+GSE102741,GSM2745929,H,Control 31,H:1873,individuals
+GSE102741,GSM2745930,H,Control 32,H:1250,individuals
+GSE102741,GSM2745931,H,Control 33,H:1848,individuals
+GSE102741,GSM2745932,H,Control 34,H:1856,individuals
+GSE102741,GSM2745933,H,Control 35,H:848,individuals
+GSE102741,GSM2745934,H,Control 36,H:1968,individuals
+GSE102741,GSM2745935,H,Control 37,H:2180,individuals
+GSE102741,GSM2745949,H,Control 38,H:1874,individuals
+GSE102741,GSM2745950,H,Control 39,H:1880,individuals
+GSE102741,GSM2745936,D,ASD 1,D:1948,individuals
+GSE102741,GSM2745937,D,ASD 2,D:2239,individuals
+GSE102741,GSM2745938,D,ASD 3,D:2247,individuals
+GSE102741,GSM2745939,D,ASD 4,D:2250,individuals
+GSE102741,GSM2745940,D,ASD 5,D:2251,individuals
+GSE102741,GSM2745941,D,ASD 6,D:2252,individuals
+GSE102741,GSM2745942,D,ASD 7,D:2253,individuals
+GSE102741,GSM2745943,D,ASD 8,D:2255,individuals
+GSE102741,GSM2745944,D,ASD 9,D:2256,individuals
+GSE102741,GSM2745945,D,ASD 10,D:2258,individuals
+GSE102741,GSM2745946,D,ASD 11,D:899,individuals
+GSE102741,GSM2745947,D,ASD 12,D:2248,individuals
+GSE102741,GSM2745948,D,ASD 13,D:2254,individuals
+GSE142670,GSM4237525,H,F5541.cl1,H:F5541,individuals
+GSE142670,GSM4237526,H,F5541.cl2,H:F5541,individuals
+GSE142670,GSM4237527,H,F5541.cl5,H:F5541,individuals
+GSE142670,GSM4237528,H,F5618.cl3,H:F5618,individuals
+GSE142670,GSM4237529,H,F5618.cl6,H:F5618,individuals
+GSE142670,GSM4237530,H,F6119.cl1,H:F6119,individuals
+GSE142670,GSM4237531,H,F6119.cl7,H:F6119,individuals
+GSE142670,GSM4237532,H,F7315.cl4,H:F7315,individuals
+GSE142670,GSM4237533,H,F7315.cl5,H:F7315,individuals
+GSE142670,GSM4237534,H,F7647.cl1,H:F7647,individuals
+GSE142670,GSM4237535,H,F7647.cl2,H:F7647,individuals
+GSE142670,GSM4237536,H,F7647.cl3,H:F7647,individuals
+GSE142670,GSM4237537,H,F7672.cl4,H:F7672,individuals
+GSE142670,GSM4237509,D,F2613.cl1,D:F2613,individuals
+GSE142670,GSM4237510,D,F2613.cl2,D:F2613,individuals
+GSE142670,GSM4237511,D,F2613.cl3,D:F2613,individuals
+GSE142670,GSM4237512,D,F2688.cl4,D:F2688,individuals
+GSE142670,GSM4237513,D,F2688.cl5,D:F2688,individuals
+GSE142670,GSM4237514,D,F2688.cl6,D:F2688,individuals
+GSE142670,GSM4237515,D,F2735.cl1,D:F2735,individuals
+GSE142670,GSM4237516,D,F2735.cl2,D:F2735,individuals
+GSE142670,GSM4237517,D,F2735.cl3,D:F2735,individuals
+GSE142670,GSM4237518,D,F6136.cl1,D:F6136,individuals
+GSE142670,GSM4237519,D,F7511.cl1,D:F7511,individuals
+GSE142670,GSM4237520,D,F7511.cl2,D:F7511,individuals
+GSE142670,GSM4237521,D,F7511.cl3,D:F7511,individuals
+GSE142670,GSM4237522,D,F6281.cl1,D:F6281,individuals
+GSE142670,GSM4237523,D,F6281.cl2,D:F6281,individuals
+GSE142670,GSM4237524,D,F6281.cl4,D:F6281,individuals
+GSE211154,GSM6454294,H,"5334, purkinje cells, control",H:5334,individuals
+GSE211154,GSM6454295,H,"5387, purkinje cells, control",H:5387,individuals
+GSE211154,GSM6454297,H,"5646, purkinje cells, control",H:5646,individuals
+GSE211154,GSM6454298,H,"5669, purkinje cells, control",H:5669,individuals
+GSE211154,GSM6454299,H,"5705, purkinje cells, control",H:5705,individuals
+GSE211154,GSM6454301,H,"5893, purkinje cells, control",H:5893,individuals
+GSE211154,GSM6454306,H,"1158, purkinje cells, control",H:1158,individuals
+GSE211154,GSM6454308,H,"4599, purkinje cells, control",H:4599,individuals
+GSE211154,GSM6454311,H,"5079, purkinje cells, control",H:5079,individuals
+GSE211154,GSM6454312,H,"5113, purkinje cells, control",H:5113,individuals
+GSE211154,GSM6454314,H,"5163, purkinje cells, control",H:5163,individuals
+GSE211154,GSM6454315,H,"5170, purkinje cells, control",H:5170,individuals
+GSE211154,GSM6454321,H,"5391, purkinje cells, control",H:5391,individuals
+GSE211154,GSM6454324,H,"5566, purkinje cells, control",H:5566,individuals
+GSE211154,GSM6454325,H,"5813, purkinje cells, control",H:5813,individuals
+GSE211154,GSM6454327,H,"5889, purkinje cells, control",H:5889,individuals
+GSE211154,GSM6454328,H,"5922, purkinje cells, control",H:5922,individuals
+GSE211154,GSM6454329,H,"5926, purkinje cells, control",H:5926,individuals
+GSE211154,GSM6454330,H,"914, purkinje cells, control",H:914,individuals
+GSE211154,GSM6454292,D,"4849, purkinje cells, autism",D:4849,individuals
+GSE211154,GSM6454293,D,"5115, purkinje cells, autism",D:5115,individuals
+GSE211154,GSM6454296,D,"5565, purkinje cells, autism",D:5565,individuals
+GSE211154,GSM6454300,D,"5841, purkinje cells, autism",D:5841,individuals
+GSE211154,GSM6454302,D,"5940, purkinje cells, autism",D:5940,individuals
+GSE211154,GSM6454303,D,"5945, purkinje cells, autism",D:5945,individuals
+GSE211154,GSM6454304,D,"5978, purkinje cells, autism",D:5978,individuals
+GSE211154,GSM6454305,D,"6033, purkinje cells, autism",D:6033,individuals
+GSE211154,GSM6454307,D,"4334, purkinje cells, autism",D:4334,individuals
+GSE211154,GSM6454309,D,"4999, purkinje cells, autism",D:4999,individuals
+GSE211154,GSM6454310,D,"5027, purkinje cells, autism",D:5027,individuals
+GSE211154,GSM6454313,D,"5144, purkinje cells, autism",D:5144,individuals
+GSE211154,GSM6454316,D,"5176, purkinje cells, autism",D:5176,individuals
+GSE211154,GSM6454317,D,"5278, purkinje cells, autism",D:5278,individuals
+GSE211154,GSM6454318,D,"5294, purkinje cells, autism",D:5294,individuals
+GSE211154,GSM6454319,D,"5297, purkinje cells, autism",D:5297,individuals
+GSE211154,GSM6454320,D,"5308, purkinje cells, autism",D:5308,individuals
+GSE211154,GSM6454322,D,"5403, purkinje cells, autism",D:5403,individuals
+GSE211154,GSM6454323,D,"5419, purkinje cells, autism",D:5419,individuals
+GSE211154,GSM6454326,D,"5878, purkinje cells, autism",D:5878,individuals
+GSE236761,GSM7575132,H,Control_4337 (C1_4337_Poly),H:Control_4337,individuals
+GSE236761,GSM7575134,H,Control_1674 (C2_1674_Poly),H:Control_1674,individuals
+GSE236761,GSM7575136,H,Control_4670 (C3_4670_Poly),H:Control_4670,individuals
+GSE236761,GSM7575138,H,Control_4898 (C4_4898_Poly),H:Control_4898,individuals
+GSE236761,GSM7575120,D,ASD_1349 (A1_1349_Poly),D:ASD_1349,individuals
+GSE236761,GSM7575122,D,ASD_797 (A2_797_Poly),D:ASD_797,individuals
+GSE236761,GSM7575124,D,ASD_4231 (A3_4231_Poly),D:ASD_4231,individuals
+GSE236761,GSM7575126,D,ASD_4721 (A4_4721_Poly),D:ASD_4721,individuals
+GSE236761,GSM7575128,D,ASD_4849 (A5_4849_Poly),D:ASD_4849,individuals
+GSE236761,GSM7575130,D,ASD_5308 (A6_5308_Poly),D:ASD_5308,individuals
+GSE199910,GSM5993462,H,Replicate A (sample 1) for d7 WT hESC-derived neuronal culture RNA replicates [G29_S1_A_WT],H:all,replicate cultures of one line
+GSE199910,GSM5993463,H,Replicate B (sample 2) for d7 WT hESC-derived neuronal culture RNA replicates [G29_S2_B_WT],H:all,replicate cultures of one line
+GSE199910,GSM5993464,H,Replicate C (sample 3) for d7 WT hESC-derived neuronal culture RNA replicates [G29_S3_C_WT],H:all,replicate cultures of one line
+GSE199910,GSM5993465,H,Replicate D (sample 4) for d7 WT hESC-derived neuronal culture RNA replicates [G29_S4_D_WT],H:all,replicate cultures of one line
+GSE199910,GSM5993466,D,Replicate A (sample 5) for d7 KO1 hESC-derived neuronal culture RNA replicates [G29_S5_A_KO1],D:all,replicate cultures of one line
+GSE199910,GSM5993467,D,Replicate B (sample 6) for d7 KO1 hESC-derived neuronal culture RNA replicates [G29_S6_B_KO1],D:all,replicate cultures of one line
+GSE199910,GSM5993468,D,Replicate C (sample 7) for d7 KO1 hESC-derived neuronal culture RNA replicates [G29_S7_C_KO1],D:all,replicate cultures of one line
+GSE199910,GSM5993469,D,Replicate D (sample 8) for d7 KO1 hESC-derived neuronal culture RNA replicates [G29_S8_D_KO1],D:all,replicate cultures of one line
+GSE115867,GSM3192180,H,Cortical_organoid_day14_WT_rep1,H:all,replicate cultures of one line
+GSE115867,GSM3192181,H,Cortical_organoid_day14_WT_rep2,H:all,replicate cultures of one line
+GSE115867,GSM3192184,H,Cortical_organoid_day38_WT_DMSO_rep1,H:all,replicate cultures of one line
+GSE115867,GSM3192185,H,Cortical_organoid_day38_WT_DMSO_rep2,H:all,replicate cultures of one line
+GSE115867,GSM3192188,H,Cortical_organoid_day38_WT_SAG_rep1,H:all,replicate cultures of one line
+GSE115867,GSM3192189,H,Cortical_organoid_day38_WT_SAG_rep2,H:all,replicate cultures of one line
+GSE115867,GSM3192182,D,Cortical_organoid_day14_CHMP1A_null_rep1,D:all,replicate cultures of one line
+GSE115867,GSM3192183,D,Cortical_organoid_day14_CHMP1A_null_rep2,D:all,replicate cultures of one line
+GSE115867,GSM3192186,D,Cortical_organoid_day38_CHMP1A_null_DMSO_rep1,D:all,replicate cultures of one line
+GSE115867,GSM3192187,D,Cortical_organoid_day38_CHMP1A_null_DMSO_rep2,D:all,replicate cultures of one line
+GSE115867,GSM3192190,D,Cortical_organoid_day38_CHMP1A_null_SAG_rep1,D:all,replicate cultures of one line
+GSE115867,GSM3192191,D,Cortical_organoid_day38_CHMP1A_null_SAG_rep2,D:all,replicate cultures of one line
+GSE107878,GSM2884932,H,RNAseq-iPSC-control-1,H:all,replicate cultures of one line
+GSE107878,GSM2884933,H,RNAseq-iPSC-control-2,H:all,replicate cultures of one line
+GSE107878,GSM2884934,H,RNAseq-iPSC-control-3,H:all,replicate cultures of one line
+GSE107878,GSM2884935,H,RNAseq-iPSC-control-4,H:all,replicate cultures of one line
+GSE107878,GSM2884968,H,RNAseq-iPSC-control-5,H:all,replicate cultures of one line
+GSE107878,GSM2884969,H,RNAseq-iPSC-control-6,H:all,replicate cultures of one line
+GSE107878,GSM2884970,H,RNAseq-iPSC-control-7,H:all,replicate cultures of one line
+GSE107878,GSM2884971,H,RNAseq-iPSC-control-8,H:all,replicate cultures of one line
+GSE107878,GSM2884936,D,RNAseq-iPSC-DLGAP2-1,D:all,replicate cultures of one line
+GSE107878,GSM2884937,D,RNAseq-iPSC-DLGAP2-2,D:all,replicate cultures of one line
+GSE107878,GSM2884940,D,RNAseq-iPSC-DLGAP2-3,D:all,replicate cultures of one line
+GSE107878,GSM2884941,D,RNAseq-iPSC-DLGAP2-4,D:all,replicate cultures of one line
+GSE190053,GSM5712654,H,Neuroepithelial stem cells - CTRL7 (P10052_111),H:CTRL7,individuals
+GSE190053,GSM5712655,H,Neuroepithelial stem cells - CTRL7 (P10052_124),H:CTRL7,individuals
+GSE190053,GSM5712656,H,Neuroepithelial stem cells - CTRL7 (P10052_139),H:CTRL7,individuals
+GSE190053,GSM5712657,H,Neuroepithelial stem cells - CTRL9 (P10052_112),H:CTRL9,individuals
+GSE190053,GSM5712658,H,Neuroepithelial stem cells - CTRL9 (P10052_125),H:CTRL9,individuals
+GSE190053,GSM5712659,H,Neuroepithelial stem cells - CTRL9 (P10052_138),H:CTRL9,individuals
+GSE190053,GSM5712660,H,Neuroepithelial stem cells - CTRL11 (P10052_113),H:CTRL11,individuals
+GSE190053,GSM5712661,H,Neuroepithelial stem cells - CTRL11 (P10052_126),H:CTRL11,individuals
+GSE190053,GSM5712662,H,Neuroepithelial stem cells - CTRL11 (P10052_137),H:CTRL11,individuals
+GSE190053,GSM5712648,D,Neuroepithelial stem cells - DSB2 (P10052_109),D:DSB2,individuals
+GSE190053,GSM5712649,D,Neuroepithelial stem cells - DSB2 (P10052_122),D:DSB2,individuals
+GSE190053,GSM5712650,D,Neuroepithelial stem cells - DSB2 (P10052_135),D:DSB2,individuals
+GSE190053,GSM5712651,D,Neuroepithelial stem cells - DSB3 (P10052_110),D:DSB3,individuals
+GSE190053,GSM5712652,D,Neuroepithelial stem cells - DSB3 (P10052_123),D:DSB3,individuals
+GSE190053,GSM5712653,D,Neuroepithelial stem cells - DSB3 (P10052_136),D:DSB3,individuals
+GSE117248,GSM3289880,H,Control sample biological rep 1,H:hESC_ctl,lines
+GSE117248,GSM3289881,H,Control sample biological rep 2,H:hESC_ctl,lines
+GSE117248,GSM3289882,H,Control sample biological rep 3,H:hESC_ctl,lines
+GSE117248,GSM3289883,H,Control sample biological rep 4,H:hESC_ctl,lines
+GSE117248,GSM4513423,H,Control 11.4 neuron-1,H:Control_11.4,lines
+GSE117248,GSM4513424,H,Control 11.4 neuron-2,H:Control_11.4,lines
+GSE117248,GSM4513425,H,Control 11.4 neuron-3,H:Control_11.4,lines
+GSE117248,GSM4513426,H,Control 23.3. neuron-1,H:Control_23.3,lines
+GSE117248,GSM4513427,H,Control 23.3. neuron-2,H:Control_23.3,lines
+GSE117248,GSM4513428,H,Control 23.3. neuron-3,H:Control_23.3,lines
+GSE117248,GSM3289884,D,FXS Disease sample biological rep 1,D:hESC_fxs,lines
+GSE117248,GSM3289885,D,FXS Disease sample biological rep 2,D:hESC_fxs,lines
+GSE117248,GSM3289886,D,FXS Disease sample biological rep 3,D:hESC_fxs,lines
+GSE117248,GSM3289887,D,FXS Disease sample biological rep 4,D:hESC_fxs,lines
+GSE117248,GSM4513429,D,FXS 69.5 neuron-1,D:FXS_69.5,lines
+GSE117248,GSM4513430,D,FXS 69.5 neuron-2,D:FXS_69.5,lines
+GSE117248,GSM4513431,D,FXS 69.5 neuron-3,D:FXS_69.5,lines
+GSE117248,GSM4513432,D,FXS 100.2 neuron-1,D:FXS_100.2,lines
+GSE117248,GSM4513433,D,FXS 100.2 neuron-2,D:FXS_100.2,lines
+GSE117248,GSM4513434,D,FXS 100.2 neuron-3,D:FXS_100.2,lines
+GSE245515,GSM7844321,H,LS200C1-A wt,H:LS200C1,isogenic clones
+GSE245515,GSM7844322,H,LS200C1-B wt,H:LS200C1,isogenic clones
+GSE245515,GSM7844325,H,LS200C2-A wt,H:LS200C2,isogenic clones
+GSE245515,GSM7844326,H,LS200C2-B wt,H:LS200C2,isogenic clones
+GSE245515,GSM7844323,D,LS200C13-A ko,D:LS200C13,isogenic clones
+GSE245515,GSM7844324,D,LS200C13-B ko,D:LS200C13,isogenic clones
+GSE245515,GSM7844327,D,LS200C22-A ko,D:LS200C22,isogenic clones
+GSE245515,GSM7844328,D,LS200C22-B ko,D:LS200C22,isogenic clones
+GSE135384,GSM4007376,H,"Excitatory neurons, Scramble 1",H:all,replicate cultures of one line
+GSE135384,GSM4007377,H,"Excitatory neurons, Scramble 2",H:all,replicate cultures of one line
+GSE135384,GSM4007378,H,"Excitatory neurons, Scramble 3",H:all,replicate cultures of one line
+GSE135384,GSM4007379,H,"Excitatory neurons, Scramble 4",H:all,replicate cultures of one line
+GSE135384,GSM4007380,D,"Excitatory neurons, shNUDT21 1",D:all,replicate cultures of one line
+GSE135384,GSM4007381,D,"Excitatory neurons, shNUDT21 2",D:all,replicate cultures of one line
+GSE135384,GSM4007382,D,"Excitatory neurons, shNUDT21 3",D:all,replicate cultures of one line
+GSE135384,GSM4007383,D,"Excitatory neurons, shNUDT21 4",D:all,replicate cultures of one line
+GSE203647,GSM6181276,H,bn1.TCGGAGACCT-AGTAGCTAGT,H:all,replicate cultures of one line
+GSE203647,GSM6181277,H,bn2.AATGCGATGG-GCACACAGCA,H:all,replicate cultures of one line
+GSE203647,GSM6181278,H,bn3.GTGAAGACAC-CTTAGGCAAC,H:all,replicate cultures of one line
+GSE203647,GSM6181279,H,bn4.CGCTGTTGAC-ACGTCTACGA,H:all,replicate cultures of one line
+GSE203647,GSM6181283,D,opn1.CGGACAGCTA-GCCTTCCTCT,D:all,replicate cultures of one line
+GSE203647,GSM6181284,D,opn2.GCTAACGGCA-GCAACTCCTG,D:all,replicate cultures of one line
+GSE203647,GSM6181285,D,opn3.AATGTTCGGA-ACGATTGGCT,D:all,replicate cultures of one line
+GSE203647,GSM6181286,D,opn4.CGCTAATTGC-GAAGCAAGCG,D:all,replicate cultures of one line
+GSE159392,GSM4828785,H,Neural progenitor cells - parent #2 - replicate 1,H:parent #2,individuals
+GSE159392,GSM4828786,H,Neural progenitor cells - parent #2 - replicate 2,H:parent #2,individuals
+GSE159392,GSM4828787,H,Neural progenitor cells - parent #2 - replicate 3,H:parent #2,individuals
+GSE159392,GSM4828791,H,Neural progenitor cells - parent #3 - replicate 1,H:parent #3,individuals
+GSE159392,GSM4828792,H,Neural progenitor cells - parent #3 - replicate 2,H:parent #3,individuals
+GSE159392,GSM4828793,H,Neural progenitor cells - parent #3 - replicate 3,H:parent #3,individuals
+GSE159392,GSM4828797,H,Neural progenitor cells - parent #4 - replicate 1,H:parent #4,individuals
+GSE159392,GSM4828798,H,Neural progenitor cells - parent #4 - replicate 2,H:parent #4,individuals
+GSE159392,GSM4828799,H,Neural progenitor cells - parent #4 - replicate 3,H:parent #4,individuals
+GSE159392,GSM4828782,D,Neural progenitor cells - PTHS patient #1 - replicate 1,D:PTHS patient #1,individuals
+GSE159392,GSM4828783,D,Neural progenitor cells - PTHS patient #1 - replicate 2,D:PTHS patient #1,individuals
+GSE159392,GSM4828788,D,Neural progenitor cells - PTHS patient #2 - replicate 1,D:PTHS patient #2,individuals
+GSE159392,GSM4828789,D,Neural progenitor cells - PTHS patient #2 - replicate 2,D:PTHS patient #2,individuals
+GSE159392,GSM4828790,D,Neural progenitor cells - PTHS patient #2 - replicate 3,D:PTHS patient #2,individuals
+GSE159392,GSM4828794,D,Neural progenitor cells - PTHS patient #3 - replicate 1,D:PTHS patient #3,individuals
+GSE159392,GSM4828795,D,Neural progenitor cells - PTHS patient #3 - replicate 2,D:PTHS patient #3,individuals
+GSE159392,GSM4828796,D,Neural progenitor cells - PTHS patient #3 - replicate 3,D:PTHS patient #3,individuals
+GSE159392,GSM4828800,D,Neural progenitor cells - PTHS patient #4 - replicate 1,D:PTHS patient #4,individuals
+GSE159392,GSM4828801,D,Neural progenitor cells - PTHS patient #4 - replicate 2,D:PTHS patient #4,individuals
+GSE159392,GSM4828802,D,Neural progenitor cells - PTHS patient #4 - replicate 3,D:PTHS patient #4,individuals
+GSE159859,GSM4848871,H,Neural progenitor cells (low passage) - parent #1 - replicate 1,H:parent #1,individuals
+GSE159859,GSM4848872,H,Neural progenitor cells (low passage) - parent #1 - replicate 2,H:parent #1,individuals
+GSE159859,GSM4848873,H,Neural progenitor cells (low passage) - parent #1 - replicate 3,H:parent #1,individuals
+GSE159859,GSM4848877,H,Neural progenitor cells (low passage) - parent #4 - replicate 1,H:parent #4,individuals
+GSE159859,GSM4848878,H,Neural progenitor cells (low passage) - parent #4 - replicate 2,H:parent #4,individuals
+GSE159859,GSM4848879,H,Neural progenitor cells (low passage) - parent #4 - replicate 3,H:parent #4,individuals
+GSE159859,GSM4848874,D,Neural progenitor cells (low passage) - PTHS patient #1 - replicate 1,D:PTHS patient #1,individuals
+GSE159859,GSM4848875,D,Neural progenitor cells (low passage) - PTHS patient #1 - replicate 2,D:PTHS patient #1,individuals
+GSE159859,GSM4848876,D,Neural progenitor cells (low passage) - PTHS patient #1 - replicate 3,D:PTHS patient #1,individuals
+GSE159859,GSM4848880,D,Neural progenitor cells (low passage) - PTHS patient #4 - replicate 1,D:PTHS patient #4,individuals
+GSE159859,GSM4848881,D,Neural progenitor cells (low passage) - PTHS patient #4 - replicate 2,D:PTHS patient #4,individuals
+GSE159859,GSM4848882,D,Neural progenitor cells (low passage) - PTHS patient #4 - replicate 3,D:PTHS patient #4,individuals
+GSE189121,GSM5694727,H,Neurons - parent #1 - replicate A,H:parent #1,individuals
+GSE189121,GSM5694728,H,Neurons - parent #1 - replicate B,H:parent #1,individuals
+GSE189121,GSM5694729,H,Neurons - parent #1 - replicate C,H:parent #1,individuals
+GSE189121,GSM5694733,H,Neurons - parent #2 - replicate A,H:parent #2,individuals
+GSE189121,GSM5694734,H,Neurons - parent #2 - replicate B,H:parent #2,individuals
+GSE189121,GSM5694735,H,Neurons - parent #2 - replicate C,H:parent #2,individuals
+GSE189121,GSM5694730,D,Neurons - PTHS patient #1 - replicate A,D:PTHS patient #1,individuals
+GSE189121,GSM5694731,D,Neurons - PTHS patient #1 - replicate B,D:PTHS patient #1,individuals
+GSE189121,GSM5694732,D,Neurons - PTHS patient #1 - replicate C,D:PTHS patient #1,individuals
+GSE189121,GSM5694736,D,Neurons - PTHS patient #2 - replicate A,D:PTHS patient #2,individuals
+GSE189121,GSM5694737,D,Neurons - PTHS patient #2 - replicate B,D:PTHS patient #2,individuals
+GSE189121,GSM5694738,D,Neurons - PTHS patient #2 - replicate C,D:PTHS patient #2,individuals
+GSE189121,GSM5694739,D,Neurons - PTHS patient #3 - replicate A,D:PTHS patient #3,individuals
+GSE189121,GSM5694740,D,Neurons - PTHS patient #3 - replicate B,D:PTHS patient #3,individuals
+GSE189121,GSM5694741,D,Neurons - PTHS patient #3 - replicate C,D:PTHS patient #3,individuals
+GSE174043,GSM5285195,H,negative control chRNA 1,H:all,replicate cultures of one line
+GSE174043,GSM5285196,H,negative control chRNA 2,H:all,replicate cultures of one line
+GSE174043,GSM5285203,H,negative control total RNA 1,H:all,replicate cultures of one line
+GSE174043,GSM5285204,H,negative control total RNA 2,H:all,replicate cultures of one line
+GSE174043,GSM5285201,D,sno/SPA-lncRNA KD chRNA 1,D:all,replicate cultures of one line
+GSE174043,GSM5285202,D,sno/SPA-lncRNA KD chRNA 2,D:all,replicate cultures of one line
+GSE174043,GSM5285205,D,sno/SPA-lncRNA KD total RNA 1,D:all,replicate cultures of one line
+GSE174043,GSM5285206,D,sno/SPA-lncRNA KD total RNA 2,D:all,replicate cultures of one line
+GSE222259,GSM6919190,H,"CD1-20, WT, iNeuron",H:CD1-20,isogenic clones
+GSE222259,GSM6919195,H,"CD1-33, WT, iNeuron",H:CD1-33,isogenic clones
+GSE222259,GSM6919201,H,"CD2-20, WT, iNeuron",H:CD2-20,isogenic clones
+GSE222259,GSM6919203,H,"CD2-32, WT, iNeuron",H:CD2-32,isogenic clones
+GSE222259,GSM6919204,H,"CD2-40, WT, iNeuron",H:CD2-40,isogenic clones
+GSE222259,GSM6919207,H,"CD2-51, WT, iNeuron",H:CD2-51,isogenic clones
+GSE222259,GSM6919208,H,"CD2-52, WT, iNeuron",H:CD2-52,isogenic clones
+GSE222259,GSM6919212,H,"CD3-16, WT, iNeuron",H:CD3-16,isogenic clones
+GSE222259,GSM6919215,H,"CD3-27, WT, iNeuron",H:CD3-27,isogenic clones
+GSE222259,GSM6919216,H,"CD3-28, WT, iNeuron",H:CD3-28,isogenic clones
+GSE222259,GSM6919189,D,"CD1-18, Het, iNeuron",D:CD1-18,isogenic clones
+GSE222259,GSM6919191,D,"CD1-26, Het, iNeuron",D:CD1-26,isogenic clones
+GSE222259,GSM6919192,D,"CD1-27, Het, iNeuron",D:CD1-27,isogenic clones
+GSE222259,GSM6919193,D,"CD1-29, Het, iNeuron",D:CD1-29,isogenic clones
+GSE222259,GSM6919194,D,"CD1-30, Het, iNeuron",D:CD1-30,isogenic clones
+GSE222259,GSM6919196,D,"CD1-41, Het, iNeuron",D:CD1-41,isogenic clones
+GSE222259,GSM6919197,D,"CD1-43, Het, iNeuron",D:CD1-43,isogenic clones
+GSE222259,GSM6919198,D,"CD1-55, Het, iNeuron",D:CD1-55,isogenic clones
+GSE222259,GSM6919199,D,"CD2-18, Het, iNeuron",D:CD2-18,isogenic clones
+GSE222259,GSM6919200,D,"CD2-19, Het, iNeuron",D:CD2-19,isogenic clones
+GSE222259,GSM6919205,D,"CD2-41, Het, iNeuron",D:CD2-41,isogenic clones
+GSE222259,GSM6919206,D,"CD2-42, Het, iNeuron",D:CD2-42,isogenic clones
+GSE222259,GSM6919209,D,"CD2-55, Het, iNeuron",D:CD2-55,isogenic clones
+GSE222259,GSM6919210,D,"CD2-59, Het, iNeuron",D:CD2-59,isogenic clones
+GSE222259,GSM6919211,D,"CD3-15, Het, iNeuron",D:CD3-15,isogenic clones
+GSE222259,GSM6919213,D,"CD3-24, Het, iNeuron",D:CD3-24,isogenic clones
+GSE222259,GSM6919214,D,"CD3-25, Het, iNeuron",D:CD3-25,isogenic clones
+GSE222259,GSM6919217,D,"CD3-50, Het, iNeuron",D:CD3-50,isogenic clones
+GSE222259,GSM6919218,D,"CD3-53, Het, iNeuron",D:CD3-53,isogenic clones
+GSE180185,GSM5454902,H,s1_H7DIV15A,H:all,replicate cultures of one line
+GSE180185,GSM5454903,H,s2_H7DIV15B,H:all,replicate cultures of one line
+GSE180185,GSM5454904,H,s3_H7DIV15C,H:all,replicate cultures of one line
+GSE180185,GSM5454920,H,s19_H7DIV15A,H:all,replicate cultures of one line
+GSE180185,GSM5454921,H,s20_H7DIV15B,H:all,replicate cultures of one line
+GSE180185,GSM5454922,H,s21_H7DIV15C,H:all,replicate cultures of one line
+GSE180185,GSM5454905,D,s4_KODIV15A,D:all,replicate cultures of one line
+GSE180185,GSM5454906,D,s5_KODIV15B,D:all,replicate cultures of one line
+GSE180185,GSM5454907,D,s6_KODIV15C,D:all,replicate cultures of one line
+GSE180185,GSM5454923,D,s22_KODIV15A,D:all,replicate cultures of one line
+GSE180185,GSM5454924,D,s23_KODIV15B,D:all,replicate cultures of one line
+GSE180185,GSM5454925,D,s24_KODIV15C,D:all,replicate cultures of one line
+GSE244091,GSM7806467,H,microglia_C1_2_1,H:C1_2,lines
+GSE244091,GSM7806468,H,microglia_C1_2_2,H:C1_2,lines
+GSE244091,GSM7806469,H,microglia_12C1_1,H:12C1,lines
+GSE244091,GSM7806470,H,microglia_12C1_2,H:12C1,lines
+GSE244091,GSM7806471,H,microglia_426_1,H:426,lines
+GSE244091,GSM7806472,H,microglia_426_2,H:426,lines
+GSE244091,GSM7806473,H,microglia_PGP1_1,H:PGP1,lines
+GSE244091,GSM7806474,H,microglia_PGP1_2,H:PGP1,lines
+GSE244091,GSM7806495,H,microglia_1-1,H:1,lines
+GSE244091,GSM7806496,H,microglia_1-2,H:1,lines
+GSE244091,GSM7806497,H,microglia_1-3,H:1,lines
+GSE244091,GSM7806498,D,microglia_2-1,D:2,lines
+GSE244091,GSM7806499,D,microglia_2-2,D:2,lines
+GSE244091,GSM7806500,D,microglia_2-3,D:2,lines
+GSE244091,GSM7806501,D,microglia_4-1,D:4,lines
+GSE244091,GSM7806502,D,microglia_4-2,D:4,lines
+GSE244091,GSM7806503,D,microglia_4-3,D:4,lines
+GSE244091,GSM7806504,D,microglia_6-1,D:6,lines
+GSE244091,GSM7806505,D,microglia_6-2,D:6,lines
+GSE244091,GSM7806506,D,microglia_6-3,D:6,lines
+GSE246135,GSM7856900,H,"knockin, control 1","H:knockin, control 1",isogenic clones
+GSE246135,GSM7856901,H,"knockin, control 2","H:knockin, control 2",isogenic clones
+GSE246135,GSM7856902,H,"knockin, control 3","H:knockin, control 3",isogenic clones
+GSE246135,GSM7856903,H,"knockin, control 4","H:knockin, control 4",isogenic clones
+GSE246135,GSM7856904,H,"knockin, control 5","H:knockin, control 5",isogenic clones
+GSE246135,GSM7856905,H,"knockin, control 6","H:knockin, control 6",isogenic clones
+GSE246135,GSM7856907,H,"knockin, control 8","H:knockin, control 8",isogenic clones
+GSE246135,GSM7856908,H,"knockin, control 9","H:knockin, control 9",isogenic clones
+GSE246135,GSM7856909,H,"knockin, control 10","H:knockin, control 10",isogenic clones
+GSE246135,GSM7856910,D,"U2AF2 R149W knockin, c1","D:U2AF2 R149W knockin, c1",isogenic clones
+GSE246135,GSM7856911,D,"U2AF2 R149W knockin, c2","D:U2AF2 R149W knockin, c2",isogenic clones
+GSE246135,GSM7856912,D,"U2AF2 R149W knockin, c3","D:U2AF2 R149W knockin, c3",isogenic clones
+GSE246135,GSM7856913,D,"U2AF2 R149W knockin, c4","D:U2AF2 R149W knockin, c4",isogenic clones
+GSE246135,GSM7856914,D,"U2AF2 R149W knockin, c5","D:U2AF2 R149W knockin, c5",isogenic clones
+GSE246135,GSM7856915,D,"U2AF2 R149W knockin, c6","D:U2AF2 R149W knockin, c6",isogenic clones
+GSE246135,GSM7856916,D,"U2AF2 R149W knockin, c7","D:U2AF2 R149W knockin, c7",isogenic clones
+GSE246135,GSM7856917,D,"U2AF2 R149W knockin, c8","D:U2AF2 R149W knockin, c8",isogenic clones
+GSE246135,GSM7856918,D,"U2AF2 R149W knockin, c9","D:U2AF2 R149W knockin, c9",isogenic clones
+GSE246135,GSM7856919,D,"U2AF2 R149W knockin, c10","D:U2AF2 R149W knockin, c10",isogenic clones
+GSE195505,GSM5839550,H,2177369_TP-190a-VGlut1-TdT_1,H:all,replicate cultures of one line
+GSE195505,GSM5839551,H,2177370_TP-190a-VGlut1-TdT_2,H:all,replicate cultures of one line
+GSE195505,GSM5839552,H,2177371_TP-190a-VGlut1-TdT_3,H:all,replicate cultures of one line
+GSE195505,GSM5839553,H,2177372_TP-190a-VGlut1-TdT_4,H:all,replicate cultures of one line
+GSE195505,GSM5839554,D,2177373_TP-190a-NSUN-GTF_2F9_1,D:all,replicate cultures of one line
+GSE195505,GSM5839555,D,2177374_TP-190a-NSUN-GTF_2F9_2,D:all,replicate cultures of one line
+GSE195505,GSM5839556,D,2177375_TP-190a-NSUN-GTF_2F9_3,D:all,replicate cultures of one line
+GSE195505,GSM5839557,D,2177376_TP-190a-NSUN-GTF_2F9_4,D:all,replicate cultures of one line

@@ -1,0 +1,7 @@
+R version 4.6.1 (2026-06-24 ucrt) 
+DESeq2 1.52.0 
+edgeR 4.10.5 
+limma 3.68.5 
+ashr 2.2.63 
+BiocManager 1.30.27 
+Bioconductor 3.23 
